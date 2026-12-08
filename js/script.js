@@ -1123,7 +1123,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Corporate Gifting',
       type: 'service',
       url: 'category.html?slug=corporate-giveaways',
-      image: 'new assets/1.jpeg',
+      image: 'new assets/1.jpeg?v=20261208',
       badge: 'Service',
       badgeClass: 'badge-service',
       keywords: 'corporate giveaways gifts gift box boxes executive diary diary set pen set flask mug thermal bottle new hire onboarding welcome kit vip hamper stationery merchandise bespoke polo shirt cap tote bag wallet keychain usb'
@@ -1133,7 +1133,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Digital Printing',
       type: 'service',
       url: 'category.html?slug=digital-printing',
-      image: 'new assets/2.jpeg',
+      image: 'new assets/2.jpeg?v=20261208',
       badge: 'Service',
       badgeClass: 'badge-service',
       keywords: 'digital printing urgent short run xerox ricoh color posters certificates vouchers stickers labels flyers booklets postcards cards marketing collateral'
@@ -1143,7 +1143,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Offset Printing',
       type: 'service',
       url: 'category.html?slug=offset-printing',
-      image: 'new assets/3.jpeg',
+      image: 'new assets/3.jpeg?v=20261208',
       badge: 'Service',
       badgeClass: 'badge-service',
       keywords: 'offset printing bulk packaging brochures flyers booklets magazines heidelberg cmyk books catalogs visiting cards business cards annual reports calendars rigid cartons'
@@ -1153,7 +1153,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Outdoor Branding',
       type: 'service',
       url: 'category.html?slug=outdoor-branding',
-      image: 'new assets/4.jpeg',
+      image: 'new assets/4.jpeg?v=20261208',
       badge: 'Service',
       badgeClass: 'badge-service',
       keywords: 'signage outdoor advertising 3d acrylic letters neon led billboards hoardings shop front pylon signs building facade acp cladding frosted glass window graphics'
@@ -1163,7 +1163,7 @@ document.addEventListener('DOMContentLoaded', function () {
       category: 'Large Format Printing',
       type: 'service',
       url: 'category.html?slug=panaflex-printing',
-      image: 'new assets/5.jpeg',
+      image: 'new assets/5.jpeg?v=20261208',
       badge: 'Service',
       badgeClass: 'badge-service',
       keywords: 'panaflex printing wide format solvent uv backlit flex signboards banners standees roll up rollups x-banner vinyl pasting window frosting backdrop skin'
@@ -1474,7 +1474,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         html += `
           <a href="${targetUrl}" class="search-result-item" data-index="${idx}">
-            <img src="${item.image}" alt="${escapeHtml(item.title)}" class="search-result-thumb" onerror="this.src='new assets/1.jpeg'">
+            <img src="${item.image}" alt="${escapeHtml(item.title)}" class="search-result-thumb" onerror="this.src='new assets/1.jpeg?v=20261208'">
             <div class="search-result-info">
               <span class="search-result-title">${highlightMatch(item.title, q)}</span>
               <span class="search-result-cat">${escapeHtml(item.category)}</span>

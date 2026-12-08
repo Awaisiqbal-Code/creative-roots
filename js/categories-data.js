@@ -18,14 +18,14 @@
       aliases: ['gift', 'giveaways', 'corporate-gifts', 'gifts', 'corporate-giveaways-box'],
       name: 'Corporate Giveaways',
       tagline: 'Bespoke Executive Gift Boxes & Corporate Merchandise',
-      heroImage: 'new assets/1.jpeg',
+      heroImage: 'new assets/1.jpeg?v=20261208',
       badge: '✦ EXECUTIVE COLLECTION',
       iconSvg: 'images/services/corporate-giveaways.svg',
       description: 'Elevate your enterprise brand prestige with handcrafted rigid gift boxes, executive onboarding kits, custom drinkware, and premium corporate merchandise manufactured for leading multinationals across Pakistan.',
       seo: {
         title: 'Corporate Giveaways & Luxury Executive Gift Boxes — Creative Roots',
         description: 'Explore authentic corporate gift boxes, executive diaries, drinkware, and onboarding merchandise with custom hot-foil debossing and laser branding across Pakistan.',
-        ogImage: 'new assets/1.jpeg'
+        ogImage: 'new assets/1.jpeg?v=20261208'
       },
       highlights: [
         {
@@ -256,14 +256,14 @@
       aliases: ['digital', 'print', 'digital-print', 'brochures', 'catalogues'],
       name: 'Digital Printing',
       tagline: 'High-Resolution Commercial & Short-Run Precision Printing',
-      heroImage: 'new assets/2.jpeg',
+      heroImage: 'new assets/2.jpeg?v=20261208',
       badge: '✦ COLOR CALIBRATED',
       iconSvg: 'images/services/digital-printing.svg',
       description: 'Industrial digital press technology delivering photorealistic color accuracy, crisp typography, and rapid on-demand turnarounds for corporate brochures, presentation folders, product catalogs, and marketing collateral.',
       seo: {
         title: 'High-Resolution Digital Printing Services — Creative Roots',
         description: 'Explore on-demand corporate brochures, multi-page product catalogues, folders, certificates, and marketing collaterals with digital precision.',
-        ogImage: 'new assets/2.jpeg'
+        ogImage: 'new assets/2.jpeg?v=20261208'
       },
       highlights: [
         {
@@ -574,14 +574,14 @@
       aliases: ['offset', 'commercial-printing', 'bulk-printing', 'packaging-boxes', 'offprinting'],
       name: 'Offset Printing',
       tagline: 'High-Volume Commercial Lithography & Industrial Packaging',
-      heroImage: 'new assets/3.jpeg',
+      heroImage: 'new assets/3.jpeg?v=20261208',
       badge: '✦ INDUSTRIAL CAPACITY',
       iconSvg: 'images/services/offset-printing.svg',
       description: 'Heavyweight Heidelberg multi-color offset presses engineered for cost-effective massive volume runs. Specializing in folding cartons, spot UV stationery, corporate annual reports, luxury paper shopping bags, and corrugated packaging.',
       seo: {
         title: 'Industrial Offset Printing & Custom Packaging Boxes — Creative Roots',
         description: 'High-volume commercial offset printing for folding cartons, hardbound annual profiles, foil-stamped business cards, and luxury paper bags in Pakistan.',
-        ogImage: 'new assets/3.jpeg'
+        ogImage: 'new assets/3.jpeg?v=20261208'
       },
       highlights: [
         {
@@ -812,14 +812,14 @@
       aliases: ['outdoor', 'branding', 'signs', 'fascia', 'signage', 'billboards'],
       name: 'Outdoor Branding',
       tagline: 'High-Impact Architectural Signage & Structural Brand Environments',
-      heroImage: 'new assets/4.jpeg',
+      heroImage: 'new assets/4.jpeg?v=20261208',
       badge: '✦ WEATHER TESTED',
       iconSvg: 'images/services/outdoor-branding.svg',
       description: 'Architectural outdoor signage engineering: 3D illuminated acrylic LED channel letters, pylon monolith signs, shopfront fascia cladding, commercial vehicle fleet wraps, and high-rise building branding built to withstand Pakistan extreme weather.',
       seo: {
         title: 'Outdoor Signage & Architectural Branding — Creative Roots',
         description: 'Design and fabrication of 3D acrylic LED channel letters, pylon signboards, ACP facade cladding, and commercial vehicle fleet wraps in Pakistan.',
-        ogImage: 'new assets/4.jpeg'
+        ogImage: 'new assets/4.jpeg?v=20261208'
       },
       highlights: [
         {
@@ -1050,14 +1050,14 @@
       aliases: ['panaflex', 'flex', 'flex-printing', 'banners', 'standees', 'billboards'],
       name: 'Panaflex Printing',
       tagline: 'Wide-Format Outdoor Flex, Backlit Skins & Event Displays',
-      heroImage: 'new assets/5.jpeg',
+      heroImage: 'new assets/5.jpeg?v=20261208',
       badge: '✦ UV STABILIZED',
       iconSvg: 'images/services/panaflex-printing.svg',
       description: 'Super-wide 3.2-meter and 5-meter seamless flex printing using original Japanese solvent and UV curable inks. Built for massive highway billboards, backlit shop signs, roll-up display standees, stage backdrops, and event streamers.',
       seo: {
         title: 'Large-Format Panaflex & Billboard Printing — Creative Roots',
         description: 'Wide-format high-density panaflex printing, Star flex billboard skins, retractable roll-up standees, and stage backdrops in Pakistan.',
-        ogImage: 'new assets/5.jpeg'
+        ogImage: 'new assets/5.jpeg?v=20261208'
       },
       highlights: [
         {
