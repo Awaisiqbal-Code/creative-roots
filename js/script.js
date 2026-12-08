@@ -1926,7 +1926,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <span class="pt-brand-creative">Creative</span><span class="pt-brand-roots">Roots</span>
           </div>
           <div class="page-transition-tagline">
-            Printing &bull; Corporate Events &bull; Exhibition Stalls
+            Printing Solutions &bull; Corporate Events &bull; Exhibition Stalls
           </div>
           <div class="page-transition-bar-wrap">
             <div class="page-transition-bar"></div>
