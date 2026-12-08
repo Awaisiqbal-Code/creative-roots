@@ -2793,8 +2793,8 @@ button, input, select {
   margin-bottom: 18px;
 }
 .footer-brand .logo-img {
-  height: 52px;
-  max-height: 52px;
+  height: 68px;
+  max-height: 68px;
   width: auto;
   max-width: 360px;
 }
@@ -8051,5 +8051,9 @@ button, input, select {
   .header.scrolled .logo-img {
     height: 50px;
     max-height: 50px;
+  }
+  .footer-brand .logo-img {
+    height: 52px;
+    max-height: 52px;
   }
 }
