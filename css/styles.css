@@ -2793,10 +2793,10 @@ button, input, select {
   margin-bottom: 18px;
 }
 .footer-brand .logo-img {
-  height: 68px;
-  max-height: 68px;
+  height: 80px;
+  max-height: 80px;
   width: auto;
-  max-width: 360px;
+  max-width: 400px;
 }
 .footer-brand p {
   font-size: 0.84rem;
@@ -8055,5 +8055,41 @@ button, input, select {
   .footer-brand .logo-img {
     height: 52px;
     max-height: 52px;
+  }
+}
+
+/* Mobile logo zoom (jan, 8 Dec): header logo longer, footer logo bigger on phones */
+@media (max-width: 768px) {
+  .header .logo-img {
+    height: 54px !important;
+    max-height: 54px !important;
+  }
+  .header.scrolled .logo-img {
+    height: 54px !important;
+    max-height: 54px !important;
+  }
+  .footer-brand .logo-img {
+    height: 68px !important;
+    max-height: 68px !important;
+  }
+}
+@media (max-width: 480px) {
+  .header .logo-img {
+    height: 50px !important;
+    max-height: 50px !important;
+  }
+  .header.scrolled .logo-img {
+    height: 50px !important;
+    max-height: 50px !important;
+  }
+}
+@media (max-width: 360px) {
+  .header .logo-img {
+    height: 48px !important;
+    max-height: 48px !important;
+  }
+  .header.scrolled .logo-img {
+    height: 48px !important;
+    max-height: 48px !important;
   }
 }
