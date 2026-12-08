@@ -82,7 +82,7 @@ body {
 }
 /* Ensure anchors don't get hidden behind sticky header */
 [id] {
-  scroll-margin-top: 85px;
+  scroll-margin-top: 100px;
 }
 a {
   text-decoration: none;
@@ -242,9 +242,9 @@ button, input, select {
 .header {
   background-color: #ffffff;
   border-bottom: 1px solid var(--border-light);
-  height: 76px;
-  min-height: 76px;
-  max-height: 76px;
+  height: 92px;
+  min-height: 92px;
+  max-height: 92px;
   padding: 12px 0;
   position: sticky;
   top: 0;
@@ -259,9 +259,9 @@ button, input, select {
   box-shadow: 0 4px 20px rgba(19, 34, 56, 0.08);
   background-color: #ffffff;
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  height: 74px;
-  min-height: 74px;
-  max-height: 74px;
+  height: 88px;
+  min-height: 88px;
+  max-height: 88px;
   padding: 11px 0;
 }
 .header .container {
@@ -285,8 +285,8 @@ button, input, select {
   flex-shrink: 0;
 }
 .logo-img {
-  height: 52px;
-  max-height: 52px;
+  height: 68px;
+  max-height: 68px;
   width: auto;
   max-width: 360px;
   display: block;
@@ -5266,23 +5266,23 @@ button, input, select {
 
 .header.scrolled {
   background: #ffffff !important;
-  height: 74px !important;
-  min-height: 74px !important;
-  max-height: 74px !important;
+  height: 88px !important;
+  min-height: 88px !important;
+  max-height: 88px !important;
   padding: 11px 0 !important;
   box-shadow: 0 4px 20px rgba(19, 34, 56, 0.08) !important;
   border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
 }
 
 .header .logo-img {
-  height: 52px;
-  max-height: 52px;
+  height: 68px;
+  max-height: 68px;
   width: auto;
   max-width: 360px;
 }
 .header.scrolled .logo-img {
-  height: 50px;
-  max-height: 50px;
+  height: 66px;
+  max-height: 66px;
   transform: none !important;
 }
 
@@ -8030,4 +8030,26 @@ button, input, select {
 }
 @media (max-width: 768px) {
   .header-actions .header-call-link { display: none !important; }
+}
+
+/* Header logo bigger on desktop only (68px); tablets & mobiles keep 52px */
+@media (max-width: 1024px) {
+  .header {
+    height: 76px;
+    min-height: 76px;
+    max-height: 76px;
+  }
+  .header.scrolled {
+    height: 74px !important;
+    min-height: 74px !important;
+    max-height: 74px !important;
+  }
+  .logo-img {
+    height: 52px;
+    max-height: 52px;
+  }
+  .header.scrolled .logo-img {
+    height: 50px;
+    max-height: 50px;
+  }
 }
