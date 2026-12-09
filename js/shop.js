@@ -34,7 +34,7 @@
       id: 'shop-02',
       name: 'Customised Diary',
       description: 'Hardbound diary with your logo, ribbon bookmark and pen.',
-      image: 'images/shop_diary_v2.jpg',
+      image: 'images/shop_diary_v3.jpg',
       price: 350, mrp: 500,
       badge: 'Popular'
     },
@@ -100,6 +100,7 @@
         '<div class="shop-card__media">' +
           '<img src="' + p.image + '" alt="' + escapeHtml(p.name) + '" loading="lazy">' +
           '<span class="shop-card__badge">' + escapeHtml(p.badge) + '</span>' +
+          '<button type="button" class="shop-card__quickadd">Add to Cart</button>' +
         '</div>' +
         '<div class="shop-card__body">' +
           '<h3 class="shop-card__name">' + escapeHtml(p.name) + '</h3>' +
@@ -321,7 +322,7 @@
         return;
       }
 
-      var addBtn = e.target.closest('.shop-card__add');
+      var addBtn = e.target.closest('.shop-card__add, .shop-card__quickadd');
       if (addBtn && card && window.OrderService) {
         var product = productById(card.getAttribute('data-product-id'));
         if (!product) return;
@@ -334,9 +335,10 @@
           mrp: product.mrp,
           image: product.image
         }, addQty);
+        var origAddHtml = addBtn.innerHTML;
         addBtn.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> Added';
         setTimeout(function () {
-          addBtn.innerHTML = '<i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Add to Cart';
+          addBtn.innerHTML = origAddHtml;
         }, 1200);
         openDrawer();
         return;
