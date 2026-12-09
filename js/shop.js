@@ -53,8 +53,8 @@
       id: 'shop-04',
       name: 'Executive Pen',
       description: 'Metal executive pen with your logo engraved on it.',
-      image: 'images/shop_pen_v3.jpg',
-      hoverImage: 'images/shop_pen_hover2.jpg',
+      image: 'images/shop_pen_hover2.jpg',
+      hoverImage: 'images/shop_pen_v3.jpg',
       price: 70, mrp: 100,
       badge: 'Executive'
     },
