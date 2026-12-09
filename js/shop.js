@@ -34,7 +34,7 @@
     {
       id: 'shop-02',
       name: 'Customised Diary',
-      description: 'Hardbound diary with your logo, ribbon bookmark and pen.',
+      description: 'Spiral-bound diary with your logo printed on the cover.',
       image: 'images/shop_diary_v3.jpg',
       hoverImage: 'images/shop_diary_life.jpg',
       price: 350, mrp: 500,
