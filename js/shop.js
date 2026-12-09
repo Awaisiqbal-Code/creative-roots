@@ -7,8 +7,11 @@
  * Data: 5 best-selling single products, chosen because they sell (mug,
  * diary, bottle, pen, gift box). Each card shows ONE clean product photo.
  * Prices are NOT listed anywhere on this site — every product shows
- * "Price on Request" and no total is ever computed. No price or discount
- * has been invented; add real prices when Adnan provides them. The order is sent as ONE WhatsApp message to
+ * Prices (9 Dec 2026, jan's rule): ShopeeFast's prices as base, MRP set
+ * ~1.4x higher and rounded, exactly 30% OFF — sale lands at/below the
+ * ShopeeFast price. Mug SF 150 -> 200/140, Diary SF 350 -> 500/350,
+ * Bottle SF 420 -> 600/420, Pen SF 80 -> 100/70, Gift Box SF 3000 ->
+ * 4000/2800. Cart shows line totals + grand total; WhatsApp order too. The order is sent as ONE WhatsApp message to
  * +92 334 7009992 via the existing OrderService (js/orders.js).
  */
 
@@ -24,6 +27,7 @@
       name: 'Customised Mug',
       description: 'Premium ceramic mug with your logo printed on it.',
       image: 'images/prod_mug.jpg',
+      price: 140, mrp: 200,
       badge: 'Bestseller'
     },
     {
@@ -31,6 +35,7 @@
       name: 'Customised Diary',
       description: 'Hardbound diary with your logo, ribbon bookmark and pen.',
       image: 'images/prod_notebook.jpg',
+      price: 350, mrp: 500,
       badge: 'Popular'
     },
     {
@@ -38,6 +43,7 @@
       name: 'Insulated Bottle',
       description: 'Steel insulated bottle with your logo. Keeps drinks hot or cold.',
       image: 'images/pack_bottle.jpg',
+      price: 420, mrp: 600,
       badge: 'Trending'
     },
     {
@@ -45,13 +51,15 @@
       name: 'Executive Pen',
       description: 'Metal executive pen with your logo engraved on it.',
       image: 'images/pack_pen.jpg',
+      price: 70, mrp: 100,
       badge: 'Executive'
     },
     {
       id: 'shop-05',
       name: 'Customised Gift Box',
       description: 'Rigid gift box with your logo in gold foil.',
-      image: 'images/prod_box.jpg',
+      image: 'images/shop_gift_box.jpg',
+      price: 2800, mrp: 4000,
       badge: 'Premium'
     }
   ];
@@ -63,6 +71,10 @@
   /* Helpers                                                             */
   /* ------------------------------------------------------------------ */
   function $(id) { return document.getElementById(id); }
+
+  function fmtPrice(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
 
   function escapeHtml(str) {
     return String(str)
@@ -92,7 +104,11 @@
         '<div class="shop-card__body">' +
           '<h3 class="shop-card__name">' + escapeHtml(p.name) + '</h3>' +
           '<p class="shop-card__desc">' + escapeHtml(p.description) + '</p>' +
-          '<p class="shop-card__price">' + PRICE_LABEL + '</p>' +
+          '<p class="shop-card__price">' +
+            '<span class="shop-price__sale">Rs ' + fmtPrice(p.price) + '</span>' +
+            '<s class="shop-price__mrp">Rs ' + fmtPrice(p.mrp) + '</s>' +
+            '<span class="shop-price__off">30% OFF</span>' +
+          '</p>' +
           '<div class="shop-card__actions">' +
             '<div class="drawer-qty-stepper shop-qty" data-qty="1">' +
               '<button type="button" data-action="dec" aria-label="Decrease quantity">&minus;</button>' +
@@ -184,7 +200,7 @@
           img +
           '<div class="drawer-item-details">' +
             '<div class="drawer-item-title">' + escapeHtml(item.name) + '</div>' +
-            '<div class="drawer-item-price">' + PRICE_LABEL + '</div>' +
+            '<div class="drawer-item-price">' + drawerLinePrice(item) + '</div>' +
           '</div>' +
           '<div class="drawer-qty-stepper">' +
             '<button type="button" data-action="dec" aria-label="Decrease quantity">&minus;</button>' +
@@ -194,6 +210,19 @@
           '<button type="button" class="btn-remove-item" data-action="remove" aria-label="Remove item"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>' +
         '</div>';
     }).join('');
+
+    var total = cart.reduce(function (sum, it) {
+      return sum + ((typeof it.price === 'number' ? it.price : 0) * it.quantity);
+    }, 0);
+    var allPriced = cart.every(function (it) { return typeof it.price === 'number'; });
+    if (allPriced && total > 0) {
+      list.innerHTML += '<div class="drawer-total"><span>Total</span><span>Rs ' + fmtPrice(total) + '</span></div>';
+    }
+  }
+
+  function drawerLinePrice(item) {
+    if (typeof item.price !== 'number') return PRICE_LABEL;
+    return 'Rs ' + fmtPrice(item.price) + ' x ' + item.quantity + ' = Rs ' + fmtPrice(item.price * item.quantity);
   }
 
   /* ------------------------------------------------------------------ */
@@ -301,7 +330,8 @@
         window.OrderService.addItem({
           id: product.id,
           name: product.name,
-          price: PRICE_LABEL,
+          price: product.price,
+          mrp: product.mrp,
           image: product.image
         }, addQty);
         addBtn.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> Added';

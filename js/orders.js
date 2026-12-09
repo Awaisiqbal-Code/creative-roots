@@ -61,7 +61,8 @@
       activeCart.push({
         id: item.id,
         name: item.name,
-        price: item.price || 'Inquire Quote',
+        price: (typeof item.price === 'number' ? item.price : 'Inquire Quote'),
+        mrp: item.mrp || null,
         unit: item.unit || '',
         image: item.image || '',
         quantity: Math.max(1, quantity)
@@ -191,9 +192,20 @@
       `*ORDERED ITEMS (${order.items.length}):*`
     ].filter(Boolean);
 
+    let orderTotal = 0;
     order.items.forEach((item, idx) => {
-      lines.push(`${idx + 1}. *${item.name}* x ${item.quantity} units`);
+      if (typeof item.price === 'number') {
+        const lineTotal = item.price * item.quantity;
+        orderTotal += lineTotal;
+        lines.push(`${idx + 1}. *${item.name}* x ${item.quantity} — Rs ${item.price} each = Rs ${lineTotal}`);
+      } else {
+        lines.push(`${idx + 1}. *${item.name}* x ${item.quantity} units`);
+      }
     });
+    if (orderTotal > 0) {
+      lines.push(``);
+      lines.push(`*Total: Rs ${orderTotal}* (30% OFF applied)`);
+    }
 
     if (order.customer.notes) {
       lines.push(``);
@@ -244,6 +256,7 @@
         id: item.id,
         name: item.name,
         price: item.price,
+        mrp: item.mrp || null,
         unit: item.unit || '',
         quantity: item.quantity,
         image: item.image
