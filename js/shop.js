@@ -61,7 +61,7 @@
     {
       id: 'shop-05',
       name: 'Customised Gift Box',
-      description: 'Rigid gift box with your logo in gold foil.',
+      description: 'Rigid gift box with your logo printed on the lid.',
       image: 'images/shop_giftbox_v3.jpg',
       hoverImage: 'images/shop_giftbox_life.jpg',
       price: 2800, mrp: 4000,
