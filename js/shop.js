@@ -26,7 +26,7 @@
       id: 'shop-01',
       name: 'Customised Mug',
       description: 'Premium ceramic mug with your logo printed on it.',
-      image: 'images/prod_mug.jpg',
+      image: 'images/shop_mug_new.jpg',
       price: 140, mrp: 200,
       badge: 'Bestseller'
     },
@@ -34,7 +34,7 @@
       id: 'shop-02',
       name: 'Customised Diary',
       description: 'Hardbound diary with your logo, ribbon bookmark and pen.',
-      image: 'images/prod_notebook.jpg',
+      image: 'images/shop_diary_new.jpg',
       price: 350, mrp: 500,
       badge: 'Popular'
     },
@@ -42,7 +42,7 @@
       id: 'shop-03',
       name: 'Insulated Bottle',
       description: 'Steel insulated bottle with your logo. Keeps drinks hot or cold.',
-      image: 'images/pack_bottle.jpg',
+      image: 'images/shop_bottle_new.jpg',
       price: 420, mrp: 600,
       badge: 'Trending'
     },
@@ -50,7 +50,7 @@
       id: 'shop-04',
       name: 'Executive Pen',
       description: 'Metal executive pen with your logo engraved on it.',
-      image: 'images/pack_pen.jpg',
+      image: 'images/shop_pen_new.jpg',
       price: 70, mrp: 100,
       badge: 'Executive'
     },
@@ -58,7 +58,7 @@
       id: 'shop-05',
       name: 'Customised Gift Box',
       description: 'Rigid gift box with your logo in gold foil.',
-      image: 'images/shop_gift_box.jpg',
+      image: 'images/shop_giftbox_new.jpg',
       price: 2800, mrp: 4000,
       badge: 'Premium'
     }
