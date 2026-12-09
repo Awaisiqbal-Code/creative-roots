@@ -4,11 +4,11 @@
  * full listing on shop.html (#shopAllGrid), and powers the slide-out cart
  * drawer with WhatsApp checkout.
  *
- * Data: 8 hot products taken from the site's own catalogue
- * (js/categories-data.js — Corporate Giveaways). Names, descriptions and
- * image paths are the real catalogue values. Prices are NOT listed anywhere
- * on this site — every product shows "Price on Request" and no total is
- * ever computed. The order is sent as ONE WhatsApp message to
+ * Data: 5 best-selling single products, chosen because they sell (mug,
+ * diary, bottle, pen, gift box). Each card shows ONE clean product photo.
+ * Prices are NOT listed anywhere on this site — every product shows
+ * "Price on Request" and no total is ever computed. No price or discount
+ * has been invented; add real prices when Adnan provides them. The order is sent as ONE WhatsApp message to
  * +92 334 7009992 via the existing OrderService (js/orders.js).
  */
 
@@ -21,59 +21,38 @@
   var SHOP_PRODUCTS = [
     {
       id: 'shop-01',
-      name: 'Executive Bespoke Presentation Gift Box',
-      description: 'Handcrafted rigid presentation box with precision laser-cut high-density velvet insert and gold foil stamping.',
-      image: 'images/projects/giveaways/giveaways-1.jpg',
+      name: 'Customised Mug',
+      description: 'Premium ceramic mug with your logo printed on it.',
+      image: 'images/prod_mug.jpg',
       badge: 'Bestseller'
     },
     {
       id: 'shop-02',
-      name: 'Corporate Hardbound Diary & Executive Pen Set',
-      description: 'PU leather debossed corporate planner with ribbon bookmark, inner card slots, and metallic ballpoint pen.',
-      image: 'images/projects/giveaways/giveaways-2.jpg',
+      name: 'Customised Diary',
+      description: 'Hardbound diary with your logo, ribbon bookmark and pen.',
+      image: 'images/prod_notebook.jpg',
       badge: 'Popular'
     },
     {
       id: 'shop-03',
-      name: 'Custom Branded Ceramic Coffee Mug & Flask Set',
-      description: 'High-fire ceramic mug paired with double-wall stainless steel thermal bottle with laser engraved company insignia.',
-      image: 'images/projects/giveaways/giveaways-3.jpg',
-      badge: 'Top Pick'
-    },
-    {
-      id: 'shop-04',
-      name: 'Enterprise Onboarding Welcome Gift Kit',
-      description: 'Comprehensive new-hire kit featuring personalized notebook, metal pen, tech cardholder, and matte flask.',
-      image: 'images/projects/giveaways/giveaways-4.jpg',
-      badge: 'Enterprise Choice'
-    },
-    {
-      id: 'shop-05',
-      name: 'Luxury Rigid Kappa Board VIP Presentation Box',
-      description: 'Deep navy rigid presentation case featuring silk pull ribbon, concealed magnetic lock, and custom insert.',
-      image: 'images/projects/giveaways/giveaways-5.jpg',
-      badge: 'VIP Packaging'
-    },
-    {
-      id: 'shop-06',
-      name: 'Personalized Executive Corporate Gift Package',
-      description: 'Bespoke combination gift set created for corporate anniversaries, board meetings, and client appreciation.',
-      image: 'images/projects/giveaways/giveaways-6.jpg',
-      badge: 'Custom Build'
-    },
-    {
-      id: 'shop-07',
-      name: 'Metallic Insulated Smart Temperature Bottle Set',
-      description: 'Food-grade 304 stainless steel bottle with LED touch temperature display and matching laser-marked mug.',
-      image: 'images/projects/giveaways/giveaways-7.jpg',
+      name: 'Insulated Bottle',
+      description: 'Steel insulated bottle with your logo. Keeps drinks hot or cold.',
+      image: 'images/pack_bottle.jpg',
       badge: 'Trending'
     },
     {
-      id: 'shop-08',
-      name: 'Executive Leatherette Organizer & Stylus Kit',
-      description: 'Refillable loose-leaf binder organizer with engraved metallic clip pen in luxury presentation sleeve.',
-      image: 'images/projects/giveaways/giveaways-8.jpg',
+      id: 'shop-04',
+      name: 'Executive Pen',
+      description: 'Metal executive pen with your logo engraved on it.',
+      image: 'images/pack_pen.jpg',
       badge: 'Executive'
+    },
+    {
+      id: 'shop-05',
+      name: 'Customised Gift Box',
+      description: 'Rigid gift box with your logo in gold foil.',
+      image: 'images/prod_box.jpg',
+      badge: 'Premium'
     }
   ];
 
@@ -128,10 +107,13 @@
 
   function renderGrids() {
     var html = SHOP_PRODUCTS.map(cardHtml).join('');
-    ['shopGrid', 'shopAllGrid'].forEach(function (id) {
-      var el = $(id);
-      if (el) el.innerHTML = html;
-    });
+    // Homepage grid is an animated marquee (see .cr-shop--marquee CSS):
+    // render the set twice so the -50% scroll loop is seamless.
+    var home = $('shopGrid');
+    if (home) home.innerHTML = html + html;
+    // shop.html full listing stays a normal static grid, one set only.
+    var all = $('shopAllGrid');
+    if (all) all.innerHTML = html;
   }
 
   /* ------------------------------------------------------------------ */
