@@ -1,0 +1,397 @@
+/**
+ * Creative Roots — Shop (Hot Products) + Cart
+ * Renders the "Shop Our Products" grid on the homepage (#shopGrid) and the
+ * full listing on shop.html (#shopAllGrid), and powers the slide-out cart
+ * drawer with WhatsApp checkout.
+ *
+ * Data: 8 hot products taken from the site's own catalogue
+ * (js/categories-data.js — Corporate Giveaways). Names, descriptions and
+ * image paths are the real catalogue values. Prices are NOT listed anywhere
+ * on this site — every product shows "Price on Request" and no total is
+ * ever computed. The order is sent as ONE WhatsApp message to
+ * +92 334 7009992 via the existing OrderService (js/orders.js).
+ */
+
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------ */
+  /* 8 hot products — real catalogue names, descriptions & image paths  */
+  /* ------------------------------------------------------------------ */
+  var SHOP_PRODUCTS = [
+    {
+      id: 'shop-01',
+      name: 'Executive Bespoke Presentation Gift Box',
+      description: 'Handcrafted rigid presentation box with precision laser-cut high-density velvet insert and gold foil stamping.',
+      image: 'images/projects/giveaways/giveaways-1.jpg',
+      badge: 'Bestseller'
+    },
+    {
+      id: 'shop-02',
+      name: 'Corporate Hardbound Diary & Executive Pen Set',
+      description: 'PU leather debossed corporate planner with ribbon bookmark, inner card slots, and metallic ballpoint pen.',
+      image: 'images/projects/giveaways/giveaways-2.jpg',
+      badge: 'Popular'
+    },
+    {
+      id: 'shop-03',
+      name: 'Custom Branded Ceramic Coffee Mug & Flask Set',
+      description: 'High-fire ceramic mug paired with double-wall stainless steel thermal bottle with laser engraved company insignia.',
+      image: 'images/projects/giveaways/giveaways-3.jpg',
+      badge: 'Top Pick'
+    },
+    {
+      id: 'shop-04',
+      name: 'Enterprise Onboarding Welcome Gift Kit',
+      description: 'Comprehensive new-hire kit featuring personalized notebook, metal pen, tech cardholder, and matte flask.',
+      image: 'images/projects/giveaways/giveaways-4.jpg',
+      badge: 'Enterprise Choice'
+    },
+    {
+      id: 'shop-05',
+      name: 'Luxury Rigid Kappa Board VIP Presentation Box',
+      description: 'Deep navy rigid presentation case featuring silk pull ribbon, concealed magnetic lock, and custom insert.',
+      image: 'images/projects/giveaways/giveaways-5.jpg',
+      badge: 'VIP Packaging'
+    },
+    {
+      id: 'shop-06',
+      name: 'Personalized Executive Corporate Gift Package',
+      description: 'Bespoke combination gift set created for corporate anniversaries, board meetings, and client appreciation.',
+      image: 'images/projects/giveaways/giveaways-6.jpg',
+      badge: 'Custom Build'
+    },
+    {
+      id: 'shop-07',
+      name: 'Metallic Insulated Smart Temperature Bottle Set',
+      description: 'Food-grade 304 stainless steel bottle with LED touch temperature display and matching laser-marked mug.',
+      image: 'images/projects/giveaways/giveaways-7.jpg',
+      badge: 'Trending'
+    },
+    {
+      id: 'shop-08',
+      name: 'Executive Leatherette Organizer & Stylus Kit',
+      description: 'Refillable loose-leaf binder organizer with engraved metallic clip pen in luxury presentation sleeve.',
+      image: 'images/projects/giveaways/giveaways-8.jpg',
+      badge: 'Executive'
+    }
+  ];
+
+  var PRICE_LABEL = 'Price on Request';
+  var SHOP_CATEGORY = { slug: 'shop', name: 'Shop — Hot Products' };
+
+  /* ------------------------------------------------------------------ */
+  /* Helpers                                                             */
+  /* ------------------------------------------------------------------ */
+  function $(id) { return document.getElementById(id); }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function productById(id) {
+    for (var i = 0; i < SHOP_PRODUCTS.length; i++) {
+      if (SHOP_PRODUCTS[i].id === id) return SHOP_PRODUCTS[i];
+    }
+    return null;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Render product cards                                                */
+  /* ------------------------------------------------------------------ */
+  function cardHtml(p) {
+    return '' +
+      '<article class="shop-card" data-product-id="' + p.id + '">' +
+        '<div class="shop-card__media">' +
+          '<img src="' + p.image + '" alt="' + escapeHtml(p.name) + '" loading="lazy">' +
+          '<span class="shop-card__badge">' + escapeHtml(p.badge) + '</span>' +
+        '</div>' +
+        '<div class="shop-card__body">' +
+          '<h3 class="shop-card__name">' + escapeHtml(p.name) + '</h3>' +
+          '<p class="shop-card__desc">' + escapeHtml(p.description) + '</p>' +
+          '<p class="shop-card__price">' + PRICE_LABEL + '</p>' +
+          '<div class="shop-card__actions">' +
+            '<div class="drawer-qty-stepper shop-qty" data-qty="1">' +
+              '<button type="button" data-action="dec" aria-label="Decrease quantity">&minus;</button>' +
+              '<span class="shop-qty__value">1</span>' +
+              '<button type="button" data-action="inc" aria-label="Increase quantity">+</button>' +
+            '</div>' +
+            '<button type="button" class="shop-card__add"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Add to Cart</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function renderGrids() {
+    var html = SHOP_PRODUCTS.map(cardHtml).join('');
+    ['shopGrid', 'shopAllGrid'].forEach(function (id) {
+      var el = $(id);
+      if (el) el.innerHTML = html;
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Cart badge                                                          */
+  /* ------------------------------------------------------------------ */
+  function updateCartBadge() {
+    var badge = $('cartBadge');
+    if (!badge || !window.OrderService) return;
+    var count = window.OrderService.getCartCount();
+    badge.textContent = count;
+    badge.style.display = count > 0 ? 'flex' : 'none';
+    var counters = document.querySelectorAll('.cart-items-counter');
+    for (var i = 0; i < counters.length; i++) counters[i].textContent = count;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Cart drawer                                                         */
+  /* ------------------------------------------------------------------ */
+  function openDrawer() {
+    var drawer = $('orderDrawer');
+    var backdrop = $('orderDrawerBackdrop');
+    if (!drawer) return;
+    renderDrawerItems();
+    drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    if (backdrop) {
+      backdrop.classList.add('is-open');
+      backdrop.setAttribute('aria-hidden', 'false');
+    }
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    var drawer = $('orderDrawer');
+    var backdrop = $('orderDrawerBackdrop');
+    if (!drawer) return;
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    if (backdrop) {
+      backdrop.classList.remove('is-open');
+      backdrop.setAttribute('aria-hidden', 'true');
+    }
+    document.body.style.overflow = '';
+  }
+
+  function renderDrawerItems() {
+    var list = $('drawerItemsList');
+    if (!list || !window.OrderService) return;
+    var cart = window.OrderService.getCart();
+    var footer = $('orderDrawerFooter');
+    var form = $('drawerOrderForm');
+
+    if (!cart.length) {
+      list.innerHTML = '<p class="drawer-empty">Your cart is empty.<br>Add a product from the Shop section to place an order.</p>';
+      if (form) form.style.display = 'none';
+      if (footer) footer.style.display = 'none';
+      return;
+    }
+    if (form) form.style.display = '';
+    if (footer) footer.style.display = '';
+
+    list.innerHTML = cart.map(function (item) {
+      var img = item.image
+        ? '<img src="' + item.image + '" alt="" class="drawer-item-thumb">'
+        : '';
+      return '' +
+        '<div class="drawer-item-row" data-item-id="' + item.id + '">' +
+          img +
+          '<div class="drawer-item-details">' +
+            '<div class="drawer-item-title">' + escapeHtml(item.name) + '</div>' +
+            '<div class="drawer-item-price">' + PRICE_LABEL + '</div>' +
+          '</div>' +
+          '<div class="drawer-qty-stepper">' +
+            '<button type="button" data-action="dec" aria-label="Decrease quantity">&minus;</button>' +
+            '<span>' + item.quantity + '</span>' +
+            '<button type="button" data-action="inc" aria-label="Increase quantity">+</button>' +
+          '</div>' +
+          '<button type="button" class="btn-remove-item" data-action="remove" aria-label="Remove item"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>' +
+        '</div>';
+    }).join('');
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Checkout (WhatsApp)                                                 */
+  /* ------------------------------------------------------------------ */
+  function showFieldError(inputId, errorId, hasError) {
+    var input = $(inputId);
+    if (!input) return;
+    input.classList.toggle('has-error', !!hasError);
+  }
+
+  function submitCheckout() {
+    if (!window.OrderService) return;
+    var customer = {
+      name: $('orderCustomerName') ? $('orderCustomerName').value : '',
+      phone: $('orderCustomerPhone') ? $('orderCustomerPhone').value : '',
+      city: $('orderCustomerCity') ? $('orderCustomerCity').value : '',
+      address: $('orderCustomerAddress') ? $('orderCustomerAddress').value : '',
+      dateRequired: $('orderCustomerDate') ? $('orderCustomerDate').value : '',
+      notes: $('orderCustomerNotes') ? $('orderCustomerNotes').value : ''
+    };
+
+    var validation = window.OrderService.validateOrder(customer, window.OrderService.getCart());
+    showFieldError('orderCustomerName', 'errorCustomerName', validation.errors.name);
+    showFieldError('orderCustomerPhone', 'errorCustomerPhone', validation.errors.phone);
+    showFieldError('orderCustomerCity', 'errorCustomerCity', validation.errors.city);
+    if (!validation.isValid) {
+      var firstBad = $('orderCustomerName') && validation.errors.name ? $('orderCustomerName')
+        : $('orderCustomerPhone') && validation.errors.phone ? $('orderCustomerPhone')
+        : $('orderCustomerCity');
+      if (firstBad) firstBad.focus();
+      return;
+    }
+
+    var btn = $('btnSubmitOrder');
+    if (btn) btn.disabled = true;
+
+    window.OrderService.submitOrder(customer, null, SHOP_CATEGORY)
+      .then(function (result) {
+        var body = $('orderDrawerBody');
+        var footer = $('orderDrawerFooter');
+        var success = $('orderSuccessScreen');
+        if (body) body.style.display = 'none';
+        if (footer) footer.style.display = 'none';
+        if (success) {
+          success.style.display = 'block';
+          var ref = $('successOrderRefNumber');
+          if (ref) ref.textContent = result.order.orderRef;
+          var waBtn = $('btnSendOrderWhatsApp');
+          if (waBtn) waBtn.href = result.whatsAppUrl;
+        }
+        // Open WhatsApp with the full order as one message.
+        window.open(result.whatsAppUrl, '_blank');
+        updateCartBadge();
+      })
+      .catch(function (err) {
+        if (err && err.errors) {
+          showFieldError('orderCustomerName', 'errorCustomerName', err.errors.name);
+          showFieldError('orderCustomerPhone', 'errorCustomerPhone', err.errors.phone);
+          showFieldError('orderCustomerCity', 'errorCustomerCity', err.errors.city);
+        }
+      })
+      .finally(function () {
+        if (btn) btn.disabled = false;
+      });
+  }
+
+  function resetDrawerForNewOrder() {
+    var success = $('orderSuccessScreen');
+    var body = $('orderDrawerBody');
+    var footer = $('orderDrawerFooter');
+    var form = $('drawerOrderForm');
+    if (success) success.style.display = 'none';
+    if (body) body.style.display = '';
+    if (form) form.reset();
+    renderDrawerItems();
+    closeDrawer();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Events                                                              */
+  /* ------------------------------------------------------------------ */
+  function bindEvents() {
+    // Card grid: quantity steppers + Add to Cart (event delegation).
+    document.addEventListener('click', function (e) {
+      var qtyBtn = e.target.closest('[data-action="dec"], [data-action="inc"]');
+      var card = e.target.closest('.shop-card');
+
+      if (qtyBtn && card) {
+        var stepper = qtyBtn.closest('.shop-qty');
+        var valEl = stepper.querySelector('.shop-qty__value');
+        var qty = parseInt(stepper.getAttribute('data-qty'), 10) || 1;
+        qty = qtyBtn.getAttribute('data-action') === 'inc' ? qty + 1 : Math.max(1, qty - 1);
+        stepper.setAttribute('data-qty', qty);
+        valEl.textContent = qty;
+        return;
+      }
+
+      var addBtn = e.target.closest('.shop-card__add');
+      if (addBtn && card && window.OrderService) {
+        var product = productById(card.getAttribute('data-product-id'));
+        if (!product) return;
+        var stepperEl = card.querySelector('.shop-qty');
+        var addQty = stepperEl ? (parseInt(stepperEl.getAttribute('data-qty'), 10) || 1) : 1;
+        window.OrderService.addItem({
+          id: product.id,
+          name: product.name,
+          price: PRICE_LABEL,
+          image: product.image
+        }, addQty);
+        addBtn.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> Added';
+        setTimeout(function () {
+          addBtn.innerHTML = '<i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Add to Cart';
+        }, 1200);
+        openDrawer();
+        return;
+      }
+
+      // Drawer item stepper / remove (event delegation).
+      var drawerBtn = e.target.closest('.drawer-item-row [data-action]');
+      if (drawerBtn && window.OrderService) {
+        var row = drawerBtn.closest('.drawer-item-row');
+        var itemId = row.getAttribute('data-item-id');
+        var action = drawerBtn.getAttribute('data-action');
+        if (action === 'remove') {
+          window.OrderService.removeItem(itemId);
+        } else {
+          var qtyEl = row.querySelector('.drawer-qty-stepper span');
+          var cur = qtyEl ? parseInt(qtyEl.textContent, 10) || 1 : 1;
+          window.OrderService.updateItemQuantity(itemId, action === 'inc' ? cur + 1 : cur - 1);
+        }
+        renderDrawerItems();
+        updateCartBadge();
+      }
+    });
+
+    var cartBtn = $('shopCartBtn');
+    if (cartBtn) cartBtn.addEventListener('click', openDrawer);
+
+    var closeBtn = $('orderDrawerCloseBtn');
+    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+
+    var backdrop = $('orderDrawerBackdrop');
+    if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeDrawer();
+    });
+
+    var submitBtn = $('btnSubmitOrder');
+    if (submitBtn) submitBtn.addEventListener('click', submitCheckout);
+
+    var newOrderBtn = $('btnStartNewOrder');
+    if (newOrderBtn) newOrderBtn.addEventListener('click', resetDrawerForNewOrder);
+
+    if (window.OrderService && window.OrderService.onCartChange) {
+      window.OrderService.onCartChange(function () {
+        updateCartBadge();
+        var drawer = $('orderDrawer');
+        if (drawer && drawer.classList.contains('is-open')) renderDrawerItems();
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Init                                                                */
+  /* ------------------------------------------------------------------ */
+  function init() {
+    renderGrids();
+    if (!window.OrderService) {
+      console.error('Creative Roots Shop: OrderService (js/orders.js) is not loaded — cart is disabled.');
+      return;
+    }
+    bindEvents();
+    updateCartBadge();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

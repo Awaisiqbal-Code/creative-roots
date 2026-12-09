@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Creative Roots — Corporate Branding & Marketing Solutions</title>
   <meta name="description" content="Creative Roots provides corporate gifting, personalized giveaways, premium printing, exhibition stalls, and brand experiences across Pakistan.">
-  <link rel="stylesheet" href="css/styles.css?v=20261208c">
+  <link rel="stylesheet" href="css/styles.css?v=20261209">
   <link rel="preload" as="image" href="new assets/1.jpeg?v=20261208">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -502,6 +502,7 @@
         <button type="button" class="mobile-search-toggle" aria-label="Toggle search"><i class="fa-solid fa-magnifying-glass"></i></button>
         <a href="find-a-store.html" class="header-store-link" title="Find a Store"><i class="fa-solid fa-location-dot"></i> <span class="header-action-label">Find a Store</span></a>
         <a href="tel:+923347009992" class="header-call-link" title="Call us" aria-label="Call +92 334 7009992"><i class="fa-solid fa-phone"></i> <span class="header-action-label">+92 334 7009992</span></a>
+        <button type="button" class="cart-btn" id="shopCartBtn" aria-label="View cart"><i class="fa-solid fa-cart-shopping"></i><span class="cart-badge" id="cartBadge" style="display:none;">0</span></button>
       </div>
 
       <button class="mobile-menu-toggle" aria-label="Toggle Navigation">
@@ -523,6 +524,7 @@
       <ul class="nav-links">
         <li><a href="about.html">About Us</a></li>
         <li><a href="#services" style="font-weight: 700; color: var(--primary-emerald);"><i class="fa-solid fa-shapes" style="color: var(--accent-orange); margin-right: 4px;"></i> Services</a></li>
+        <li><a href="#shop" style="font-weight: 700; color: var(--primary-emerald);"><i class="fa-solid fa-bag-shopping" style="color: var(--accent-orange); margin-right: 4px;"></i> Shop</a></li>
         <li><a href="contact.html">Book an Appointment</a></li>
         <li><a href="contact.html">Contact Us</a></li>
       </ul>
@@ -684,6 +686,21 @@
       </div>
       <div class="cr-services__footer">
         <a href="#projects" class="view-all-btn cr-services__all" data-category="all">Inquire All Services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 14b. Shop Our Products (Hot Products) ===== -->
+  <section class="cr-shop" id="shop" aria-labelledby="crShopTitle">
+    <div class="container">
+      <div class="cr-shop__head">
+        <span class="cr-shop__eyebrow">Shop Our Products</span>
+        <h2 class="cr-shop__title" id="crShopTitle">Hot Products — Ready to Order</h2>
+        <p class="cr-shop__subtitle">Our most-loved corporate gifts, customised with your logo. Add to cart and send your order on WhatsApp — prices are confirmed before production.</p>
+      </div>
+      <div class="cr-shop__grid" id="shopGrid"></div>
+      <div class="cr-shop__footer">
+        <a href="shop.html" class="view-all-btn cr-shop__all">View All Products <i class="fa-solid fa-arrow-right"></i></a>
       </div>
     </div>
   </section>
@@ -1498,9 +1515,101 @@
     </a>
   </nav>
 
+  <!-- ===== ORDER DRAWER & DIRECT WHATSAPP ORDERING SYSTEM ===== -->
+  <div class="order-drawer-backdrop" id="orderDrawerBackdrop" aria-hidden="true"></div>
+  
+  <aside class="order-drawer" id="orderDrawer" role="dialog" aria-modal="true" aria-labelledby="orderDrawerTitle" aria-hidden="true" data-lenis-prevent="true">
+    <div class="order-drawer-header">
+      <h3 id="orderDrawerTitle"><i class="fa-solid fa-cart-shopping" style="color: var(--accent-orange);"></i> Your Cart (<span class="cart-items-counter">0</span>)</h3>
+      <button type="button" class="order-drawer-close" id="orderDrawerCloseBtn" aria-label="Close Order Drawer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Active Form View -->
+    <div class="order-drawer-body" id="orderDrawerBody" data-lenis-prevent="true">
+      <!-- Items list -->
+      <div class="drawer-items-list" id="drawerItemsList">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Customer Details Form -->
+      <form class="drawer-order-form" id="drawerOrderForm" novalidate>
+        <h4 class="drawer-form-title">Enter Details to Send Order via WhatsApp</h4>
+
+        <div class="form-group">
+          <label for="orderCustomerName">Full Name <span class="req">*</span></label>
+          <input type="text" id="orderCustomerName" class="form-control" placeholder="e.g. Adnan Khan" required autocomplete="name">
+          <div class="form-error-msg" id="errorCustomerName">Please provide your full name.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="orderCustomerPhone">WhatsApp / Mobile Phone <span class="req">*</span></label>
+          <input type="tel" id="orderCustomerPhone" class="form-control" placeholder="e.g. 0300-1234567" required autocomplete="tel">
+          <div class="form-error-msg" id="errorCustomerPhone">Please enter a valid phone number (e.g. 0300-1234567).</div>
+        </div>
+
+        <div class="form-group">
+          <label for="orderCustomerCity">City <span class="req">*</span></label>
+          <input type="text" id="orderCustomerCity" class="form-control" placeholder="e.g. Lahore, Karachi, Islamabad..." required autocomplete="address-level2">
+          <div class="form-error-msg" id="errorCustomerCity">Please enter your city.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="orderCustomerAddress">Company Name / Delivery Address</label>
+          <input type="text" id="orderCustomerAddress" class="form-control" placeholder="Office address or company name" autocomplete="street-address">
+        </div>
+
+        <div class="form-group">
+          <label for="orderCustomerDate">Date Required / Event Deadline</label>
+          <input type="date" id="orderCustomerDate" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label for="orderCustomerNotes">Branding &amp; Customization Notes</label>
+          <textarea id="orderCustomerNotes" class="form-control" rows="3" placeholder="Provide logo stamping preferences, custom colors, or specific quantity notes..."></textarea>
+        </div>
+      </form>
+    </div>
+
+    <div class="order-drawer-footer" id="orderDrawerFooter">
+      <button type="button" class="btn-place-order" id="btnSubmitOrder" style="background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);">
+        <i class="fa-brands fa-whatsapp"></i> <span>Send Order on WhatsApp</span> <i class="fa-solid fa-arrow-right"></i>
+      </button>
+      <p class="shop-cod-note">Cash on Delivery (COD) available — final price, advance &amp; delivery are confirmed with you on WhatsApp before production begins.</p>
+    </div>
+
+    <!-- Success View (Hidden initially) -->
+    <div class="order-success-screen" id="orderSuccessScreen" style="display: none;">
+      <div class="success-icon-badge">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 style="font-size: 1.4rem; font-weight: 800; color: var(--primary-navy, #132238); margin-bottom: 6px;">Opening WhatsApp...</h3>
+      <p style="font-size: 0.9rem; color: #64748b;">Your order request has been logged successfully.</p>
+      
+      <div>
+        <span class="success-order-ref" id="successOrderRefNumber">CR-2026-0000</span>
+      </div>
+
+      <p style="font-size: 0.85rem; color: #475569; margin-bottom: 20px; line-height: 1.5;">
+        If WhatsApp did not open automatically, click the button below to send your order:
+      </p>
+
+      <a href="#" target="_blank" rel="noopener noreferrer" class="btn-send-whatsapp-order" id="btnSendOrderWhatsApp">
+        <i class="fa-brands fa-whatsapp"></i> Open WhatsApp Now
+      </a>
+
+      <button type="button" class="btn-new-order-reset" id="btnStartNewOrder">
+        Start Another Order
+      </button>
+    </div>
+  </aside>
+
   <!-- Lenis Smooth Scroll Engine -->
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="js/script.js?v=20261208"></script>
+  <script src="js/orders.js?v=20261209"></script>
+  <script src="js/shop.js?v=20261209"></script>
 </body>
 </html>
 
