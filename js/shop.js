@@ -4,8 +4,10 @@
  * full listing on shop.html (#shopAllGrid), and powers the slide-out cart
  * drawer with WhatsApp checkout.
  *
- * Data: 5 best-selling single products, chosen because they sell (mug,
- * diary, bottle, pen, gift box). Each card shows ONE clean product photo.
+ * Data: 9 best-selling single products, chosen because they sell (mug,
+ * diary, bottle, pen, gift box, keychain, T-shirt, cap, tote bag). Each card
+ * shows ONE clean product photo, and the photo + name link to the product
+ * detail page (product-detail.html?id=...).
  * Prices are NOT listed anywhere on this site — every product shows
  * Prices (9 Dec 2026, jan's rule): ShopeeFast's prices as base, MRP set
  * ~1.4x higher and rounded, exactly 30% OFF — sale lands at/below the
@@ -139,13 +141,15 @@
     return '' +
       '<article class="shop-card" data-product-id="' + p.id + '">' +
         '<div class="shop-card__media">' +
-          '<img src="' + p.image + '" alt="' + escapeHtml(p.name) + '" loading="lazy">' +
-          '<img src="' + p.hoverImage + '" alt="" aria-hidden="true" loading="lazy" class="shop-card__img--hover">' +
-          '<span class="shop-card__badge">' + escapeHtml(p.badge) + '</span>' +
+          '<a class="shop-card__link" href="product-detail.html?id=' + p.id + '" aria-label="' + escapeHtml(p.name) + ' — view details">' +
+            '<img src="' + p.image + '" alt="' + escapeHtml(p.name) + '" loading="lazy">' +
+            '<img src="' + p.hoverImage + '" alt="" aria-hidden="true" loading="lazy" class="shop-card__img--hover">' +
+            '<span class="shop-card__badge">' + escapeHtml(p.badge) + '</span>' +
+          '</a>' +
           '<button type="button" class="shop-card__quickadd">Add to Cart</button>' +
         '</div>' +
         '<div class="shop-card__body">' +
-          '<h3 class="shop-card__name">' + escapeHtml(p.name) + '</h3>' +
+          '<h3 class="shop-card__name"><a href="product-detail.html?id=' + p.id + '">' + escapeHtml(p.name) + '</a></h3>' +
           '<p class="shop-card__desc">' + escapeHtml(p.description) + '</p>' +
           '<p class="shop-card__price">' +
             '<span class="shop-price__sale">Rs ' + fmtPrice(p.price) + '</span>' +
@@ -431,6 +435,14 @@
       });
     }
   }
+
+  /* ------------------------------------------------------------------ */
+  /* Exposed for the product detail page (product-detail.html)          */
+  /* ------------------------------------------------------------------ */
+  // product-detail.js reads the product list + reuses cardHtml for the
+  // Related Products row. shop.js still owns the cart + grids.
+  window.CR_SHOP_PRODUCTS = SHOP_PRODUCTS;
+  window.CR_SHOP_CARD_HTML = cardHtml;
 
   /* ------------------------------------------------------------------ */
   /* Init                                                                */
