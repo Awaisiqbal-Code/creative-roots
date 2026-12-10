@@ -93,6 +93,10 @@
     if (saleEl) saleEl.textContent = 'Rs ' + fmtPrice(product.price);
     var mrpEl = $('pdMrp');
     if (mrpEl) mrpEl.textContent = 'Rs ' + fmtPrice(product.mrp);
+    /* Discount badge: computed per product (jan, 10 Dec 2026) — the old
+       static "30% OFF" badge is replaced by the real varied % here. */
+    var discEl = $('pdDiscount');
+    if (discEl) discEl.textContent = Math.round((1 - product.price / product.mrp) * 100) + '% OFF';
 
     // Gallery: main photo + hover photo as the two views
     var images = [product.image, product.hoverImage].filter(function (x) { return !!x; });
