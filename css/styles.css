@@ -7783,6 +7783,37 @@ button, input, select {
   box-shadow: var(--shadow-card);
 }
 
+/* Rotating LIGHT around each service card box (brand green/orange/gold) —
+   a glowing border whose colours travel around the edges of the square box. */
+@property --cr-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.cr-service-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 3px;
+  background: conic-gradient(from var(--cr-angle), #14532d, #F47721, #fbbf24, #15803d, #14532d);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: crAngleSpin 4s linear infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+@keyframes crAngleSpin {
+  to { --cr-angle: 360deg; }
+}
+
+/* The CTA tile spans the full grid row (9 tiles in a 4-col grid: 8 services + CTA banner) */
+.cr-service-card--cta {
+  grid-column: 1 / -1;
+}
+
 /* Service cards: the reveal (scroll-in) transition must win over the card's own
    hover transition, otherwise the left-to-right cascade is instant/invisible. */
 .cr-service-card.reveal-left,
@@ -7884,45 +7915,6 @@ button, input, select {
   aspect-ratio: 1 / 1;
   overflow: hidden;
   background: #f1f5f9;
-}
-
-/* Rotating brand ring badge on each service card photo (green/orange/gold, spins round and round) */
-.cr-service-card__spin {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2;
-  box-shadow: 0 4px 14px rgba(19, 34, 56, 0.35);
-}
-.cr-service-card__spin::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, #14532d, #F47721, #fbbf24, #15803d, #14532d);
-  animation: spinBadge 5s linear infinite;
-}
-.cr-service-card__spin::after {
-  content: '';
-  position: absolute;
-  inset: 4px;
-  border-radius: 50%;
-  background: #fff;
-}
-.cr-service-card__spin i {
-  position: relative;
-  z-index: 1;
-  color: #b45309;
-  font-size: 0.95rem;
-}
-@keyframes spinBadge {
-  to { transform: rotate(360deg); }
 }
 
 /* Tag pill on each service card photo */

@@ -1,6 +1,6 @@
 /**
  * Creative Roots — Central Categories Configuration Database
- * Single Source of Truth for all 6 Primary Categories
+ * Single Source of Truth for all 8 Primary Categories
  * 100% Real Production Data — Zero Dummy Content — Zero Prices (Direct Enterprise Ordering)
  */
 
@@ -566,6 +566,147 @@
           quote: 'The print quality on our velvet-finish corporate folders is second to none. Our client presentations look substantially more prestigious.',
           client: 'Zainab Bilal',
           company: 'Brand Lead, Innovate Digital',
+          rating: 5
+        }
+      ]
+    },
+
+    'corporate-events': {
+      slug: 'corporate-events',
+      aliases: ['events', 'corporate-event', 'event-branding', 'event-setup', 'conferences'],
+      name: 'Corporate Events',
+      tagline: 'Complete Branding, Backdrops & Setup for Corporate Events',
+      heroImage: 'new assets/6.jpeg?v=20261208',
+      badge: '✦ EVENT READY',
+      iconSvg: 'images/services/corporate-events.svg',
+      photo: 'images/projects/stalls/stalls-1.jpg',
+      description: 'From stage backdrops and branded entry arches to event badges, banners and giveaways — Creative Roots designs, prints and installs complete branding for corporate conferences, product launches, seminars and award nights across Pakistan.',
+      seo: {
+        title: 'Corporate Events Branding & Setup — Creative Roots',
+        description: 'Stage backdrops, entry arches, media walls, delegate badges and full event branding for corporate conferences, launches and award nights across Pakistan.',
+        ogImage: 'new assets/6.jpeg?v=20261208'
+      },
+      highlights: [
+        {
+          icon: 'fa-solid fa-champagne-glasses',
+          title: 'Stage Backdrops & Branding',
+          desc: 'Large-format stage backdrops, step-and-repeat media walls and branded podiums for conferences and launches.'
+        },
+        {
+          icon: 'fa-solid fa-door-open',
+          title: 'Entry Arches & Signage',
+          desc: 'Branded entry gates, welcome arches, directional signage and registration desks that greet every guest.'
+        },
+        {
+          icon: 'fa-solid fa-id-card',
+          title: 'Badges, Lanyards & Kits',
+          desc: 'Custom printed delegate badges, lanyards, wristbands, table cards and welcome kits for every attendee.'
+        },
+        {
+          icon: 'fa-solid fa-truck-fast',
+          title: 'On-Site Installation',
+          desc: 'Our team installs all branding before your event and removes it after — in Lahore, Karachi, Islamabad and nationwide.'
+        }
+      ],
+      items: [
+        {
+          id: 'events-item-01',
+          name: 'Grand Stage Backdrop',
+          description: 'Large-format printed stage backdrop with sharp colours and seamless finishing for conferences and launches.',
+          image: 'images/projects/stalls/stalls-1.jpg',
+          badge: 'Premium',
+          tag: 'Event Stage'
+        },
+        {
+          id: 'events-item-02',
+          name: 'Branded Entry Arch',
+          description: 'Custom branded entry arch and welcome gate that makes every guest feel the event from the first step.',
+          image: 'images/projects/stalls/stalls-2.jpg',
+          badge: 'Bestseller',
+          tag: 'Event Entry'
+        },
+        {
+          id: 'events-item-03',
+          name: 'Step & Repeat Media Wall',
+          description: 'Photo-ready media wall with your logo repeated elegantly — made for press photos and social media.',
+          image: 'images/projects/stalls/stalls-3.jpg',
+          badge: 'Popular',
+          tag: 'Photo Wall'
+        },
+        {
+          id: 'events-item-04',
+          name: 'Event Registration Desk',
+          description: 'Fully branded registration desk with backdrop, signage and counter branding for smooth check-ins.',
+          image: 'images/projects/stalls/stalls-4.jpg',
+          badge: 'Custom Build',
+          tag: 'Registration'
+        },
+        {
+          id: 'events-item-05',
+          name: 'Conference Banners & Standees',
+          description: 'Roll-up standees, hanging banners and directional signage printed in vibrant event colours.',
+          image: 'images/projects/stalls/stalls-5.jpg',
+          badge: 'Trending',
+          tag: 'Event Banners'
+        },
+        {
+          id: 'events-item-06',
+          name: 'Delegate Badges & Lanyards',
+          description: 'Printed delegate badges, lanyards, wristbands and table cards — personalised for every attendee.',
+          image: 'images/projects/stalls/stalls-6.jpg',
+          badge: 'New',
+          tag: 'Event Kits'
+        },
+        {
+          id: 'events-item-07',
+          name: 'Award Night Stage Setup',
+          description: 'Complete award-night stage branding — backdrop, podium, banners and photo wall in one package.',
+          image: 'images/projects/stalls/stalls-7.jpg',
+          badge: 'Exclusive',
+          tag: 'Award Night'
+        },
+        {
+          id: 'events-item-08',
+          name: 'Product Launch Display',
+          description: 'Launch-stage display with branded backdrop, product pedestal and reveal setup for new products.',
+          image: 'images/projects/stalls/stalls-8.jpg',
+          badge: 'New',
+          tag: 'Launch Setup'
+        }
+      ],
+      process: [
+        {
+          step: '01',
+          title: 'Share Your Event Details',
+          desc: 'Tell us the venue, date, audience and branding you need.'
+        },
+        {
+          step: '02',
+          title: 'Design & Approval',
+          desc: 'We design your stage, banners and kits — you approve before printing.'
+        },
+        {
+          step: '03',
+          title: 'Printing & Production',
+          desc: 'Everything printed, finished and quality-checked in-house.'
+        },
+        {
+          step: '04',
+          title: 'Installation & Support',
+          desc: 'We install at your venue and stay on call during the event.'
+        }
+      ],
+      testimonials: [
+        {
+          quote: 'Creative Roots branded our entire annual conference — stage backdrop, entry arch, badges and giveaways. Everything arrived on time and looked world-class.',
+          client: 'Bilal Ahmed',
+          company: 'Events Manager, Tech Summit Pakistan',
+          rating: 5
+        },
+        {
+          quote: 'Our product launch looked premium because of their stage setup and media wall. The team installed everything a day early and stayed till the event ended.',
+          client: 'Mahnoor Khan',
+          company: 'Marketing Head, BrightFuture Group',
           rating: 5
         }
       ]
