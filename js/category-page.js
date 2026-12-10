@@ -289,13 +289,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
     relatedGrid.innerHTML = otherCategories.map(other => `
       <a href="category.html?slug=${other.slug}" class="related-cat-card">
-        <div class="related-cat-icon">
-          <img src="${other.iconSvg}" alt="${other.name}" width="32" height="32" loading="lazy">
-        </div>
-        <h3>${other.name}</h3>
-        <p>${other.tagline}</p>
-        <span class="related-cat-link">
-          Explore <i class="fa-solid fa-arrow-right"></i>
+        <span class="related-cat-photo">
+          <img src="${other.photo}" alt="${other.name}" loading="lazy">
+        </span>
+        <span class="related-cat-body">
+          <h3>${other.name}</h3>
+          <span class="related-cat-count">${other.items.length} Products</span>
+          <p>${other.tagline}</p>
+          <span class="related-cat-btn">Explore Now</span>
         </span>
       </a>
     `).join('');

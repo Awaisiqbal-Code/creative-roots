@@ -21,6 +21,7 @@
       heroImage: 'new assets/1.jpeg?v=20261208',
       badge: '✦ EXECUTIVE COLLECTION',
       iconSvg: 'images/services/corporate-giveaways.svg',
+      photo: 'images/projects/giveaways/giveaways-1.jpg',
       description: 'Elevate your enterprise brand prestige with handcrafted rigid gift boxes, executive onboarding kits, custom drinkware, and premium corporate merchandise manufactured for leading multinationals across Pakistan.',
       seo: {
         title: 'Corporate Giveaways & Luxury Executive Gift Boxes — Creative Roots',
@@ -259,6 +260,7 @@
       heroImage: 'new assets/2.jpeg?v=20261208',
       badge: '✦ COLOR CALIBRATED',
       iconSvg: 'images/services/digital-printing.svg',
+      photo: 'images/projects/digital/digital-1.jpg',
       description: 'Industrial digital press technology delivering photorealistic color accuracy, crisp typography, and rapid on-demand turnarounds for corporate brochures, presentation folders, product catalogs, and marketing collateral.',
       seo: {
         title: 'High-Resolution Digital Printing Services — Creative Roots',
@@ -577,6 +579,7 @@
       heroImage: 'new assets/3.jpeg?v=20261208',
       badge: '✦ INDUSTRIAL CAPACITY',
       iconSvg: 'images/services/offset-printing.svg',
+      photo: 'images/projects/offset/offset-1.jpg',
       description: 'Heavyweight Heidelberg multi-color offset presses engineered for cost-effective massive volume runs. Specializing in folding cartons, spot UV stationery, corporate annual reports, luxury paper shopping bags, and corrugated packaging.',
       seo: {
         title: 'Industrial Offset Printing & Custom Packaging Boxes — Creative Roots',
@@ -815,6 +818,7 @@
       heroImage: 'new assets/4.jpeg?v=20261208',
       badge: '✦ WEATHER TESTED',
       iconSvg: 'images/services/outdoor-branding.svg',
+      photo: 'images/projects/outdoor/outdoor-1.jpg',
       description: 'Architectural outdoor signage engineering: 3D illuminated acrylic LED channel letters, pylon monolith signs, shopfront fascia cladding, commercial vehicle fleet wraps, and high-rise building branding built to withstand Pakistan extreme weather.',
       seo: {
         title: 'Outdoor Signage & Architectural Branding — Creative Roots',
@@ -1053,6 +1057,7 @@
       heroImage: 'new assets/5.jpeg?v=20261208',
       badge: '✦ UV STABILIZED',
       iconSvg: 'images/services/panaflex-printing.svg',
+      photo: 'images/projects/panaflex/panaflex-1.jpg',
       description: 'Super-wide 3.2-meter and 5-meter seamless flex printing using original Japanese solvent and UV curable inks. Built for massive highway billboards, backlit shop signs, roll-up display standees, stage backdrops, and event streamers.',
       seo: {
         title: 'Large-Format Panaflex & Billboard Printing — Creative Roots',
@@ -1291,6 +1296,7 @@
       heroImage: 'new assets/6.jpeg',
       badge: '✦ AWARD WINNING 3D',
       iconSvg: 'images/services/exhibition-stalls.svg',
+      photo: 'images/projects/stalls/stalls-1.jpg',
       description: 'Complete end-to-end exhibition stall design, engineering, and turnkey carpentry fabrication for major expos at Expo Centre Lahore, Karachi Expo, and Pak-China Friendship Centre Islamabad.',
       seo: {
         title: 'Custom 3D Exhibition Stall Design & Fabrication — Creative Roots',
@@ -1657,6 +1663,7 @@
       heroImage: 'new assets/7.jpeg',
       badge: '✦ CLEAN ENERGY DIVISION',
       iconSvg: 'images/services/solar-solutions.svg',
+      photo: 'images/projects/solar/solar-1.jpg',
       description: 'Harness the power of the sun with turnkey solar power systems engineered by Roots Energy Solutions. We provide end-to-end residential, commercial, and industrial solar solutions including Tier-1 solar panels, hybrid inverters, lithium energy storage, and customized elevated rooftop mounting structures across Pakistan.',
       seo: {
         title: 'Roots Energy Solutions — Reliable Solar Power Systems | Creative Roots',
