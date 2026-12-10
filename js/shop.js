@@ -54,7 +54,7 @@
       name: 'Executive Pen',
       description: 'Metal executive pen with your logo printed on the barrel.',
       image: 'images/shop_pen_v5.jpg',
-      hoverImage: 'images/shop_pen_hover7.jpg',
+      hoverImage: 'images/shop_pen_hover8.jpg',
       price: 70, mrp: 100,
       badge: 'Executive'
     },
