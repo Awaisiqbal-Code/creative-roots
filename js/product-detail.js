@@ -110,14 +110,21 @@
       }).join('');
     }
 
-    // Specs table — only verified facts (no invented dimensions / MOQ / colours)
+    // Specs table — per-product details (material / colour / style, from the
+    // product's own description + photo) plus the common rows. No invented
+    // dimensions, MOQ or colours.
     var specs = $('pdSpecs');
     if (specs) {
-      specs.innerHTML = '' +
-        '<tr><th>Product</th><td>' + escapeHtml(product.name) + '</td></tr>' +
-        '<tr><th>Customisation</th><td>Your logo printed on it (branding spot shown in the photos)</td></tr>' +
+      var rows = '<tr><th>Product</th><td>' + escapeHtml(product.name) + '</td></tr>';
+      (product.details || []).forEach(function (d) {
+        rows += '<tr><th>' + escapeHtml(d[0]) + '</th><td>' + escapeHtml(d[1]) + '</td></tr>';
+      });
+      rows += '' +
+        '<tr><th>Best for</th><td>Corporate gifts, events, giveaways &amp; team use</td></tr>' +
+        '<tr><th>Sold as</th><td>Single piece (price per piece)</td></tr>' +
         '<tr><th>Price</th><td>Rs ' + fmtPrice(product.price) + ' <s>Rs ' + fmtPrice(product.mrp) + '</s> — 30% OFF</td></tr>' +
         '<tr><th>Availability</th><td>In Stock</td></tr>';
+      specs.innerHTML = rows;
     }
 
     // Share links

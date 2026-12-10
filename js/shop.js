@@ -31,7 +31,12 @@
       image: 'images/shop_mug_v4.jpg',
       hoverImage: 'images/shop_mug_hover3.jpg',
       price: 140, mrp: 200,
-      badge: 'Bestseller'
+      badge: 'Bestseller',
+      details: [
+        ['Material', 'Ceramic'],
+        ['Colour', 'White'],
+        ['Customisation', 'Your logo printed on the mug']
+      ]
     },
     {
       id: 'shop-02',
@@ -40,7 +45,12 @@
       image: 'images/shop_diary_v5.jpg',
       hoverImage: 'images/shop_diary_hover4.jpg',
       price: 350, mrp: 500,
-      badge: 'Popular'
+      badge: 'Popular',
+      details: [
+        ['Binding', 'Hardbound'],
+        ['Colours shown', 'White & Black'],
+        ['Customisation', 'Your logo printed on the cover']
+      ]
     },
     {
       id: 'shop-03',
@@ -49,7 +59,13 @@
       image: 'images/shop_bottle_v7.jpg',
       hoverImage: 'images/shop_bottle_hover3.jpg',
       price: 420, mrp: 600,
-      badge: 'Trending'
+      badge: 'Trending',
+      details: [
+        ['Material', 'Stainless steel (insulated)'],
+        ['Colour', 'White'],
+        ['Feature', 'Keeps drinks hot or cold'],
+        ['Customisation', 'Your logo printed on the bottle']
+      ]
     },
     {
       id: 'shop-04',
@@ -58,7 +74,12 @@
       image: 'images/shop_pen_v5.jpg',
       hoverImage: 'images/shop_pen_hover9.jpg',
       price: 70, mrp: 100,
-      badge: 'Executive'
+      badge: 'Executive',
+      details: [
+        ['Material', 'Metal'],
+        ['Colour', 'Black with gold trim'],
+        ['Customisation', 'Your logo printed on the barrel']
+      ]
     },
     {
       id: 'shop-05',
@@ -67,7 +88,12 @@
       image: 'images/shop_giftbox_v3.jpg',
       hoverImage: 'images/shop_giftbox_life.jpg',
       price: 2800, mrp: 4000,
-      badge: 'Premium'
+      badge: 'Premium',
+      details: [
+        ['Type', 'Rigid gift box'],
+        ['Colour', 'Dark green'],
+        ['Customisation', 'Your logo printed on the lid']
+      ]
     },
     {
       id: 'shop-06',
@@ -76,7 +102,12 @@
       image: 'images/shop_keychain_v1.jpg',
       hoverImage: 'images/shop_keychain_hover2.jpg',
       price: 56, mrp: 80,
-      badge: 'New'
+      badge: 'New',
+      details: [
+        ['Material', 'Metal'],
+        ['Colour', 'Black'],
+        ['Customisation', 'Your logo printed on the keychain']
+      ]
     },
     {
       id: 'shop-07',
@@ -85,7 +116,12 @@
       image: 'images/shop_tshirt_v1.jpg',
       hoverImage: 'images/shop_tshirt_hover1.jpg',
       price: 490, mrp: 700,
-      badge: 'New'
+      badge: 'New',
+      details: [
+        ['Style', 'Polo T-shirt'],
+        ['Colour', 'Black'],
+        ['Customisation', 'Your logo printed on the T-shirt']
+      ]
     },
     {
       id: 'shop-08',
@@ -94,7 +130,12 @@
       image: 'images/shop_cap_v1.jpg',
       hoverImage: 'images/shop_cap_hover2.jpg',
       price: 350, mrp: 500,
-      badge: 'New'
+      badge: 'New',
+      details: [
+        ['Style', 'Baseball cap'],
+        ['Colour', 'Black'],
+        ['Customisation', 'Your logo printed on the cap']
+      ]
     },
     {
       id: 'shop-09',
@@ -103,7 +144,12 @@
       image: 'images/shop_totebag_v1.jpg',
       hoverImage: 'images/shop_totebag_hover1.jpg',
       price: 420, mrp: 600,
-      badge: 'New'
+      badge: 'New',
+      details: [
+        ['Material', 'Canvas'],
+        ['Colour', 'Cream with black handles'],
+        ['Customisation', 'Your logo printed on the tote bag']
+      ]
     }
   ];
 
