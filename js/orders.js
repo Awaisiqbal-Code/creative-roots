@@ -315,10 +315,16 @@
       return { synced: false, message: 'No backend API configured. Order stored in local service layer.' };
     }
 
+    // NOTE: 'text/plain' (not 'application/json') keeps this a CORS "simple"
+    // request, so the browser sends NO preflight OPTIONS. Apps Script web
+    // apps do not answer OPTIONS, and a preflight failure blocks the POST
+    // entirely (the order would silently never reach the Sheet). The script
+    // reads e.postData.contents and parses the JSON regardless of the
+    // content type, so text/plain is safe here.
     const response = await fetch(backendEndpoint, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'text/plain'
       },
       body: JSON.stringify(orderPayload)
     });
