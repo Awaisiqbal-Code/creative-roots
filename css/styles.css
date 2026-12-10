@@ -8322,3 +8322,115 @@ button, input, select {
 @media (max-width: 768px) {
   .header-actions .cart-btn.has-items { min-width: 58px; padding: 0 12px; }
 }
+
+/* ===== Track My Order page (jan, 10 Dec 2026) ===== */
+/* Customer enters their order reference and sees the 3-step timeline:
+   Order Placed -> Support Team Contact (2-3 min) -> Production & Delivery. */
+.track-form {
+  display: flex;
+  gap: 10px;
+  max-width: 560px;
+  margin: 0 auto 10px;
+}
+.track-form input {
+  flex: 1;
+  padding: 13px 16px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  outline: none;
+}
+.track-form input:focus { border-color: var(--accent-orange); }
+.btn-track {
+  padding: 13px 22px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent-orange);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-track:hover { background: var(--primary-emerald); }
+.track-form-hint {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #64748b;
+  max-width: 560px;
+  margin: 0 auto 28px;
+}
+.track-result { max-width: 640px; margin: 0 auto; text-align: left; }
+.track-ref-line { font-size: 1.05rem; margin-bottom: 6px; }
+.track-order-summary {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  margin-bottom: 20px;
+}
+.track-steps { display: flex; flex-direction: column; gap: 0; margin-bottom: 20px; }
+.track-step {
+  display: flex;
+  gap: 14px;
+  padding: 16px 0;
+  position: relative;
+  opacity: 0.55;
+}
+.track-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 52px;
+  bottom: -6px;
+  width: 2px;
+  background: #e2e8f0;
+}
+.track-step__icon {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+}
+.track-step.is-done { opacity: 1; }
+.track-step.is-done .track-step__icon { background: var(--primary-emerald); color: #fff; }
+.track-step.is-next { opacity: 1; }
+.track-step.is-next .track-step__icon {
+  background: var(--accent-orange);
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(244, 119, 33, 0.2);
+}
+.track-step__body h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 3px; }
+.track-step__body p { font-size: 0.92rem; color: #475569; line-height: 1.5; margin-bottom: 4px; }
+.track-step__time {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-orange);
+}
+.track-note { font-size: 0.88rem; color: #64748b; line-height: 1.5; margin-bottom: 18px; }
+.btn-track-order {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--primary-navy, #132238);
+  border: 1.5px solid #e2e8f0;
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.btn-track-order:hover { border-color: var(--accent-orange); color: var(--accent-orange); }
+@media (max-width: 560px) {
+  .track-form { flex-direction: column; }
+  .btn-track { width: 100%; }
+}

@@ -439,6 +439,8 @@
           if (ref) ref.textContent = result.order.orderRef;
           var waBtn = $('btnSendOrderWhatsApp');
           if (waBtn) waBtn.href = result.whatsAppUrl;
+          var trackBtn = $('btnTrackOrder');
+          if (trackBtn) trackBtn.href = 'track-order.html?ref=' + encodeURIComponent(result.order.orderRef);
         }
         // Open WhatsApp with the full order as one message.
         window.open(result.whatsAppUrl, '_blank');
