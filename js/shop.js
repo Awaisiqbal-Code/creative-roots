@@ -26,8 +26,8 @@
       id: 'shop-01',
       name: 'Customised Mug',
       description: 'Premium ceramic mug with your logo printed on it.',
-      image: 'images/shop_mug_v3.jpg',
-      hoverImage: 'images/shop_mug_hover2.jpg',
+      image: 'images/shop_mug_v4.jpg',
+      hoverImage: 'images/shop_mug_hover3.jpg',
       price: 140, mrp: 200,
       badge: 'Bestseller'
     },
