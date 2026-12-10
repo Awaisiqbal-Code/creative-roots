@@ -8291,3 +8291,34 @@ button, input, select {
 .subnav-links a.nav-shop-btn i { color: #fff; margin-right: 0; }
 /* Services standalone page: two footer buttons side by side. */
 .cr-services--page .cr-services__footer { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+/* ===== Prominent header cart (jan, 10 Dec 2026) ===== */
+/* When items are selected, the header cart turns into an orange pill
+   showing the count at the top, so the customer can see it and order
+   directly from there (desktop + mobile). */
+.header-actions .cart-btn.has-items {
+  background: var(--accent-orange);
+  color: #fff;
+  width: auto;
+  min-width: 66px;
+  padding: 0 14px;
+  border-radius: 999px;
+  gap: 7px;
+  box-shadow: 0 3px 10px rgba(244, 119, 33, 0.35);
+}
+.header-actions .cart-btn.has-items:hover {
+  background: var(--primary-emerald);
+  color: #fff;
+}
+.header-actions .cart-btn.has-items .cart-count-label {
+  display: inline-block !important;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.header-actions .cart-btn.has-items .cart-badge {
+  display: none !important;
+}
+@media (max-width: 768px) {
+  .header-actions .cart-btn.has-items { min-width: 58px; padding: 0 12px; }
+}

@@ -291,6 +291,24 @@
     badge.style.display = count > 0 ? 'flex' : 'none';
     var counters = document.querySelectorAll('.cart-items-counter');
     for (var i = 0; i < counters.length; i++) counters[i].textContent = count;
+    /* Prominent cart (jan, 10 Dec 2026): when items are selected, the header
+       cart turns into an orange pill showing the count at the top, so the
+       customer can see it and order directly from there. */
+    var btn = $('shopCartBtn');
+    var label = $('cartCountLabel');
+    if (btn) {
+      if (count > 0) {
+        btn.classList.add('has-items');
+        btn.setAttribute('aria-label', 'View cart, ' + count + (count === 1 ? ' item' : ' items'));
+      } else {
+        btn.classList.remove('has-items');
+        btn.setAttribute('aria-label', 'View cart');
+      }
+    }
+    if (label) {
+      label.textContent = count;
+      label.style.display = count > 0 ? 'inline-block' : 'none';
+    }
   }
 
   /* ------------------------------------------------------------------ */
