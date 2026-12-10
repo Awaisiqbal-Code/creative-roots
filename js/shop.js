@@ -177,6 +177,20 @@
         ['Colour', 'Black with gold print'],
         ['Customisation', 'Your photo and name printed on the shawl']
       ]
+    },
+    {
+      id: 'shop-12',
+      name: 'Customised 2027 Calendar',
+      description: 'Customised 2027 calendar with your logo printed on it.',
+      image: 'images/shop_calendar_v1.jpg',
+      hoverImage: 'images/shop_calendar_hover1.jpg',
+      price: 350, mrp: 500,
+      badge: 'New',
+      details: [
+        ['Year', '2027'],
+        ['Formats', 'Wall, desk & pocket calendars'],
+        ['Customisation', 'Your logo printed on the calendar']
+      ]
     }
   ];
 
