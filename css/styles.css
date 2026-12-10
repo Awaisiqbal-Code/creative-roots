@@ -4283,6 +4283,17 @@ button, input, select {
   position: relative;
   display: flex;
   align-items: center;
+  /* Hidden by default — appears when the visitor hovers the WhatsApp
+     icon, so the bottom-left stays clean instead of a permanent white pill. */
+  opacity: 0;
+  transform: translateX(-6px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.floating-whatsapp-widget:hover .whatsapp-chat-bubble,
+.floating-whatsapp-widget:focus-visible .whatsapp-chat-bubble {
+  opacity: 1;
+  transform: translateX(0);
 }
 .whatsapp-chat-bubble::before {
   content: '';
