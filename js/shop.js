@@ -75,6 +75,15 @@
       hoverImage: 'images/shop_keychain_hover1.jpg',
       price: 56, mrp: 80,
       badge: 'New'
+    },
+    {
+      id: 'shop-07',
+      name: 'Customised T-Shirt',
+      description: 'Black polo T-shirt with your logo printed on it.',
+      image: 'images/shop_tshirt_v1.jpg',
+      hoverImage: 'images/shop_tshirt_hover1.jpg',
+      price: 490, mrp: 700,
+      badge: 'New'
     }
   ];
 
