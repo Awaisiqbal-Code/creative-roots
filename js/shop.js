@@ -8,16 +8,12 @@
  * diary, bottle, pen, gift box, keychain, T-shirt, cap, tote bag). Each card
  * shows ONE clean product photo, and the photo + name link to the product
  * detail page (product-detail.html?id=...).
- * Prices (10 Dec 2026, jan's rule — REPLACES the old uniform 30% OFF):
- * ShopeeFast/market price is the base; MRP is set above it and the
- * discount VARIES per product (5%-15%), it is never the same on all.
- * Cheap items get ~14-15% off, expensive items ~5% off. Sale always
- * lands above the market base. Mug base 150 -> 200/170 (15%), Diary
- * base 350 -> 500/430 (14%), Bottle base 420 -> 600/540 (10%), Pen
- * base 80 -> 100/85 (15%), Gift Box base 3000 -> 4000/3800 (5%),
- * Keychain base 60 -> 80/68 (15%), T-Shirt base 500 -> 700/600
- * (14%), Cap -> 500/450 (10%), Tote -> 600/510 (15%), Cushion base
- * 650 -> 900/800 (11%), Shawl base 1500 -> 2000/1900 (5%),
+ * Prices (10 Dec 2026, jan's REAL prices — Adnan/jan gave them):
+ * Attractive 9-ending prices (jan: 499, 459, 659, 649 style). No fake
+ * discount: MRP equals the price, so no MRP/OFF is shown. Mug 449,
+ * Diary 649, Bottle 1049, Pen 149, Keychain 249, T-Shirt 1349,
+ * Cap 349, Tote 999, Cushion 1999, Shawl 2499, Calendar 499.
+ * Gift Box: jan gave no price, still 3800/4000 (5% OFF).
  * Calendar -> 500/440 (12%). Cart shows line totals + grand total;
  * WhatsApp order too. The order is sent as ONE WhatsApp message to
  * +92 334 7009992 via the existing OrderService (js/orders.js).
@@ -36,7 +32,7 @@
       description: 'Premium ceramic mug with your logo printed on it.',
       image: 'images/shop_mug_v4.jpg',
       hoverImage: 'images/shop_mug_hover3.jpg',
-      price: 170, mrp: 200,
+      price: 449, mrp: 449,
       badge: 'Bestseller',
       details: [
         ['Material', 'Ceramic'],
@@ -50,7 +46,7 @@
       description: 'Hardbound diary with your logo printed on the cover.',
       image: 'images/shop_diary_v5.jpg',
       hoverImage: 'images/shop_diary_hover4.jpg',
-      price: 430, mrp: 500,
+      price: 649, mrp: 649,
       badge: 'Popular',
       details: [
         ['Binding', 'Hardbound'],
@@ -64,7 +60,7 @@
       description: 'Steel insulated bottle with your logo. Keeps drinks hot or cold.',
       image: 'images/shop_bottle_v7.jpg',
       hoverImage: 'images/shop_bottle_hover3.jpg',
-      price: 540, mrp: 600,
+      price: 1049, mrp: 1049,
       badge: 'Trending',
       details: [
         ['Material', 'Stainless steel (insulated)'],
@@ -79,7 +75,7 @@
       description: 'Metal executive pen with your logo printed on the barrel.',
       image: 'images/shop_pen_v5.jpg',
       hoverImage: 'images/shop_pen_hover9.jpg',
-      price: 85, mrp: 100,
+      price: 149, mrp: 149,
       badge: 'Executive',
       details: [
         ['Material', 'Metal'],
@@ -107,7 +103,7 @@
       description: 'Metal keychain with your logo printed on it.',
       image: 'images/shop_keychain_v1.jpg',
       hoverImage: 'images/shop_keychain_hover2.jpg',
-      price: 68, mrp: 80,
+      price: 249, mrp: 249,
       badge: 'New',
       details: [
         ['Material', 'Metal'],
@@ -121,7 +117,7 @@
       description: 'Black polo T-shirt with your logo printed on it.',
       image: 'images/shop_tshirt_v1.jpg',
       hoverImage: 'images/shop_tshirt_hover1.jpg',
-      price: 600, mrp: 700,
+      price: 1349, mrp: 1349,
       badge: 'New',
       details: [
         ['Style', 'Polo T-shirt'],
@@ -135,7 +131,7 @@
       description: 'Black baseball cap with your logo printed on it.',
       image: 'images/shop_cap_v1.jpg',
       hoverImage: 'images/shop_cap_hover2.jpg',
-      price: 450, mrp: 500,
+      price: 349, mrp: 349,
       badge: 'New',
       details: [
         ['Style', 'Baseball cap'],
@@ -149,7 +145,7 @@
       description: 'Canvas tote bag with your logo printed on it.',
       image: 'images/shop_totebag_v1.jpg',
       hoverImage: 'images/shop_totebag_hover1.jpg',
-      price: 510, mrp: 600,
+      price: 999, mrp: 999,
       badge: 'New',
       details: [
         ['Material', 'Canvas'],
@@ -163,7 +159,7 @@
       description: 'Personalised cushion with your photo, name or logo printed on it.',
       image: 'images/shop_cushion_v1.jpg',
       hoverImage: 'images/shop_cushion_hover1.jpg',
-      price: 800, mrp: 900,
+      price: 1999, mrp: 1999,
       badge: 'New',
       details: [
         ['Type', 'Personalised cushion'],
@@ -176,7 +172,7 @@
       description: 'Personalised shawl with your photo and name printed on it.',
       image: 'images/shop_shawl_v1.jpg',
       hoverImage: 'images/shop_shawl_hover1.jpg',
-      price: 1900, mrp: 2000,
+      price: 2499, mrp: 2499,
       badge: 'New',
       details: [
         ['Type', 'Personalised shawl'],
@@ -190,7 +186,7 @@
       description: 'Customised 2027 calendar with your logo printed on it.',
       image: 'images/shop_calendar_v1.jpg',
       hoverImage: 'images/shop_calendar_hover1.jpg',
-      price: 440, mrp: 500,
+      price: 499, mrp: 499,
       badge: 'New',
       details: [
         ['Year', '2027'],
@@ -254,8 +250,8 @@
           '<p class="shop-card__desc">' + escapeHtml(p.description) + '</p>' +
           '<p class="shop-card__price">' +
             '<span class="shop-price__sale">Rs ' + fmtPrice(p.price) + '</span>' +
-            '<s class="shop-price__mrp">Rs ' + fmtPrice(p.mrp) + '</s>' +
-            '<span class="shop-price__off">' + discountPct(p) + '% OFF</span>' +
+            (discountPct(p) > 0 ? '<s class="shop-price__mrp">Rs ' + fmtPrice(p.mrp) + '</s>' +
+            '<span class="shop-price__off">' + discountPct(p) + '% OFF</span>' : '') +
           '</p>' +
           '<div class="shop-card__actions">' +
             '<div class="drawer-qty-stepper shop-qty" data-qty="1">' +

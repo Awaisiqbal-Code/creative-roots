@@ -189,7 +189,7 @@
       grid.innerHTML = list.map(function (p) { return window.CR_SHOP_CARD_HTML(p); }).join('');
     } else {
       grid.innerHTML = list.map(function (p) {
-        return '<article class="shop-card"><div class="shop-card__media"><a class="shop-card__link" href="product-detail.html?id=' + p.id + '"><img src="' + p.image + '" alt="' + escapeHtml(p.name) + '" loading="lazy"></a></div><div class="shop-card__body"><h3 class="shop-card__name"><a href="product-detail.html?id=' + p.id + '">' + escapeHtml(p.name) + '</a></h3><p class="shop-card__price"><span class="shop-price__sale">Rs ' + fmtPrice(p.price) + '</span> <s class="shop-price__mrp">Rs ' + fmtPrice(p.mrp) + '</s> <span class="shop-price__off">' + Math.round((1 - p.price / p.mrp) * 100) + '% OFF</span></p></div></article>';
+        return '<article class="shop-card"><div class="shop-card__media"><a class="shop-card__link" href="product-detail.html?id=' + p.id + '"><img src="' + p.image + '" alt="' + escapeHtml(p.name) + '" loading="lazy"></a></div><div class="shop-card__body"><h3 class="shop-card__name"><a href="product-detail.html?id=' + p.id + '">' + escapeHtml(p.name) + '</a></h3><p class="shop-card__price"><span class="shop-price__sale">Rs ' + fmtPrice(p.price) + '</span>' + (p.mrp > p.price ? ' <s class="shop-price__mrp">Rs ' + fmtPrice(p.mrp) + '</s> <span class="shop-price__off">' + Math.round((1 - p.price / p.mrp) * 100) + '% OFF</span>' : '') + '</p></div></article>';
       }).join('');
     }
   }
