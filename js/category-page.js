@@ -91,6 +91,31 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   renderHero();
 
+  // Service switcher: jump between the 7 services (current one highlighted).
+  (function renderServiceSwitcher() {
+    var sw = document.getElementById('serviceSwitcher');
+    if (!sw) return;
+    var all = CATEGORIES_CONFIG.getAllCategories();
+    sw.innerHTML = all.map(function (c) {
+      var active = c.slug === category.slug ? ' is-active' : '';
+      return `<a href="category.html?slug=${c.slug}" class="service-switcher__item${active}" title="${c.name}">
+        <span class="service-switcher__thumb"><img src="${c.photo}" alt="${c.name}" loading="lazy"></span>
+        <span class="service-switcher__name">${c.name}</span>
+      </a>`;
+    }).join('');
+  })();
+
+  // Sticky bar: service name + per-service WhatsApp link.
+  (function initStickyBar() {
+    var name = document.getElementById('stickyBarName');
+    if (name) name.textContent = category.name;
+    var wa = document.getElementById('stickyBarWhatsAppBtn');
+    if (wa) {
+      var msg = encodeURIComponent(`Hello Creative Roots, I would like a quote for ${category.name}. Please share details.`);
+      wa.href = `https://wa.me/923347009992?text=${msg}`;
+    }
+  })();
+
   // 4. RENDER INTRO & HIGHLIGHTS
   function renderIntroHighlights() {
     const introHeading = document.getElementById('introCategoryHeading');
