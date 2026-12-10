@@ -273,7 +273,10 @@
   /* Fire-and-forget: the chat never waits on it and never shows an     */
   /* error to the visitor.                                              */
   /* ------------------------------------------------------------------ */
-  function logChat(question, answer, known) {
+  /* Log a chat exchange to the Sheet (Chats tab) so the team can see what
+     visitors ask. Status: 'new' = answered from the knowledge base,
+     'ai' = answered by Gemini, 'unanswered' = no answer (team follow-up). */
+  function logChat(question, answer, status) {
     if (!BACKEND) return;
     try {
       fetch(BACKEND, {
@@ -284,11 +287,28 @@
           question: question,
           answer: answer,
           page: window.location.pathname || '',
-          status: known ? 'new' : 'unanswered',
+          status: status || 'new',
           createdAt: new Date().toISOString()
         })
       }).catch(function () { /* silent */ });
     } catch (e) { /* silent */ }
+  }
+
+  /* Ask Gemini (via the Apps Script proxy — the key never leaves the server)
+     for a question the knowledge base cannot answer. Returns a Promise that
+     resolves to the answer text, or null when Gemini cannot answer. */
+  function askGemini(question) {
+    if (!BACKEND) return Promise.resolve(null);
+    return fetch(BACKEND, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ type: 'gemini', question: question })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        return (d && d.ok && d.answer) ? String(d.answer) : null;
+      })
+      .catch(function () { return null; });
   }
 
   /* ------------------------------------------------------------------ */
@@ -392,14 +412,31 @@
       setTimeout(function () {
         if (typing.parentNode) typing.parentNode.removeChild(typing);
         var res = findAnswer(t);
-        addMsg('bot', res.answer);
-        logChat(t, res.answer, res.known);
-        if (!res.known) {
-          var wa = el('div', 'cr-ai-msg cr-ai-msg--bot');
-          wa.innerHTML = '<img class="cr-ai-msg__avatar" src="' + AVATAR + '" alt=""><div class="cr-ai-msg__bubble"><a href="' + WHATSAPP + '?text=' + encodeURIComponent('Hello Creative Roots, I have a question: ' + t) + '" target="_blank" rel="noopener noreferrer" style="color:#fff;font-weight:700;">Chat on WhatsApp →</a></div>';
-          body.appendChild(wa);
-          body.scrollTop = body.scrollHeight;
+        if (res.known) {
+          addMsg('bot', res.answer);
+          logChat(t, res.answer, 'new');
+          return;
         }
+        /* Not in the knowledge base — ask Gemini (server-side, key is safe).
+           Keep the typing dots up while Gemini answers. */
+        var typing2 = el('div', 'cr-ai-msg cr-ai-msg--bot cr-ai-typing');
+        typing2.innerHTML = '<img class="cr-ai-msg__avatar" src="' + AVATAR + '" alt=""><div class="cr-ai-msg__bubble"><span></span><span></span><span></span></div>';
+        body.appendChild(typing2);
+        body.scrollTop = body.scrollHeight;
+        askGemini(t).then(function (aiAnswer) {
+          if (typing2.parentNode) typing2.parentNode.removeChild(typing2);
+          if (aiAnswer) {
+            addMsg('bot', aiAnswer);
+            logChat(t, aiAnswer, 'ai');
+          } else {
+            addMsg('bot', res.answer);
+            logChat(t, res.answer, 'unanswered');
+            var wa = el('div', 'cr-ai-msg cr-ai-msg--bot');
+            wa.innerHTML = '<img class="cr-ai-msg__avatar" src="' + AVATAR + '" alt=""><div class="cr-ai-msg__bubble"><a href="' + WHATSAPP + '?text=' + encodeURIComponent('Hello Creative Roots, I have a question: ' + t) + '" target="_blank" rel="noopener noreferrer" style="color:#fff;font-weight:700;">Chat on WhatsApp →</a></div>';
+            body.appendChild(wa);
+            body.scrollTop = body.scrollHeight;
+          }
+        });
       }, 650);
     }
 
