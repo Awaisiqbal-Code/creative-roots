@@ -150,6 +150,19 @@
         ['Colour', 'Cream with black handles'],
         ['Customisation', 'Your logo printed on the tote bag']
       ]
+    },
+    {
+      id: 'shop-10',
+      name: 'Customised Cushion',
+      description: 'Personalised cushion with your photo, name or logo printed on it.',
+      image: 'images/shop_cushion_v1.jpg',
+      hoverImage: 'images/shop_cushion_hover1.jpg',
+      price: 630, mrp: 900,
+      badge: 'New',
+      details: [
+        ['Type', 'Personalised cushion'],
+        ['Customisation', 'Your photo, name or logo printed on it']
+      ]
     }
   ];
 
