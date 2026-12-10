@@ -44,8 +44,8 @@
       id: 'shop-03',
       name: 'Insulated Bottle',
       description: 'Steel insulated bottle with your logo. Keeps drinks hot or cold.',
-      image: 'images/shop_bottle_v6.jpg',
-      hoverImage: 'images/shop_bottle_hover2.jpg',
+      image: 'images/shop_bottle_v7.jpg',
+      hoverImage: 'images/shop_bottle_hover3.jpg',
       price: 420, mrp: 600,
       badge: 'Trending'
     },
