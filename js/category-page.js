@@ -250,7 +250,12 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="testi-author"><h4>${t.client}</h4><p>${t.company} &middot; ${t.service}</p></div>
       </div>`;
     };
-    wall.innerHTML = ordered.map(card).join('');
+    wall.innerHTML = ordered.map(card).join('') + `
+      <a href="#inquirySection" class="review-wall-card review-wall-card--cta">
+        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="testi-quote">\u201cWant your brand to be our next success story?\u201d</p>
+        <div class="testi-author"><h4>Start Your Project</h4><p>Get a free quote today</p></div>
+      </a>`;
   }
   renderReviewsWall();
 

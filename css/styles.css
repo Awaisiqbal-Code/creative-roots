@@ -9160,3 +9160,21 @@ button, input, select {
   .category-sticky-bar__info span { display: none; }
   .btn-sticky-quote, .btn-sticky-whatsapp { padding: 10px 14px; font-size: 0.85rem; }
 }
+
+/* Sticky bar safe zone: footer + floating buttons must not sit under the bar (10 Dec 2026) */
+body.has-sticky-bar { padding-bottom: 64px; }
+body.has-sticky-bar .floating-whatsapp-widget { bottom: 84px; }
+body.has-sticky-bar .back-to-top { bottom: 92px; }
+/* Reviews CTA card (15th grid item) */
+.review-wall-card--cta {
+  background: linear-gradient(135deg, #0f1e33 0%, #132238 55%, #144d37 100%);
+  color: #fff;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.review-wall-card--cta .testi-quote { color: #fff; font-size: 1.05rem; font-weight: 700; }
+.review-wall-card--cta .testi-author h4 { color: #fbbf24; }
+.review-wall-card--cta .testi-author p { color: rgba(255, 255, 255, 0.8); }
+.review-wall-card--cta .testi-stars { color: #fbbf24; }
