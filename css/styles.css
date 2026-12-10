@@ -110,8 +110,8 @@ button, input, select {
 .announcement-bar {
   background: linear-gradient(90deg, #0a1320 0%, #132238 35%, #182b47 50%, #132238 65%, #0a1320 100%);
   color: #f7f9fc;
-  height: 36px;
-  min-height: 36px;
+  height: 44px;
+  min-height: 44px;
   padding: 0;
   font-size: 0.84rem;
   letter-spacing: 0.25px;
@@ -242,10 +242,10 @@ button, input, select {
 .header {
   background-color: #ffffff;
   border-bottom: 1px solid var(--border-light);
-  height: 84px;
-  min-height: 84px;
-  max-height: 84px;
-  padding: 8px 0;
+  height: 92px;
+  min-height: 92px;
+  max-height: 92px;
+  padding: 12px 0;
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -259,10 +259,10 @@ button, input, select {
   box-shadow: 0 4px 20px rgba(19, 34, 56, 0.08);
   background-color: #ffffff;
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  height: 80px;
-  min-height: 80px;
-  max-height: 80px;
-  padding: 8px 0;
+  height: 88px;
+  min-height: 88px;
+  max-height: 88px;
+  padding: 11px 0;
 }
 .header .container {
   display: flex;
@@ -693,7 +693,7 @@ button, input, select {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 11px 18px;
+  padding: 14px 18px;
   font-size: 0.86rem;
   font-weight: 600;
   color: var(--text-dark);
@@ -7625,19 +7625,17 @@ button, input, select {
 
 /* ---------- Full-width hero banner ---------- */
 .hero-section.hero-section--full {
-  padding: 12px 0 0 !important;
+  padding: 20px 0 0 !important;
   background: var(--bg-page) !important;
 }
 .hero-section--full .container {
   display: block !important;
 }
-/* Banners are complete artwork (2.23–2.66 ratio). A 3.2:1 frame keeps the
-   banner's headline, logo and CTA visible with ~9% edge trim top/bottom,
-   while making the hero short enough that Hot Products shows above the
-   fold (jan, 10 Dec — the tall 2.5:1 banner hid the products). */
+/* Banners are complete artwork (2.23–2.66 ratio). A 2.5:1 frame keeps
+   every banner's text, logo and CTA fully visible with <6% edge trim. */
 .hero-section--full .hero-banner.hero-carousel {
   width: 100% !important;
-  aspect-ratio: 3.2 / 1 !important;
+  aspect-ratio: 2.5 / 1 !important;
   height: auto !important;
   min-height: 0 !important;
   max-height: none !important;
@@ -8237,8 +8235,8 @@ button, input, select {
 .cr-shop--marquee { overflow: hidden; }
 /* Tight gaps around the marquee (9 Dec 2026): banner-to-shop and
    shop-to-services gaps were ~72px + 64px and looked empty. */
-.cr-shop.cr-shop--marquee { padding: 20px 0 36px; }
-.cr-shop--marquee .cr-shop__head { margin-bottom: 18px; }
+.cr-shop.cr-shop--marquee { padding: 28px 0 36px; }
+.cr-shop--marquee .cr-shop__head { margin-bottom: 24px; }
 .cr-shop--marquee + .cr-services { padding-top: 36px; }
 .cr-shop--marquee .cr-shop__grid { display: flex; width: max-content; animation: scrollShop 36s linear infinite; gap: 22px; }
 .cr-shop--marquee .cr-shop__grid:hover { animation-play-state: paused; }
@@ -8247,7 +8245,7 @@ button, input, select {
 @media (max-width: 768px) {
   .cr-shop--marquee .shop-card { flex-basis: 260px; width: 260px; }
   .cr-shop--marquee .cr-shop__grid { animation-duration: 28s; }
-  .cr-shop.cr-shop--marquee { padding: 18px 0 28px; }
+  .cr-shop.cr-shop--marquee { padding: 24px 0 28px; }
   .cr-shop--marquee + .cr-services { padding-top: 28px; }
 }
 
