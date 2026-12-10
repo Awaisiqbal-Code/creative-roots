@@ -6582,8 +6582,9 @@ button, input, select {
 }
 .related-cat-btn {
   display: inline-block;
-  margin-top: auto;
+  margin-top: 4px;
   padding: 9px 22px;
+  white-space: nowrap;
   background: #144d37;
   color: #ffffff;
   border-radius: 999px;
@@ -6607,7 +6608,6 @@ button, input, select {
   color: #64748b;
   line-height: 1.45;
   margin-bottom: 14px;
-  flex: 1;
 }
 
 .related-cat-link {
@@ -7712,7 +7712,6 @@ button, input, select {
 .cr-services__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
   gap: 24px;
 }
 
@@ -7869,8 +7868,9 @@ button, input, select {
 }
 .cr-service-card__btn {
   display: inline-block;
-  margin-top: auto;
+  margin-top: 4px;
   padding: 10px 26px;
+  white-space: nowrap;
   background: #144d37;
   color: #ffffff;
   border-radius: 999px;
