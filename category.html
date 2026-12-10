@@ -10,7 +10,7 @@
   <meta property="og:image" id="ogMetaImage" content="images/banners/banner-1.jpg">
   <meta property="og:type" content="website">
 
-  <link rel="stylesheet" href="css/styles.css?v=20261210n">
+  <link rel="stylesheet" href="css/styles.css?v=20261210o">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -199,9 +199,9 @@
     <section class="process-timeline-section" id="processTimelineSection">
       <div class="container">
         <div class="process-timeline-header">
-          <span class="hero-badge-pill" style="margin-bottom: 12px; display: inline-block;">✦ STREAMLINED EXECUTION</span>
-          <h2>How It Works</h2>
-          <p>A simple 4-step workflow engineered to take your corporate project from concept to delivery seamlessly.</p>
+          <span class="hero-badge-pill" style="margin-bottom: 12px; display: inline-block;">✦ HOW WE WORK</span>
+          <h2>How We Work</h2>
+          <p>A simple 4-step flow — from your first message to delivery at your door. Each step follows the last, just like filling a form.</p>
         </div>
 
         <div class="process-steps-grid" id="processStepsGrid">
@@ -210,32 +210,58 @@
       </div>
     </section>
 
-    <!-- f) Verified Category Testimonials -->
+    <!-- f) Client Reviews — many real reviews, side by side -->
     <section class="category-testimonials-section" id="categoryTestimonialsSection">
       <div class="container">
         <div class="projects-section-header" style="margin-bottom: 40px;">
           <span class="projects-section-badge">✦ CLIENT FEEDBACK</span>
-          <h2>What Clients Say</h2>
-          <p>Read real endorsements from enterprise procurement leaders who rely on Creative Roots.</p>
+          <h2>What Our Clients Say</h2>
+          <p>Real reviews from the businesses who trust Creative Roots — across all our services.</p>
         </div>
-
-        <div class="category-testimonials-grid" id="categoryTestimonialsGrid">
-          <!-- Rendered dynamically -->
-        </div>
+      </div>
+      <div class="reviews-wall" id="reviewsWall">
+        <div class="reviews-row"><div class="reviews-track" id="reviewsTrack1"><!-- Rendered dynamically --></div></div>
+        <div class="reviews-row reviews-row--reverse"><div class="reviews-track" id="reviewsTrack2"><!-- Rendered dynamically --></div></div>
       </div>
     </section>
 
-    <!-- g) Other Categories ("Explore More Services") -->
-    <section class="related-categories-section" id="relatedCategoriesSection">
+    <!-- g) Let's Discuss Your Project (inquiry form — details reach the business) -->
+    <section class="inquiry-section" id="inquirySection">
       <div class="container">
-        <div class="related-categories-header">
-          <span class="hero-badge-pill" style="margin-bottom: 12px; display: inline-block;">✦ COMPLETE ECOSYSTEM</span>
-          <h2>Explore More Services</h2>
-          <p>Discover our comprehensive range of corporate branding, wide-format printing, and exhibition capabilities.</p>
-        </div>
-
-        <div class="related-categories-grid" id="relatedCategoriesGrid">
-          <!-- Rendered dynamically with the other 5 categories -->
+        <div class="inquiry-wrap">
+          <div class="inquiry-head">
+            <span class="projects-section-badge">✦ LET'S WORK TOGETHER</span>
+            <h2 id="inquiryHeading">Let's Discuss Your Project</h2>
+            <p id="inquirySubtitle">Tell us about your project — our team will get back to you with a plan and a quote.</p>
+          </div>
+          <form class="inquiry-form" id="inquiryForm" novalidate>
+            <div class="inquiry-field">
+              <label for="inqName">Your Name *</label>
+              <input type="text" id="inqName" name="name" placeholder="e.g. Ahmed Raza" required>
+            </div>
+            <div class="inquiry-field">
+              <label for="inqPhone">WhatsApp / Mobile *</label>
+              <input type="tel" id="inqPhone" name="phone" placeholder="03XX-XXXXXXX" required>
+            </div>
+            <div class="inquiry-field">
+              <label for="inqCity">City</label>
+              <input type="text" id="inqCity" name="city" placeholder="e.g. Lahore">
+            </div>
+            <div class="inquiry-field inquiry-field--full">
+              <label for="inqMsg">What do you need?</label>
+              <textarea id="inqMsg" name="message" rows="4" placeholder="e.g. 500 gift boxes with our logo, needed by 20 Dec..."></textarea>
+            </div>
+            <button type="submit" class="btn-inquiry-submit">Send My Inquiry <i class="fa-solid fa-paper-plane"></i></button>
+            <p class="inquiry-note">Your details go straight to our team. We reply on WhatsApp, usually within a few hours.</p>
+          </form>
+          <div class="inquiry-success" id="inquirySuccess" style="display:none;">
+            <i class="fa-solid fa-circle-check"></i>
+            <h3>Thank you! Your inquiry has been received.</h3>
+            <p id="inquirySuccessNote">Our team will contact you on WhatsApp shortly.</p>
+            <a href="https://wa.me/923347009992" target="_blank" rel="noopener noreferrer" class="btn-inquiry-whatsapp" id="inquiryWhatsAppBtn">
+              <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -372,8 +398,9 @@
 
   <!-- Core Scripts -->
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="js/categories-data.js?v=20261210b"></script>
-  <script src="js/category-page.js?v=20261210e"></script>
+  <script src="js/categories-data.js?v=20261210c"></script>
+  <script src="js/backend-config.js?v=20261210a"></script>
+  <script src="js/category-page.js?v=20261210g"></script>
   <script src="js/script.js?v=20261208"></script>
 </body>
 </html>

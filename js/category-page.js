@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // 4. RENDER INTRO & HIGHLIGHTS
   function renderIntroHighlights() {
     const introHeading = document.getElementById('introCategoryHeading');
-    if (introHeading) introHeading.textContent = `Why Choose Our ${category.name}`;
+    if (introHeading) introHeading.textContent = `Why Choose Our ${category.name} Service`;
 
     const introParagraph = document.getElementById('introCategoryParagraph');
     if (introParagraph) introParagraph.textContent = category.description;
@@ -178,62 +178,112 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   renderWorksShowcase();
 
-  // 7. RENDER PROCESS TIMELINE
+  // 7. HOW WE WORK — connected steps, like a form filling up step by step.
   function renderProcess() {
     const processGrid = document.getElementById('processStepsGrid');
     if (!processGrid || !category.process) return;
 
-    processGrid.innerHTML = category.process.map(step => `
-      <div class="process-step-card">
-        <span class="step-number-badge">${step.step}</span>
-        <h3>${step.title}</h3>
-        <p>${step.desc}</p>
-      </div>
-    `).join('');
+    processGrid.innerHTML = `
+      <div class="how-flow">
+        <div class="how-progress-line"><span class="how-progress-fill"></span></div>
+        <div class="how-steps">
+          ${category.process.map((step, i) => `
+          <div class="how-step" style="--d:${(i * 0.3).toFixed(1)}s">
+            <span class="how-step-num">${step.step}</span>
+            <h3>${step.title}</h3>
+            <p>${step.desc}</p>
+          </div>`).join('')}
+        </div>
+      </div>`;
+
+    // Animate the progress line and reveal the steps in sequence when scrolled into view.
+    var flow = processGrid.querySelector('.how-flow');
+    var reveal = function () { if (flow) flow.classList.add('is-visible'); };
+    if ('IntersectionObserver' in window && flow) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { reveal(); io.disconnect(); } });
+      }, { threshold: 0.2 });
+      io.observe(flow);
+    } else { reveal(); }
   }
   renderProcess();
 
-  // 8. RENDER TESTIMONIALS
-  function renderTestimonials() {
-    const testiGrid = document.getElementById('categoryTestimonialsGrid');
-    if (!testiGrid || !category.testimonials) return;
+  // 8. REVIEWS WALL — many real client reviews, side by side.
+  // REAL testimonials only (2 per service, pooled across all services).
+  function renderReviewsWall() {
+    var track1 = document.getElementById('reviewsTrack1');
+    var track2 = document.getElementById('reviewsTrack2');
+    if (!track1 || !track2) return;
 
-    testiGrid.innerHTML = category.testimonials.map(t => `
-      <div class="category-testi-card">
-        <div class="testi-stars">
-          ${'<i class="fa-solid fa-star"></i>'.repeat(t.rating || 5)}
-        </div>
-        <p class="testi-quote">"${t.quote}"</p>
-        <div class="testi-author">
-          <h4>${t.client}</h4>
-          <p>${t.company}</p>
-        </div>
-      </div>
-    `).join('');
+    var all = [];
+    CATEGORIES_CONFIG.getAllCategories().forEach(function (c) {
+      (c.testimonials || []).forEach(function (t) {
+        all.push({ client: t.client, company: t.company, quote: t.quote, rating: t.rating || 5, service: c.name });
+      });
+    });
+    if (!all.length) return;
+
+    var card = function (t) {
+      return `
+      <div class="review-wall-card">
+        <div class="testi-stars">${'<i class="fa-solid fa-star"></i>'.repeat(t.rating)}</div>
+        <p class="testi-quote">\u201c${t.quote}\u201d</p>
+        <div class="testi-author"><h4>${t.client}</h4><p>${t.company} &middot; ${t.service}</p></div>
+      </div>`;
+    };
+    var half = Math.ceil(all.length / 2);
+    var row1 = all.slice(0, half).map(card).join('');
+    var row2 = all.slice(half).map(card).join('');
+    track1.innerHTML = row1 + row1;
+    track2.innerHTML = row2 + row2;
   }
-  renderTestimonials();
+  renderReviewsWall();
 
-  // 9. RENDER RELATED CATEGORIES ("Explore More Services")
-  function renderRelatedCategories() {
-    const relatedGrid = document.getElementById('relatedCategoriesGrid');
-    if (!relatedGrid) return;
-
-    const otherCategories = CATEGORIES_CONFIG.getAllCategories().filter(c => c.slug !== category.slug);
-
-    relatedGrid.innerHTML = otherCategories.map(other => `
-      <a href="category.html?slug=${other.slug}" class="related-cat-card">
-        <span class="related-cat-photo">
-          <img src="${other.photo}" alt="${other.name}" loading="lazy">
-        </span>
-        <span class="related-cat-body">
-          <h3>${other.name}</h3>
-          <span class="related-cat-count">${other.items.length} Products</span>
-          <p>${other.tagline}</p>
-          <span class="related-cat-btn">Explore Now</span>
-        </span>
-      </a>
-    `).join('');
+  // 9. INQUIRY FORM — "Let's Discuss Your [Service] Project".
+  // The visitor's details go to the business (Google Sheet, Inquiries tab).
+  function initInquiryForm() {
+    var heading = document.getElementById('inquiryHeading');
+    if (heading) heading.textContent = `Let's Discuss Your ${category.name} Project`;
+    var sub = document.getElementById('inquirySubtitle');
+    if (sub) sub.textContent = `Tell us about your ${category.name} project — quantities, sizes, branding and deadline. Our team will get back to you with a plan and a quote.`;
+    var wa = document.getElementById('inquiryWhatsAppBtn');
+    if (wa) {
+      var msg = encodeURIComponent(`Hello Creative Roots, I would like to discuss a ${category.name} project. Please share details.`);
+      wa.href = `https://wa.me/923347009992?text=${msg}`;
+    }
+    var form = document.getElementById('inquiryForm');
+    if (!form) return;
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var btn = form.querySelector('[type="submit"]');
+      var name = form.querySelector('[name="name"]').value.trim();
+      var phone = form.querySelector('[name="phone"]').value.trim();
+      var city = form.querySelector('[name="city"]').value.trim();
+      var message = form.querySelector('[name="message"]').value.trim();
+      if (!name || !phone) { alert('Please enter your name and WhatsApp number.'); return; }
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+      var payload = {
+        type: 'inquiry',
+        category: category.name,
+        name: name, phone: phone, city: city, message: message,
+        createdAt: new Date().toISOString()
+      };
+      var done = function (ok) {
+        var okBox = document.getElementById('inquirySuccess');
+        if (okBox) okBox.style.display = 'block';
+        form.style.display = 'none';
+        if (!ok) {
+          var note = document.getElementById('inquirySuccessNote');
+          if (note) note.textContent = 'Your details could not be saved automatically — please send them on WhatsApp using the button below.';
+        }
+      };
+      var api = window.CR_BACKEND_ORDER_API || '';
+      if (!api) { done(false); return; }
+      fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) })
+        .then(function () { done(true); })
+        .catch(function () { done(false); });
+    });
   }
-  renderRelatedCategories();
+  initInquiryForm();
 
 });

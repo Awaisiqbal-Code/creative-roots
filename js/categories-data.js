@@ -21,7 +21,7 @@
       heroImage: 'new assets/1.jpeg?v=20261208',
       badge: '✦ EXECUTIVE COLLECTION',
       iconSvg: 'images/services/corporate-giveaways.svg',
-      photo: 'images/projects/giveaways/giveaways-1.jpg',
+      photo: 'images/categories/corporate-giveaways.jpg',
       description: 'Elevate your enterprise brand prestige with handcrafted rigid gift boxes, executive onboarding kits, custom drinkware, and premium corporate merchandise manufactured for leading multinationals across Pakistan.',
       seo: {
         title: 'Corporate Giveaways & Luxury Executive Gift Boxes — Creative Roots',
@@ -260,7 +260,7 @@
       heroImage: 'new assets/2.jpeg?v=20261208',
       badge: '✦ COLOR CALIBRATED',
       iconSvg: 'images/services/digital-printing.svg',
-      photo: 'images/projects/digital/digital-1.jpg',
+      photo: 'images/categories/digital-printing.jpg',
       description: 'Industrial digital press technology delivering photorealistic color accuracy, crisp typography, and rapid on-demand turnarounds for corporate brochures, presentation folders, product catalogs, and marketing collateral.',
       seo: {
         title: 'High-Resolution Digital Printing Services — Creative Roots',
@@ -579,7 +579,7 @@
       heroImage: 'new assets/3.jpeg?v=20261208',
       badge: '✦ INDUSTRIAL CAPACITY',
       iconSvg: 'images/services/offset-printing.svg',
-      photo: 'images/projects/offset/offset-1.jpg',
+      photo: 'images/categories/offset-printing.jpg',
       description: 'Heavyweight Heidelberg multi-color offset presses engineered for cost-effective massive volume runs. Specializing in folding cartons, spot UV stationery, corporate annual reports, luxury paper shopping bags, and corrugated packaging.',
       seo: {
         title: 'Industrial Offset Printing & Custom Packaging Boxes — Creative Roots',

@@ -20,19 +20,31 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  // A done step shows a green TICK, not its original phone/truck icon.
+  // The original icon is remembered so a "next" step keeps its own icon.
+  function setStepIcon(stepEl, done) {
+    var icon = stepEl.querySelector('.track-step__icon i');
+    if (!icon) return;
+    if (!icon.getAttribute('data-orig-icon')) {
+      icon.setAttribute('data-orig-icon', icon.className);
+    }
+    icon.className = done ? 'fa-solid fa-check' : icon.getAttribute('data-orig-icon');
+  }
+
   function setStepState(currentStep) {
     // currentStep: the step in progress (2 = support contact next,
-    // 3 = production/delivery next). Steps before it are done.
+    // 3 = production/delivery next). Steps before it are done (green tick).
     var steps = document.querySelectorAll('.track-step');
     for (var i = 0; i < steps.length; i++) {
       var n = parseInt(steps[i].getAttribute('data-step'), 10);
       steps[i].classList.remove('is-done', 'is-next');
-      if (n < currentStep) steps[i].classList.add('is-done');
-      else if (n === currentStep) steps[i].classList.add('is-next');
+      if (n < currentStep) { steps[i].classList.add('is-done'); setStepIcon(steps[i], true); }
+      else if (n === currentStep) { steps[i].classList.add('is-next'); setStepIcon(steps[i], false); }
+      else { setStepIcon(steps[i], false); }
     }
     // Step 1 (Order Placed) is always done once the order exists.
     var s1 = document.querySelector('.track-step[data-step="1"]');
-    if (s1) { s1.classList.remove('is-next'); s1.classList.add('is-done'); }
+    if (s1) { s1.classList.remove('is-next'); s1.classList.add('is-done'); setStepIcon(s1, true); }
   }
 
   function markAllDone() {
@@ -40,6 +52,7 @@
     for (var i = 0; i < steps.length; i++) {
       steps[i].classList.remove('is-next');
       steps[i].classList.add('is-done');
+      setStepIcon(steps[i], true);
     }
   }
 
