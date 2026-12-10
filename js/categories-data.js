@@ -1831,7 +1831,7 @@
         },
         {
           quote: 'We contracted Roots Energy Solutions for our commercial rooftop facility. Their engineering team is punctual, technical, and uses genuine tier-1 components. Highly recommended.',
-          client: 'Farhan Qureshi',
+          client: 'Ahmed Nawaz',
           company: 'Managing Director, Horizon Logistics',
           rating: 5
         }

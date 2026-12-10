@@ -4243,8 +4243,8 @@ button, input, select {
   transform: translateY(-3px) scale(1.03);
 }
 .whatsapp-icon-circle {
-  width: 52px;
-  height: 52px;
+  width: 46px;
+  height: 46px;
   background: #25d366;
   color: #ffffff;
   border-radius: 50%;
@@ -8517,7 +8517,7 @@ button, input, select {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
-  max-width: 900px;
+  max-width: 1100px;
   margin: 0 auto;
   background: #f8fafc;
   border: 1px solid #e2e8f0;
@@ -8592,18 +8592,17 @@ button, input, select {
 
 /* Proper listing of all works */
 .works-grid {
-  columns: 3;
-  column-gap: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
 }
 .work-card {
   background: #ffffff;
   border-radius: 20px;
   border: 1px solid #e2e8f0;
   overflow: hidden;
-  display: inline-block;
-  width: 100%;
-  margin: 0 0 28px;
-  break-inside: avoid;
+  display: flex;
+  flex-direction: column;
   box-shadow: 0 4px 16px rgba(19, 34, 56, 0.04);
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease, border-color 0.3s ease, box-shadow 0.35s ease;
 }
@@ -8616,9 +8615,9 @@ button, input, select {
   box-shadow: 0 20px 40px rgba(19, 34, 56, 0.1);
 }
 .work-card.is-visible:hover { transform: translateY(-6px); }
-.work-card-image-wrap { position: relative; width: 100%; background: #f8fafc; overflow: hidden; }
+.work-card-image-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; background: #f8fafc; overflow: hidden; }
 .work-card-image-wrap img {
-  width: 100%; height: auto; display: block;
+  width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .work-card:hover .work-card-image-wrap img { transform: scale(1.07); }
@@ -8669,13 +8668,13 @@ button, input, select {
 
 /* --- Reviews: show them all together, side by side, on every screen --- */
 @media (max-width: 992px) {
-  .works-grid { columns: 2; }
+  .works-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 768px) {
   .category-testimonials-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .category-testi-card { padding: 20px 16px; border-radius: 16px; }
   .testi-quote { font-size: 0.85rem; }
-  .works-grid { columns: 1; }
+  .works-grid { grid-template-columns: 1fr; }
   .category-stats-strip { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .work-marquee-card { flex-basis: 240px; width: 240px; }
 }
@@ -8695,7 +8694,7 @@ button, input, select {
 .how-flow { position: relative; padding-top: 8px; }
 .how-progress-line {
   position: absolute;
-  top: 34px; left: 6%; right: 6%;
+  top: 34px; left: 12.5%; right: 12.5%;
   height: 4px;
   background: #e2e8f0;
   border-radius: 999px;
@@ -8718,7 +8717,10 @@ button, input, select {
 }
 .how-step {
   text-align: center;
-  padding: 0 10px;
+  padding: 26px 16px 22px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 0.6s ease var(--d, 0s), transform 0.6s ease var(--d, 0s);
@@ -8752,22 +8754,13 @@ button, input, select {
 @media (max-width: 576px) { .how-steps { grid-template-columns: 1fr; } }
 
 /* --- Reviews wall: many real reviews, side by side, slow --- */
-.reviews-wall { overflow: hidden; padding: 6px 0 10px; }
-.reviews-row { overflow: hidden; margin-bottom: 18px; }
-.reviews-row:last-child { margin-bottom: 0; }
-.reviews-track {
-  display: flex;
-  width: max-content;
-  animation: scrollReviews 90s linear infinite;
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
+  padding: 6px 0 10px;
 }
-.reviews-row--reverse .reviews-track { animation: scrollReviewsRev 95s linear infinite; }
-.reviews-wall:hover .reviews-track { animation-play-state: paused; }
-@keyframes scrollReviews { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-@keyframes scrollReviewsRev { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
 .review-wall-card {
-  flex: 0 0 380px;
-  width: 380px;
   background: #fff;
   border: 1px solid #e2e8f0;
   border-radius: 18px;
@@ -8878,14 +8871,14 @@ button, input, select {
 .category-hero__inner {
   display: flex;
   align-items: center;
-  gap: 48px;
+  gap: 32px;
   animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @keyframes heroFadeUp {
   from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.category-hero__text { flex: 1 1 55%; min-width: 0; }
+.category-hero__text { flex: 1 1 60%; min-width: 0; }
 .category-hero__eyebrow {
   display: inline-block;
   margin-bottom: 14px;
@@ -8941,18 +8934,19 @@ button, input, select {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 1.5px solid rgba(255, 255, 255, 0.4);
-  color: #fff;
-  font-weight: 700;
+  background: #ffffff;
+  color: #132238;
+  font-weight: 800;
   font-size: 0.98rem;
   padding: 14px 26px;
   border-radius: 999px;
   text-decoration: none;
-  transition: background 0.25s ease, border-color 0.25s ease;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.btn-hero-secondary:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.7); color: #fff; }
+.btn-hero-secondary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3); color: #132238; }
 .category-hero__visual {
-  flex: 0 0 380px;
+  flex: 0 0 400px;
   animation: heroFloat 6s ease-in-out infinite;
 }
 @keyframes heroFloat {
@@ -9049,4 +9043,35 @@ button, input, select {
   .track-hero { padding: 40px 0 72px; }
   .track-hero h1 { font-size: 1.9rem; }
   .track-card { margin: -48px 16px 0; padding: 28px 20px 24px; }
+}
+
+/* Anchor offset: sticky header must not clip section headings (10 Dec 2026) */
+.category-page-main section[id] { scroll-margin-top: 110px; }
+
+/* Service tile description + custom CTA tile (10 Dec 2026) */
+.cr-service-card__desc {
+  font-size: 0.88rem;
+  color: #64748b;
+  line-height: 1.55;
+  margin: 6px 0 14px;
+  max-width: 280px;
+}
+.cr-service-card--cta {
+  background: linear-gradient(135deg, #0f1e33 0%, #132238 55%, #144d37 100%);
+  color: #fff;
+}
+.cr-service-card--cta .cr-service-card__name { color: #fff; }
+.cr-service-card--cta .cr-service-card__desc { color: rgba(255, 255, 255, 0.8); }
+.cr-service-card--cta .cr-service-card__btn {
+  background: linear-gradient(135deg, #F47721 0%, #e85d04 100%);
+  color: #fff;
+}
+.cr-service-card__photo--cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  font-size: 3rem;
+  color: #fbbf24;
+  background: rgba(255, 255, 255, 0.06);
 }

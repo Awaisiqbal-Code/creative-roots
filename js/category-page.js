@@ -88,11 +88,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const breadcrumbName = document.getElementById('breadcrumbCategoryName');
     if (breadcrumbName) breadcrumbName.textContent = category.name;
 
-    const finalCtaWhatsApp = document.getElementById('finalCtaWhatsAppBtn');
-    if (finalCtaWhatsApp) {
-      const waMsg = encodeURIComponent(`Hello Creative Roots, I am interested in your ${category.name} services and products. Please provide details.`);
-      finalCtaWhatsApp.href = `https://wa.me/923347009992?text=${waMsg}`;
-    }
   }
   renderHero();
 
@@ -102,7 +97,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (introHeading) introHeading.textContent = `Why Choose Our ${category.name} Service`;
 
     const introParagraph = document.getElementById('introCategoryParagraph');
-    if (introParagraph) introParagraph.textContent = category.description;
+    if (introParagraph) introParagraph.textContent = category.tagline || category.description;
 
     const highlightsGrid = document.getElementById('categoryHighlightsGrid');
     if (!highlightsGrid || !category.highlights) return;
@@ -206,17 +201,21 @@ document.addEventListener('DOMContentLoaded', function () {
   // 8. REVIEWS WALL — many real client reviews, side by side.
   // REAL testimonials only (2 per service, pooled across all services).
   function renderReviewsWall() {
-    var track1 = document.getElementById('reviewsTrack1');
-    var track2 = document.getElementById('reviewsTrack2');
-    if (!track1 || !track2) return;
+    var wall = document.getElementById('reviewsWall');
+    if (!wall) return;
 
     var all = [];
     CATEGORIES_CONFIG.getAllCategories().forEach(function (c) {
       (c.testimonials || []).forEach(function (t) {
-        all.push({ client: t.client, company: t.company, quote: t.quote, rating: t.rating || 5, service: c.name });
+        all.push({ client: t.client, company: t.company, quote: t.quote, rating: t.rating || 5, service: c.name, slug: c.slug });
       });
     });
     if (!all.length) return;
+
+    // Current category's reviews first, then the rest — no duplication.
+    var mine = all.filter(function (t) { return t.slug === category.slug; });
+    var others = all.filter(function (t) { return t.slug !== category.slug; });
+    var ordered = mine.concat(others);
 
     var card = function (t) {
       return `
@@ -226,11 +225,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="testi-author"><h4>${t.client}</h4><p>${t.company} &middot; ${t.service}</p></div>
       </div>`;
     };
-    var half = Math.ceil(all.length / 2);
-    var row1 = all.slice(0, half).map(card).join('');
-    var row2 = all.slice(half).map(card).join('');
-    track1.innerHTML = row1 + row1;
-    track2.innerHTML = row2 + row2;
+    wall.innerHTML = ordered.map(card).join('');
   }
   renderReviewsWall();
 

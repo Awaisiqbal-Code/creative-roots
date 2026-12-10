@@ -10,7 +10,7 @@
   <meta property="og:image" id="ogMetaImage" content="images/banners/banner-1.jpg">
   <meta property="og:type" content="website">
 
-  <link rel="stylesheet" href="css/styles.css?v=20261210q">
+  <link rel="stylesheet" href="css/styles.css?v=20261210s">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -81,7 +81,7 @@
       </a>
       
       <div class="search-bar">
-        <input type="text" placeholder="Search services, corporate solutions, printing..." aria-label="Search">
+        <input type="text" placeholder="Search services..." aria-label="Search">
         <button type="button" class="search-clear-btn" aria-label="Clear search" style="display:none;"><i class="fa-solid fa-xmark"></i></button>
         <button type="button" class="search-submit-btn" aria-label="Submit search"><i class="fa-solid fa-magnifying-glass"></i></button>
       </div>
@@ -98,7 +98,7 @@
     </div>
     <div class="mobile-search-bar-row">
       <div class="search-bar">
-        <input type="text" placeholder="Search services, corporate solutions, printing..." aria-label="Search">
+        <input type="text" placeholder="Search services..." aria-label="Search">
         <button type="button" class="search-clear-btn" aria-label="Clear search" style="display:none;"><i class="fa-solid fa-xmark"></i></button>
         <button type="button" class="search-submit-btn" aria-label="Submit search"><i class="fa-solid fa-magnifying-glass"></i></button>
       </div>
@@ -215,7 +215,7 @@
         <div class="process-timeline-header">
           <span class="hero-badge-pill" style="margin-bottom: 12px; display: inline-block;">✦ HOW WE WORK</span>
           <h2>How We Work</h2>
-          <p>A simple 4-step flow — from your first message to delivery at your door. Each step follows the last, just like filling a form.</p>
+          <p>A simple 4-step flow — from your first message to delivery at your door.</p>
         </div>
 
         <div class="process-steps-grid" id="processStepsGrid">
@@ -233,9 +233,8 @@
           <p>Real reviews from the businesses who trust Creative Roots — across all our services.</p>
         </div>
       </div>
-      <div class="reviews-wall" id="reviewsWall">
-        <div class="reviews-row"><div class="reviews-track" id="reviewsTrack1"><!-- Rendered dynamically --></div></div>
-        <div class="reviews-row reviews-row--reverse"><div class="reviews-track" id="reviewsTrack2"><!-- Rendered dynamically --></div></div>
+      <div class="reviews-grid" id="reviewsWall">
+        <!-- Rendered dynamically -->
       </div>
     </section>
 
@@ -257,13 +256,13 @@
               <label for="inqPhone">WhatsApp / Mobile *</label>
               <input type="tel" id="inqPhone" name="phone" placeholder="03XX-XXXXXXX" required>
             </div>
-            <div class="inquiry-field">
+            <div class="inquiry-field inquiry-field--full">
               <label for="inqCity">City</label>
               <input type="text" id="inqCity" name="city" placeholder="e.g. Lahore">
             </div>
             <div class="inquiry-field inquiry-field--full">
               <label for="inqMsg">What do you need?</label>
-              <textarea id="inqMsg" name="message" rows="4" placeholder="e.g. 500 gift boxes with our logo, needed by 20 Dec..."></textarea>
+              <textarea id="inqMsg" name="message" rows="4" placeholder="Tell us quantities, sizes, branding and your deadline — e.g. 500 gift boxes with our logo, needed by 20 Dec..."></textarea>
             </div>
             <button type="submit" class="btn-inquiry-submit">Send My Inquiry <i class="fa-solid fa-paper-plane"></i></button>
             <p class="inquiry-note">Your details go straight to our team. We reply on WhatsApp, usually within a few hours.</p>
@@ -274,25 +273,6 @@
             <p id="inquirySuccessNote">Our team will contact you on WhatsApp shortly.</p>
             <a href="https://wa.me/923347009992" target="_blank" rel="noopener noreferrer" class="btn-inquiry-whatsapp" id="inquiryWhatsAppBtn">
               <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- h) Final CTA Strip -->
-    <section class="category-final-cta">
-      <div class="container">
-        <div class="category-final-cta-content">
-          <span class="category-hero-badge" style="background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); color: #fff;">✦ NEED A BESPOKE ESTIMATE?</span>
-          <h2>Ready to Elevate Your Brand Presence?</h2>
-          <p>Connect with our corporate branding specialists for personalized catalog samples, tiered volume discounts, and priority delivery timelines.</p>
-          <div class="category-final-cta-actions">
-            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-category-order" id="finalCtaWhatsAppBtn">
-              <i class="fa-brands fa-whatsapp"></i> Chat On WhatsApp
-            </a>
-            <a href="contact.html" class="btn-category-whatsapp" style="border-color: rgba(255, 255, 255, 0.3); color: #fff !important; background: rgba(255, 255, 255, 0.08);">
-              <i class="fa-solid fa-envelope"></i> Request Formal Proposal
             </a>
           </div>
         </div>
@@ -414,7 +394,7 @@
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="js/categories-data.js?v=20261210d"></script>
   <script src="js/backend-config.js?v=20261210a"></script>
-  <script src="js/category-page.js?v=20261210i"></script>
+  <script src="js/category-page.js?v=20261210j"></script>
   <script src="js/script.js?v=20261208"></script>
 </body>
 </html>
