@@ -6462,7 +6462,7 @@ button, input, select {
    CATEGORY TESTIMONIALS SECTION
    ================================================================ */
 .category-testimonials-section {
-  padding: 40px 0 44px;
+  padding: 40px 0 30px;
   background: #ffffff;
 }
 
@@ -8774,7 +8774,7 @@ button, input, select {
 @media (max-width: 576px) { .review-wall-card { flex-basis: 300px; width: 300px; } }
 
 /* --- Inquiry form: "Let's Discuss Your Project" --- */
-.inquiry-section { padding: 40px 0 48px; background: #fff; }
+.inquiry-section { padding: 28px 0 48px; background: #fff; }
 .inquiry-wrap { max-width: 760px; margin: 0 auto; }
 .inquiry-head { text-align: center; margin-bottom: 32px; }
 .inquiry-head h2 {
@@ -9245,6 +9245,8 @@ body.has-sticky-bar .back-to-top { bottom: 92px; }
 }
 .reviews-row--reverse .reviews-track { animation: scrollReviewsRev 95s linear infinite; }
 .reviews-wall:hover .reviews-track { animation-play-state: paused; }
+@keyframes scrollReviews { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes scrollReviewsRev { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
 .reviews-leave { text-align: center; margin-top: 26px; }
 .reviews-leave p { font-size: 0.95rem; color: #64748b; margin-bottom: 12px; }
 .btn-leave-review {
@@ -9278,7 +9280,7 @@ body.has-sticky-bar .back-to-top { bottom: 92px; }
 .category-hero__badge {
   position: absolute;
   left: 14px;
-  bottom: 14px;
+  top: 14px;
   background: rgba(19, 34, 56, 0.92);
   color: #fbbf24;
   font-size: 0.82rem;
