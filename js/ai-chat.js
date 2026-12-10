@@ -12,7 +12,7 @@
   'use strict';
 
   var WHATSAPP = 'https://wa.me/923347009992';
-  var AVATAR = 'images/ai-assistant.webp'; // cute bear mascot
+  var AVATAR = 'images/ai-assistant.webp'; // Rootsy — the cute Creative Roots bear mascot
   var BACKEND = (typeof window !== 'undefined' && window.CR_BACKEND_ORDER_API) ? window.CR_BACKEND_ORDER_API : '';
 
   /* ------------------------------------------------------------------ */
@@ -94,7 +94,7 @@
       answer: 'You can reach us on WhatsApp at +92 334 7009992, or email creativeroots77@gmail.com. Our office is at Gohar Center, Muslim Town, Lahore. We are open 10:00 AM – 8:00 PM (Sunday closed).'
     },
     {
-      keys: ['timing', 'hours', 'open', 'close', 'kab khulta', 'time', 'working hours'],
+      keys: ['timing', 'hours', 'open', 'close', 'kab khulta', 'time', 'working hours', 'sunday', 'deliver on sunday', 'delivery on sunday', 'open on sunday'],
       answer: 'We are open 10:00 AM – 8:00 PM, Monday to Saturday. Sunday is closed. You can message us on WhatsApp anytime at +92 334 7009992.'
     },
     {
@@ -158,8 +158,48 @@
       answer: 'We do Outdoor Branding (3D signage, LED fascias and shop-front branding) and Panaflex Printing (large-format billboards, banners and standees). Open the Services page to see both.'
     },
     {
-      keys: ['about', 'who are you', 'company', 'creative roots kya hai', 'about creative roots'],
+      keys: ['owner', 'who owns', 'who runs', 'boss', 'malik'],
+      answer: 'Creative Roots is run by our team in Lahore, Pakistan. You can reach us on WhatsApp at +92 334 7009992 or email creativeroots77@gmail.com.'
+    },
+    {
+      keys: ['about', 'who are you', 'creative roots kya hai', 'about creative roots'],
       answer: 'Creative Roots is a corporate branding and printing company in Lahore, Pakistan. We design, print and deliver corporate gifts, printing, outdoor branding, exhibition stalls, corporate events and solar solutions for businesses across Pakistan.'
+    },
+    {
+      keys: ['your name', 'what is your name', 'who are you', 'tumhara naam', 'apka naam'],
+      answer: "Hi! I'm Rootsy, the Creative Roots bear. I help you with our services, shop prices, orders and tracking — just ask me anything about Creative Roots!"
+    },
+    {
+      keys: ['robot', 'are you ai', 'are you a robot', 'are you real', 'human or robot', 'ai ho'],
+      answer: "I'm Rootsy, Creative Roots' own chat helper — I answer from our team's real information about services, prices, orders and tracking. For anything I can't answer, our team replies on WhatsApp at +92 334 7009992."
+    },
+    {
+      keys: ['how are you', 'how are u', 'kaise ho', 'kya haal'],
+      answer: "I'm doing great, thank you! How can I help you today? Ask me about our services, shop prices, how to order, or tracking your order."
+    },
+    {
+      keys: ['urdu', 'do you speak urdu', 'urdu mein', 'urdu samajhte'],
+      answer: 'Yes, I understand Urdu! Aap Urdu mein bhi pooch sakte hain. How can I help you today?'
+    },
+    {
+      keys: ['order is late', 'my order is late', 'order late', 'order delayed', 'delayed', 'not arrived', 'not received', 'order nahi aya', 'order nahi mila'],
+      answer: 'I\'m sorry your order is late. Please message us on WhatsApp at +92 334 7009992 with your order reference (for example CR-2026-8610) and our team will check it right away.'
+    },
+    {
+      keys: ['lost my order', 'forgot my order', 'order number', 'order reference', 'no order number', 'order number bhool'],
+      answer: 'No problem! Message us on WhatsApp at +92 334 7009992 with your name and phone number, and our team will find your order for you.'
+    },
+    {
+      keys: ['discount', 'any discount', 'offer', 'sale', 'promo', 'sasta'],
+      answer: 'Yes, we offer bulk discounts on large orders. Share your product and quantity on WhatsApp at +92 334 7009992 and we will give you the best price.'
+    },
+    {
+      keys: ['wedding card', 'wedding', 'invitation card', 'shadi card'],
+      answer: 'Yes, we print custom cards including wedding and invitation cards. Message us on WhatsApp at +92 334 7009992 with your design and quantity and we will confirm the price for you.'
+    },
+    {
+      keys: ['favourite colour', 'favorite color', 'favourite color', 'pasandeeda rang'],
+      answer: 'Our brand colours are dark green and orange — just like me! What would you like to know about Creative Roots?'
     },
     {
       keys: ['karachi', 'islamabad', 'lahore', 'deliver to'],
@@ -179,7 +219,7 @@
     }
   ];
 
-  var FALLBACK = 'That is a good question — let me pass it to our team. Please message us on WhatsApp at +92 334 7009992 and we will reply, usually within a few hours. Or ask me about our services, shop prices, ordering, tracking or contact details.';
+  var FALLBACK = 'Hmm, I\'m not sure about that one — I\'m Rootsy, and I know our services, shop prices, ordering, tracking and contact details best. Let me pass your question to our team: please message us on WhatsApp at +92 334 7009992 and we will reply, usually within a few hours.';
 
   var SUGGESTIONS = [
     'What services do you offer?',
@@ -276,8 +316,8 @@
     panel.setAttribute('aria-hidden', 'true');
 
     var head = el('div', 'cr-ai-panel__head',
-      '<img class="cr-ai-panel__avatar" src="' + AVATAR + '" alt="Creative Roots">' +
-      '<div class="cr-ai-panel__title"><strong>Creative Roots</strong><span><i class="cr-ai-panel__online"></i>Online — our team replies instantly</span></div>' +
+      '<img class="cr-ai-panel__avatar" src="' + AVATAR + '" alt="Rootsy, the Creative Roots bear">' +
+      '<div class="cr-ai-panel__title"><strong>Rootsy</strong><span><i class="cr-ai-panel__online"></i>Creative Roots • Online — replies instantly</span></div>' +
       '<button type="button" class="cr-ai-panel__close" aria-label="Close chat">&times;</button>');
 
     var body = el('div', 'cr-ai-panel__body');
@@ -319,7 +359,7 @@
       fab.classList.toggle('cr-ai-fab--open', open);
       if (open && !body.dataset.greeted) {
         body.dataset.greeted = '1';
-        addMsg('bot', 'Hello! Welcome to Creative Roots. How can I help you today? Ask me about our services, shop prices, how to order, tracking, or contact details.');
+        addMsg('bot', 'Hi! I\'m Rootsy, the Creative Roots bear. How can I help you today? Ask me about our services, shop prices, how to order, tracking, or contact details.');
         input.focus();
       } else if (open) {
         input.focus();
@@ -363,7 +403,95 @@
       }, 650);
     }
 
-    fab.addEventListener('click', function () { toggle(); });
+    /* ---- Rootsy is draggable: the visitor can move the bear anywhere
+       on the screen, and it stays where they put it (saved on the device). */
+    var lastDragEnd = 0;
+    try {
+      var savedPos = JSON.parse(localStorage.getItem('crAiFabPos') || 'null');
+      if (savedPos && typeof savedPos.left === 'number' && typeof savedPos.top === 'number') {
+        fab.style.left = savedPos.left + 'px';
+        fab.style.top = savedPos.top + 'px';
+        fab.style.right = 'auto';
+        fab.style.bottom = 'auto';
+      }
+    } catch (e) {}
+    var dragging = false, moved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+    fab.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      dragging = true; moved = false;
+      startX = e.clientX; startY = e.clientY;
+      var r = fab.getBoundingClientRect();
+      origLeft = r.left; origTop = r.top;
+      try { fab.setPointerCapture(e.pointerId); } catch (err) {}
+      fab.classList.add('cr-ai-fab--dragging');
+    });
+    fab.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX, dy = e.clientY - startY;
+      if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+      if (!moved) return;
+      var left = Math.min(Math.max(8, origLeft + dx), window.innerWidth - fab.offsetWidth - 8);
+      var top = Math.min(Math.max(8, origTop + dy), window.innerHeight - fab.offsetHeight - 8);
+      fab.style.left = left + 'px';
+      fab.style.top = top + 'px';
+      fab.style.right = 'auto';
+      fab.style.bottom = 'auto';
+    });
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      fab.classList.remove('cr-ai-fab--dragging');
+      if (moved) {
+        lastDragEnd = Date.now();
+        try {
+          var r = fab.getBoundingClientRect();
+          localStorage.setItem('crAiFabPos', JSON.stringify({ left: Math.round(r.left), top: Math.round(r.top) }));
+        } catch (err) {}
+      }
+    }
+    fab.addEventListener('pointerup', endDrag);
+    fab.addEventListener('pointercancel', endDrag);
+
+    /* ---- Cute greeting bubble from Rootsy after a few seconds. ---- */
+    var greet = el('div', 'cr-ai-greet', '<span>Hi! I\'m Rootsy. Need help?</span><button type="button" class="cr-ai-greet__close" aria-label="Dismiss">&times;</button>');
+    document.body.appendChild(greet);
+    function positionGreet() {
+      var r = fab.getBoundingClientRect();
+      greet.style.right = Math.max(12, window.innerWidth - r.left + 12) + 'px';
+      greet.style.bottom = Math.max(12, window.innerHeight - r.top + 12) + 'px';
+    }
+    setTimeout(function () {
+      if (!open && !greet.dataset.dismissed) {
+        positionGreet();
+        greet.style.display = 'flex';
+        setTimeout(function () { greet.style.display = 'none'; }, 12000);
+      }
+    }, 5000);
+    greet.querySelector('.cr-ai-greet__close').addEventListener('click', function (e) {
+      e.stopPropagation();
+      greet.style.display = 'none';
+      greet.dataset.dismissed = '1';
+    });
+    greet.addEventListener('click', function () {
+      greet.style.display = 'none';
+      toggle(true);
+    });
+
+    /* ---- WhatsApp button: make it lively — the "Need Help?" bubble pops
+       in after a few seconds so visitors notice it, then hides again. ---- */
+    var wa = document.querySelector('.floating-whatsapp-widget');
+    if (wa) {
+      wa.classList.add('cr-wa-bounce');
+      setTimeout(function () {
+        wa.classList.add('cr-wa-show-bubble');
+        setTimeout(function () { wa.classList.remove('cr-wa-show-bubble'); }, 9000);
+      }, 4000);
+    }
+
+    fab.addEventListener('click', function () {
+      if (Date.now() - lastDragEnd < 200) return; // a drag just ended — not a tap
+      toggle();
+    });
     head.querySelector('.cr-ai-panel__close').addEventListener('click', function () { toggle(false); });
     form.addEventListener('submit', function (e) { e.preventDefault(); send(input.value); });
   }

@@ -9707,6 +9707,72 @@ body.has-sticky-bar .back-to-top { bottom: 92px; }
 }
 .cr-ai-fab--open { animation: none; }
 
+/* Rootsy the bear: pop-in on load, then a gentle bob so he feels alive.
+   The bear image bobs (not the button) so it never fights the hover lift. */
+.cr-ai-fab { animation: crFabPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both, crAiFabPulse 3s ease-in-out 0.5s infinite; }
+@keyframes crFabPop {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+.cr-ai-fab img { animation: crBearBob 2.4s ease-in-out infinite; }
+@keyframes crBearBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(-2deg); }
+}
+/* While dragging Rootsy, stop the animations so the button follows the finger. */
+.cr-ai-fab--dragging { cursor: grabbing; transition: none; animation: none; }
+.cr-ai-fab--dragging img { animation: none; }
+
+/* Cute greeting bubble from Rootsy ("Hi! I'm Rootsy. Need help?"). */
+.cr-ai-greet {
+  position: fixed;
+  z-index: 9998;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  max-width: 240px;
+  padding: 10px 12px;
+  background: #fff;
+  color: #132238;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(19, 34, 56, 0.22);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  animation: crGreetIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes crGreetIn {
+  0% { opacity: 0; transform: translateY(10px) scale(0.92); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.cr-ai-greet__close {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* WhatsApp button: gentle bounce so it feels alive, and the "Need Help?"
+   bubble can be shown by JS (class) as well as on hover. */
+.cr-wa-bounce .whatsapp-icon-circle { animation: waBob 2.8s ease-in-out infinite; }
+@keyframes waBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.cr-wa-show-bubble .whatsapp-chat-bubble { opacity: 1; transform: translateX(0); }
+@media (prefers-reduced-motion: reduce) {
+  .cr-ai-fab, .cr-ai-fab img, .cr-ai-greet, .cr-wa-bounce .whatsapp-icon-circle { animation: none !important; }
+}
+
 .cr-ai-panel {
   position: fixed;
   right: 18px;
