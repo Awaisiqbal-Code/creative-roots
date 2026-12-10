@@ -65,12 +65,24 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   applySeoMeta();
 
-  // 3. RENDER CATEGORY HERO
+  // 3. RENDER CATEGORY HERO (service header with animation)
   function renderHero() {
     const bannerImg = document.getElementById('categoryHeroBannerImg');
     if (bannerImg && category.heroImage) {
       bannerImg.src = category.heroImage;
       bannerImg.alt = `${category.name} — Creative Roots`;
+    }
+
+    const heroName = document.getElementById('heroCategoryName');
+    if (heroName) heroName.textContent = category.name;
+    const heroTag = document.getElementById('heroCategoryTagline');
+    if (heroTag) heroTag.textContent = category.tagline || '';
+    const heroDesc = document.getElementById('heroCategoryDesc');
+    if (heroDesc) heroDesc.textContent = category.description || '';
+    const heroImg = document.getElementById('heroCategoryImg');
+    if (heroImg && category.photo) {
+      heroImg.src = category.photo;
+      heroImg.alt = `${category.name} — Creative Roots`;
     }
 
     const breadcrumbName = document.getElementById('breadcrumbCategoryName');
@@ -135,14 +147,10 @@ document.addEventListener('DOMContentLoaded', function () {
           <div class="work-card-image-wrap">
             <img src="${item.image}" alt="${item.name}" loading="lazy">
             <span class="work-card-badge"><i class="fa-solid fa-circle-check"></i> Completed Work</span>
-            ${item.badge ? `<span class="item-card-badge">${item.badge}</span>` : ''}
           </div>
           <div class="work-card-content">
             <h3>${item.name}</h3>
             <p class="work-card-desc">${item.description}</p>
-            <div class="work-card-tag">
-              <i class="fa-solid fa-circle-check"></i> ${item.tag || 'Direct Factory Production'}
-            </div>
           </div>
         </article>
       `).join('');
