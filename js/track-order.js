@@ -1,67 +1,112 @@
 /**
- * Creative Roots — Track My Order
- * Customer enters their order reference (e.g. CR-2026-0001) and sees the
- * 3-step timeline: Order Placed -> Support Team Contact (2-3 min) ->
- * Production & Delivery. If the order backend (Apps Script web app) is
- * configured via window.CR_BACKEND_ORDER_API, the page also looks up the
- * real order (items, total, status) and highlights the matching step.
- * Without a backend it still shows the steps for any reference, so the
- * customer always knows what happens next.
+ * Creative Roots — Track My Order (real orders only)
+ * A reference is looked up in the order backend (Apps Script web app
+ * connected to the "Creative Roots — Orders" Google Sheet). ONLY an order
+ * that exists in the Sheet is shown, with exactly the details the Sheet
+ * holds (items, total, status). A reference that is not in the Sheet shows
+ * "Order not found" — no dummy or generic timeline is ever shown for an
+ * unknown reference, and nothing is shown until the lookup answers.
  */
 (function () {
   'use strict';
 
   function $(id) { return document.getElementById(id); }
 
-  function showResult(ref) {
-    var result = $('trackResult');
-    var shown = $('trackRefShown');
-    var note = $('trackNote');
-    if (!result) return;
-    if (shown) shown.textContent = ref;
-    result.style.display = 'block';
-    // Default: step 1 done, step 2 is next, step 3 upcoming.
-    setStepState(1);
-    if (note) note.textContent = 'Showing the standard timeline for this order. For anything urgent, message us on WhatsApp with your order reference.';
-    lookupOrder(ref);
+  function show(el, on) { if (el) el.style.display = on ? 'block' : 'none'; }
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  function setStepState(doneStep) {
-    // doneStep: 1 = placed, 2 = support contacted, 3 = in production/delivery
+  function setStepState(currentStep) {
+    // currentStep: the step in progress (2 = support contact next,
+    // 3 = production/delivery next). Steps before it are done.
     var steps = document.querySelectorAll('.track-step');
     for (var i = 0; i < steps.length; i++) {
       var n = parseInt(steps[i].getAttribute('data-step'), 10);
       steps[i].classList.remove('is-done', 'is-next');
-      if (n < doneStep) steps[i].classList.add('is-done');
-      else if (n === doneStep) steps[i].classList.add('is-next');
+      if (n < currentStep) steps[i].classList.add('is-done');
+      else if (n === currentStep) steps[i].classList.add('is-next');
     }
-    // Step 1 is always done once the order exists.
+    // Step 1 (Order Placed) is always done once the order exists.
     var s1 = document.querySelector('.track-step[data-step="1"]');
     if (s1) { s1.classList.remove('is-next'); s1.classList.add('is-done'); }
   }
 
+  function markAllDone() {
+    var steps = document.querySelectorAll('.track-step');
+    for (var i = 0; i < steps.length; i++) {
+      steps[i].classList.remove('is-next');
+      steps[i].classList.add('is-done');
+    }
+  }
+
+  function sumRow(label, value, isStatus) {
+    return '<div class="track-sum-row"><span>' + escapeHtml(label) + '</span><strong' +
+      (isStatus ? ' class="track-status"' : '') + '>' + escapeHtml(value) + '</strong></div>';
+  }
+
+  function renderSummary(data) {
+    var summary = $('trackOrderSummary');
+    if (!summary) return;
+    var rows = '';
+    if (data.customer) rows += sumRow('Customer', data.customer);
+    if (data.category) rows += sumRow('Category', data.category);
+    if (data.items) rows += sumRow('Items', data.items);
+    if (data.total != null && data.total !== '') rows += sumRow('Total', 'Rs ' + data.total);
+    rows += sumRow('Status', data.status || 'pending', true);
+    summary.innerHTML = rows;
+    show(summary, true);
+  }
+
+  function showNotFound(ref, title, text) {
+    show($('trackLoading'), false);
+    show($('trackResult'), false);
+    var nf = $('trackNotFound');
+    var nfTitle = $('trackNotFoundTitle');
+    var nfText = $('trackNotFoundText');
+    var nfRef = $('trackNotFoundRef');
+    if (nfTitle) nfTitle.textContent = title || 'Order not found';
+    if (nfText) nfText.textContent = text || 'Please check the reference and try again.';
+    if (nfRef) nfRef.textContent = ref || '';
+    show(nf, true);
+  }
+
   function lookupOrder(ref) {
     var api = (typeof window !== 'undefined' && window.CR_BACKEND_ORDER_API) ? window.CR_BACKEND_ORDER_API : null;
-    var summary = $('trackOrderSummary');
-    var note = $('trackNote');
-    if (!api) return; // No backend yet — generic steps already shown.
+    show($('trackNotFound'), false);
+    show($('trackResult'), false);
+    show($('trackLoading'), true);
+    if (!api) {
+      showNotFound(ref, 'Tracking is unavailable right now',
+        'Please message us on WhatsApp with your order reference and we will check it for you.');
+      return;
+    }
     var url = api + (api.indexOf('?') === -1 ? '?' : '&') + 'ref=' + encodeURIComponent(ref);
     fetch(url).then(function (res) { return res.json(); }).then(function (data) {
+      show($('trackLoading'), false);
       if (!data || !data.ok) {
-        if (note) note.textContent = 'We could not find this order reference yet. Please check the reference and try again, or message us on WhatsApp with it.';
+        // Not in the Sheet: no timeline, no dummy details — just "not found".
+        showNotFound(ref, 'Order not found',
+          'We could not find an order with this reference. Please check the reference and try again, or message us on WhatsApp with it.');
         return;
       }
-      if (summary) {
-        summary.style.display = 'block';
-        summary.textContent = (data.items ? data.items + ' — ' : '') + (data.total ? 'Total: Rs ' + data.total + ' — ' : '') + 'Status: ' + (data.status || 'pending');
-      }
+      var shown = $('trackRefShown');
+      if (shown) shown.textContent = data.orderRef || ref;
+      renderSummary(data);
       var st = String(data.status || 'pending').toLowerCase();
-      if (st === 'confirmed' || st === 'in production' || st === 'production' || st === 'shipped' || st === 'delivered') setStepState(3);
-      else if (st === 'contacted') setStepState(2);
-      else setStepState(1);
+      if (st === 'delivered') markAllDone();
+      else if (st === 'contacted') setStepState(3);
+      else if (st === 'confirmed' || st === 'in production' || st === 'production' || st === 'shipped') setStepState(3);
+      else setStepState(2); // pending: placed, support contact is next
+      var note = $('trackNote');
       if (note) note.textContent = 'Order found. If anything looks wrong, message us on WhatsApp with your order reference.';
+      show($('trackResult'), true);
     }).catch(function () {
-      if (note) note.textContent = 'Could not reach the order system just now. Please try again, or message us on WhatsApp with your order reference.';
+      showNotFound(ref, 'Could not reach the order system',
+        'Please try again in a moment, or message us on WhatsApp with your order reference.');
     });
   }
 
@@ -73,7 +118,7 @@
         ev.preventDefault();
         var ref = input ? input.value.trim() : '';
         if (!ref) { if (input) input.focus(); return; }
-        showResult(ref);
+        lookupOrder(ref);
       });
     }
     // Deep link: track-order.html?ref=CR-2026-0001 (from the success screen).
@@ -81,7 +126,7 @@
     var ref = params.get('ref');
     if (ref) {
       if (input) input.value = ref;
-      showResult(ref);
+      lookupOrder(ref);
     }
   }
 
