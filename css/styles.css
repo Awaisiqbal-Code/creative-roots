@@ -8480,3 +8480,194 @@ button, input, select {
   .track-form { flex-direction: column; }
   .btn-track { width: 100%; }
 }
+
+/* ================================================================
+   CATEGORY PAGE REDESIGN (10 Dec 2026) — showcase, not ordering
+   ================================================================ */
+
+/* --- Intro: benefits checklist + stats strip --- */
+.category-benefits {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 0 auto 34px;
+  max-width: 900px;
+}
+.category-benefit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--primary-navy, #132238);
+}
+.category-benefit i { color: #16a34a; font-size: 1.05rem; }
+.category-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  max-width: 900px;
+  margin: 0 auto;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 24px 20px;
+}
+.category-stat { text-align: center; }
+.category-stat strong {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--accent-orange, #F47721);
+  line-height: 1.1;
+}
+.category-stat span { font-size: 0.82rem; font-weight: 600; color: #64748b; }
+.highlight-card { position: relative; overflow: hidden; }
+.highlight-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-orange, #F47721), #d4af37);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.highlight-card:hover::before { opacity: 1; }
+
+/* --- Works showcase section --- */
+.category-works-section {
+  padding: 80px 0;
+  background-color: #f1f5f9;
+}
+.category-works-header { text-align: center; max-width: 760px; margin: 0 auto 36px; }
+.category-works-header h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--primary-navy, #132238);
+  margin-bottom: 10px;
+}
+.category-works-header p { font-size: 0.98rem; color: #64748b; line-height: 1.7; }
+
+/* Fun left-right scrolling showcase */
+.works-marquee { overflow: hidden; margin-bottom: 40px; }
+.works-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: scrollWorks 42s linear infinite;
+  gap: 20px;
+}
+.works-marquee:hover .works-marquee-track { animation-play-state: paused; }
+@keyframes scrollWorks { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.work-marquee-card {
+  flex: 0 0 280px;
+  width: 280px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(19, 34, 56, 0.05);
+}
+.work-marquee-card img { width: 100%; height: 170px; object-fit: cover; display: block; }
+.work-marquee-card span {
+  display: block;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--primary-navy, #132238);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Proper listing of all works */
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+.work-card {
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 16px rgba(19, 34, 56, 0.04);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease, border-color 0.3s ease, box-shadow 0.35s ease;
+}
+.work-card.reveal-left { opacity: 0; transform: translateX(-36px); }
+.work-card.reveal-right { opacity: 0; transform: translateX(36px); }
+.work-card.is-visible { opacity: 1; transform: translateX(0); }
+.work-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(244, 119, 33, 0.35);
+  box-shadow: 0 20px 40px rgba(19, 34, 56, 0.1);
+}
+.work-card.is-visible:hover { transform: translateY(-6px); }
+.work-card-image-wrap { position: relative; width: 100%; height: 260px; background: #f8fafc; overflow: hidden; }
+.work-card-image-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.work-card:hover .work-card-image-wrap img { transform: scale(1.07); }
+.work-card-badge {
+  position: absolute;
+  bottom: 12px; left: 12px;
+  background: rgba(22, 163, 74, 0.92);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 5px 12px;
+  border-radius: 50px;
+}
+.work-card-content { padding: 24px 22px; display: flex; flex-direction: column; flex: 1; }
+.work-card-content h3 {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary-navy, #132238);
+  margin-bottom: 8px;
+}
+.work-card-desc { font-size: 0.92rem; color: #64748b; line-height: 1.65; flex: 1; margin-bottom: 14px; }
+.work-card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #16a34a;
+}
+.works-cta { text-align: center; margin-top: 40px; }
+.btn-works-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 15px 30px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn-works-cta:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(37, 211, 102, 0.45); color: #fff; }
+
+/* --- Reviews: show them all together, side by side, on every screen --- */
+@media (max-width: 768px) {
+  .category-testimonials-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .category-testi-card { padding: 20px 16px; border-radius: 16px; }
+  .testi-quote { font-size: 0.85rem; }
+  .works-grid { grid-template-columns: 1fr; }
+  .category-stats-strip { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .work-marquee-card { flex-basis: 240px; width: 240px; }
+}
+@media (max-width: 480px) {
+  .category-testimonials-grid { gap: 10px; }
+  .category-testi-card { padding: 16px 12px; }
+  .testi-quote { font-size: 0.8rem; line-height: 1.55; }
+  .testi-author h4 { font-size: 0.85rem; }
+}
