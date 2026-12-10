@@ -9290,7 +9290,12 @@ button, input, select {
   color: #fff;
 }
 .cr-service-card--cta .cr-service-card__name { color: #fff; }
-.cr-service-card--cta .cr-service-card__desc { color: rgba(255, 255, 255, 0.8); }
+.cr-service-card--cta .cr-service-card__desc {
+  max-width: none;
+  width: 100%;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+}
 .cr-service-card--cta .cr-service-card__btn {
   background: linear-gradient(135deg, #F47721 0%, #e85d04 100%);
   color: #fff;
