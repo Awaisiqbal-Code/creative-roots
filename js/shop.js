@@ -84,6 +84,15 @@
       hoverImage: 'images/shop_tshirt_hover1.jpg',
       price: 490, mrp: 700,
       badge: 'New'
+    },
+    {
+      id: 'shop-08',
+      name: 'Customised Cap',
+      description: 'Black baseball cap with your logo printed on it.',
+      image: 'images/shop_cap_v1.jpg',
+      hoverImage: 'images/shop_cap_hover1.jpg',
+      price: 350, mrp: 500,
+      badge: 'New'
     }
   ];
 
