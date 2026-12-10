@@ -96,10 +96,22 @@
       var shown = $('trackRefShown');
       if (shown) shown.textContent = data.orderRef || ref;
       renderSummary(data);
+      // Parcel information (courier / tracking / expected delivery, written
+      // by the team in the Sheet). Shown whenever the Sheet has it.
+      var parcelEl = $('trackParcel');
+      var parcelText = $('trackParcelText');
+      if (parcelEl) {
+        if (data.parcel) {
+          if (parcelText) parcelText.textContent = data.parcel;
+          show(parcelEl, true);
+        } else {
+          show(parcelEl, false);
+        }
+      }
       var st = String(data.status || 'pending').toLowerCase();
-      if (st === 'delivered') markAllDone();
+      if (st === 'delivered' || st === 'shipped') markAllDone(); // shipped/delivered: all 3 steps ticked
       else if (st === 'contacted') setStepState(3);
-      else if (st === 'confirmed' || st === 'in production' || st === 'production' || st === 'shipped') setStepState(3);
+      else if (st === 'confirmed' || st === 'in production' || st === 'production') setStepState(3);
       else setStepState(2); // pending: placed, support contact is next
       var note = $('trackNote');
       if (note) note.textContent = 'Order found. If anything looks wrong, message us on WhatsApp with your order reference.';
