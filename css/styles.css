@@ -7878,11 +7878,68 @@ button, input, select {
 .cr-service-card:hover .cr-service-card__cta i { transform: translateX(4px); }
 
 .cr-service-card__photo {
+  position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
   overflow: hidden;
   background: #f1f5f9;
+}
+
+/* Rotating brand ring badge on each service card photo (green/orange/gold, spins round and round) */
+.cr-service-card__spin {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  box-shadow: 0 4px 14px rgba(19, 34, 56, 0.35);
+}
+.cr-service-card__spin::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #14532d, #F47721, #fbbf24, #15803d, #14532d);
+  animation: spinBadge 5s linear infinite;
+}
+.cr-service-card__spin::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: #fff;
+}
+.cr-service-card__spin i {
+  position: relative;
+  z-index: 1;
+  color: #b45309;
+  font-size: 0.95rem;
+}
+@keyframes spinBadge {
+  to { transform: rotate(360deg); }
+}
+
+/* Tag pill on each service card photo */
+.cr-service-card__tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  background: rgba(19, 34, 56, 0.92);
+  color: #fbbf24;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(19, 34, 56, 0.3);
 }
 .cr-service-card__photo img {
   width: 100%;
@@ -8329,6 +8386,18 @@ button, input, select {
   transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   white-space: nowrap;
 }
+.nav-links a.nav-shop-btn,
+.subnav-links a.nav-shop-btn {
+  animation: shopNowAttn 4s ease-in-out infinite;
+}
+@keyframes shopNowAttn {
+  0%, 70%, 100% { transform: scale(1) rotate(0deg); }
+  75% { transform: scale(1.07) rotate(-2deg); }
+  80% { transform: scale(1.1) rotate(2deg); }
+  85% { transform: scale(1.07) rotate(-2deg); }
+  90% { transform: scale(1.04) rotate(0deg); }
+}
+
 .nav-links a.nav-shop-btn:hover,
 .subnav-links a.nav-shop-btn:hover {
   background: var(--primary-emerald);
