@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Track My Order — Creative Roots | Order Tracking</title>
   <meta name="description" content="Creative Roots provides corporate gifting, personalized giveaways, premium printing, exhibition stalls, and brand experiences across Pakistan.">
-  <link rel="stylesheet" href="css/styles.css?v=20261210o">
+  <link rel="stylesheet" href="css/styles.css?v=20261210p">
   <link rel="preload" as="image" href="new assets/1.jpeg?v=20261208">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -533,14 +533,19 @@
   </nav>
 
   <main>
-    <section class="cr-shop cr-shop--page" id="trackOrder" aria-labelledby="trackTitle">
+    <!-- Track hero (navy gradient — no empty top gap) -->
+    <section class="track-hero" aria-labelledby="trackTitle">
       <div class="container">
-        <div class="cr-shop__head">
-          <span class="cr-shop__eyebrow">Track Your Order</span>
-          <h2 class="cr-shop__title" id="trackTitle">Track My Order</h2>
-          <p class="cr-shop__subtitle">Enter your order reference (e.g. CR-2026-0001) to see where your order is. You can also message us directly on WhatsApp.</p>
-        </div>
+        <div class="track-hero__icon"><i class="fa-solid fa-truck-fast"></i></div>
+        <span class="track-hero__eyebrow">✦ TRACK YOUR ORDER</span>
+        <h1 id="trackTitle">Track My Order</h1>
+        <p>Enter your order reference (e.g. CR-2026-0001) to see where your order is. You can also message us directly on WhatsApp.</p>
+      </div>
+    </section>
 
+    <section class="track-card-wrap" id="trackOrder">
+      <div class="container">
+        <div class="track-card">
         <form class="track-form" id="trackForm" novalidate>
           <input type="text" id="trackRefInput" placeholder="Order reference — e.g. CR-2026-0001" aria-label="Order reference" autocomplete="off">
           <button type="submit" class="btn-track">Track Order</button>
@@ -600,6 +605,7 @@
           <a class="btn-send-whatsapp-order" href="https://wa.me/923347009992" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-whatsapp"></i> Contact Us on WhatsApp
           </a>
+        </div>
         </div>
       </div>
     </section>
