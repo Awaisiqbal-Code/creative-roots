@@ -7996,17 +7996,47 @@ button, input, select {
 .cr-service-card__btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  width: 100%;
   margin-top: 6px;
-  padding: 8px 20px;
+  padding: 10px 20px;
   white-space: nowrap;
   background: linear-gradient(135deg, #F47721 0%, #e85d04 100%);
   color: #ffffff;
   border-radius: 999px;
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   font-weight: 800;
   box-shadow: 0 6px 18px rgba(244, 119, 33, 0.35);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
+  /* Animated "Explore More" button: gentle glow pulse + a shimmer sweep
+     across the button, so the picture-only cards still invite a tap. */
+  position: relative;
+  overflow: hidden;
+  animation: crBtnPulse 2.6s ease-in-out infinite;
+}
+.cr-service-card__btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  animation: crBtnShimmer 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes crBtnPulse {
+  0%, 100% { box-shadow: 0 6px 18px rgba(244, 119, 33, 0.35); }
+  50% { box-shadow: 0 6px 26px rgba(244, 119, 33, 0.6); }
+}
+@keyframes crBtnShimmer {
+  0% { left: -80%; }
+  55%, 100% { left: 130%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cr-service-card__btn, .cr-service-card__btn::before { animation: none; }
 }
 .cr-service-card__btn i { font-size: 0.8rem; transition: transform 0.25s ease; }
 .cr-service-card:hover .cr-service-card__btn {
