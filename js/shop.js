@@ -93,6 +93,15 @@
       hoverImage: 'images/shop_cap_hover1.jpg',
       price: 350, mrp: 500,
       badge: 'New'
+    },
+    {
+      id: 'shop-09',
+      name: 'Customised Tote Bag',
+      description: 'Canvas tote bag with your logo printed on it.',
+      image: 'images/shop_totebag_v1.jpg',
+      hoverImage: 'images/shop_totebag_hover1.jpg',
+      price: 420, mrp: 600,
+      badge: 'New'
     }
   ];
 
