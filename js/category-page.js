@@ -147,41 +147,23 @@ document.addEventListener('DOMContentLoaded', function () {
     const heading = document.getElementById('worksSectionHeading');
     if (heading) heading.textContent = `Our Successful ${category.name} Works`;
 
-    // Proper listing of all works (single clean masonry grid — no duplicate strip)
-    const grid = document.getElementById('categoryItemsGrid');
-    if (grid) {
-      grid.innerHTML = category.items.map((item, i) => `
-        <article class="work-card reveal-${i % 2 === 0 ? 'left' : 'right'}" data-item-id="${item.id}">
-          <div class="work-card-image-wrap">
-            <img src="${item.image}" alt="${item.name}" loading="lazy">
-          </div>
-          <div class="work-card-content">
-            <h3>${item.name}</h3>
-            <p class="work-card-desc">${item.description}</p>
-          </div>
-        </article>
-      `).join('');
-
-      // Scroll-reveal: cards slide in from alternating sides.
-      const revealEls = grid.querySelectorAll('.work-card');
-      const showAll = function () {
-        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+    // Framed showcase: half the works glide in from the left, half from the right
+    // (two marquee rows, opposite directions — like the reviews wall).
+    var track1 = document.getElementById('worksTrack1');
+    var track2 = document.getElementById('worksTrack2');
+    if (track1 && track2) {
+      var card = function (item) {
+        return `
+        <div class="work-marquee-card">
+          <img src="${item.image}" alt="${item.name}" loading="lazy">
+          <span>${item.name}</span>
+        </div>`;
       };
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              io.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.1 });
-        revealEls.forEach(function (el) { io.observe(el); });
-        // Safety net: never leave a card hidden if the observer misfires.
-        setTimeout(showAll, 1500);
-      } else {
-        showAll();
-      }
+      var half = Math.ceil(category.items.length / 2);
+      var row1 = category.items.slice(0, half).map(card).join('');
+      var row2 = category.items.slice(half).map(card).join('');
+      track1.innerHTML = row1 + row1;
+      track2.innerHTML = row2 + row2;
     }
 
     // Works CTA: per-category WhatsApp message
