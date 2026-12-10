@@ -90,7 +90,7 @@
       name: 'Customised Cap',
       description: 'Black baseball cap with your logo printed on it.',
       image: 'images/shop_cap_v1.jpg',
-      hoverImage: 'images/shop_cap_hover1.jpg',
+      hoverImage: 'images/shop_cap_hover2.jpg',
       price: 350, mrp: 500,
       badge: 'New'
     },
