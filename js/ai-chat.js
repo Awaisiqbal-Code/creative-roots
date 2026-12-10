@@ -80,8 +80,8 @@
       answer: 'Ordering is easy: 1) Open the Shop, 2) Add products to your cart, 3) Click “Place My Order” and fill in your name, WhatsApp number and city. Our support team will contact you on WhatsApp within 2–3 minutes to confirm your order and logo details. You can also track your order from the “Track My Order” page.'
     },
     {
-      keys: ['track', 'tracking', 'order status', 'where is my order', 'mera order'],
-      answer: 'You can track your order here: open “Track My Order” from the top menu and enter your order reference (for example CR-2026-8610). It shows your order steps — Order Placed, Support Contact, Confirmed, Shipping, Delivered — plus courier details once shipped.'
+      keys: ['track my order', 'track order', 'how do i track', 'how to track', 'track', 'tracking', 'order status', 'where is my order', 'mera order'],
+      answer: 'You can track your order in 3 steps: 1) Open “Track My Order” from the top menu, 2) Enter your order reference — for example CR-2026-8610, 3) Click “Track Order”. You will see your order steps: Order Placed, Support Team Contact, Order Confirmed, Shipping, and Delivered — plus courier and parcel details once your order is shipped. If you do not have your reference, message us on WhatsApp at +92 334 7009992.'
     },
     {
       keys: ['contact', 'phone', 'whatsapp', 'number', 'call', 'email', 'address', 'location', 'kahan', 'rabta'],
