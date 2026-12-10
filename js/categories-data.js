@@ -1804,7 +1804,7 @@
       heroImage: 'new assets/7.jpeg',
       badge: '✦ CLEAN ENERGY DIVISION',
       iconSvg: 'images/services/solar-solutions.svg',
-      photo: 'images/projects/solar/solar-1.jpg',
+      photo: 'images/categories/solar-solutions.jpg',
       description: 'Harness the power of the sun with turnkey solar power systems engineered by Roots Energy Solutions. We provide end-to-end residential, commercial, and industrial solar solutions including Tier-1 solar panels, hybrid inverters, lithium energy storage, and customized elevated rooftop mounting structures across Pakistan.',
       seo: {
         title: 'Roots Energy Solutions — Reliable Solar Power Systems | Creative Roots',
