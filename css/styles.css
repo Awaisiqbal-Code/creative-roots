@@ -7751,7 +7751,7 @@ button, input, select {
   flex-direction: column;
   align-items: center;
   height: 100%;
-  padding: 0;
+  padding: 3px;
   overflow: hidden;
   text-align: center;
   text-decoration: none;
@@ -7784,34 +7784,27 @@ button, input, select {
 }
 
 /* Rotating LIGHT around each service card box (brand green/orange/gold) —
-   a glowing border whose colours travel around the edges of the square box. */
-@property --cr-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
+   a large conic-gradient layer spins behind the card content; the card's 3px
+   padding reveals it as a glowing border whose colours travel around the box. */
 .cr-service-card::after {
   content: '';
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 3px;
-  background: conic-gradient(from var(--cr-angle), #14532d, #F47721, #fbbf24, #15803d, #14532d);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  animation: crAngleSpin 4s linear infinite;
+  inset: -60%;
+  background: conic-gradient(from 0deg, #14532d, #F47721, #fbbf24, #15803d, #14532d);
+  animation: crBorderSpin 4s linear infinite;
   pointer-events: none;
-  z-index: 3;
+  z-index: 0;
 }
-@keyframes crAngleSpin {
-  to { --cr-angle: 360deg; }
+@keyframes crBorderSpin {
+  to { transform: rotate(360deg); }
 }
 
 /* The CTA tile spans the full grid row (9 tiles in a 4-col grid: 8 services + CTA banner) */
 .cr-service-card--cta {
   grid-column: 1 / -1;
+}
+.cr-service-card--cta .cr-service-card__body {
+  background: linear-gradient(135deg, #0f1e33 0%, #132238 55%, #144d37 100%);
 }
 
 /* Service cards: the reveal (scroll-in) transition must win over the card's own
@@ -7910,6 +7903,7 @@ button, input, select {
 
 .cr-service-card__photo {
   position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -7940,6 +7934,8 @@ button, input, select {
   display: block;
 }
 .cr-service-card__body {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -7947,6 +7943,7 @@ button, input, select {
   flex: 1;
   padding: 14px 12px 16px;
   text-align: center;
+  background: #fff;
 }
 .cr-service-card__count {
   font-size: 0.82rem;
