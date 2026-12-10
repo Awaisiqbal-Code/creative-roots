@@ -186,6 +186,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var mine = (category.testimonials || []).map(function (t) {
       return { client: t.client, company: t.company, quote: t.quote, rating: t.rating || 5, service: category.name };
     });
+    var sub = document.getElementById('reviewsSubtitle');
+    if (sub) sub.textContent = 'Real reviews from the businesses who trust Creative Roots for ' + category.name + '.';
     if (!mine.length || typeof initTestiSlider !== 'function' || typeof testiSlideHtml !== 'function') return;
     initTestiSlider({
       trackId: 'reviewsTrack', dotsId: 'reviewsDots', prevId: 'reviewsPrev', nextId: 'reviewsNext',
