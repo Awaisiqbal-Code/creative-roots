@@ -36,7 +36,7 @@
       name: 'Customised Diary',
       description: 'Hardbound diary with your logo printed on the cover.',
       image: 'images/shop_diary_v5.jpg',
-      hoverImage: 'images/shop_diary_hover3.jpg',
+      hoverImage: 'images/shop_diary_hover4.jpg',
       price: 350, mrp: 500,
       badge: 'Popular'
     },
