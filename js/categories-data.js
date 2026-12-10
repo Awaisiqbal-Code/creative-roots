@@ -579,7 +579,7 @@
       heroImage: 'new assets/6.jpeg?v=20261208',
       badge: '✦ EVENT READY',
       iconSvg: 'images/services/corporate-events.svg',
-      photo: 'images/projects/stalls/stalls-1.jpg',
+      photo: 'images/categories/corporate-events.jpg',
       description: 'From stage backdrops and branded entry arches to event badges, banners and giveaways — Creative Roots designs, prints and installs complete branding for corporate conferences, product launches, seminars and award nights across Pakistan.',
       seo: {
         title: 'Corporate Events Branding & Setup — Creative Roots',
