@@ -12,7 +12,7 @@
   'use strict';
 
   var WHATSAPP = 'https://wa.me/923347009992';
-  var AVATAR = 'images/ai-assistant.webp'; // the assistant's own cute face (Jolly)
+  var AVATAR = 'images/ai-assistant.webp?v=20261210'; // the assistant's own cute face (Jolly)
   var BACKEND = (typeof window !== 'undefined' && window.CR_BACKEND_ORDER_API) ? window.CR_BACKEND_ORDER_API : '';
 
   /* ------------------------------------------------------------------ */

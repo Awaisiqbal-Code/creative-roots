@@ -8168,18 +8168,6 @@ button, input, select {
   .cr-services .container { padding: 0 16px; }
   .cr-services__head { margin-bottom: 26px; }
   .cr-services__subtitle { font-size: 0.95rem; }
-  /* Services-page trust badges: one single line on mobile (jan's request).
-     Short labels + small font + tight gaps so all five fit in a row. */
-  .services-trust-strip {
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    gap: 6px;
-    padding: 14px 0 4px;
-    font-size: 0.68rem;
-    white-space: nowrap;
-  }
-  .services-trust-strip span { white-space: nowrap; }
-  .services-trust-strip i { margin-right: 3px; }
   .cr-services__grid { gap: 14px; }
   .cr-service-card {
     padding: 0;
@@ -9344,6 +9332,33 @@ button, input, select {
 }
 .category-trust-strip i { color: #16a34a; margin-right: 6px; }
 .services-trust-strip { padding: 18px 0 4px; }
+
+/* Green tick badges: playful staggered pop-in on load, then the check icons
+   do a gentle bounce so they feel alive, real and fun (jan's request). */
+.services-trust-strip span {
+  animation: tickPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.services-trust-strip span:nth-child(1) { animation-delay: 0.05s; }
+.services-trust-strip span:nth-child(2) { animation-delay: 0.2s; }
+.services-trust-strip span:nth-child(3) { animation-delay: 0.35s; }
+.services-trust-strip span:nth-child(4) { animation-delay: 0.5s; }
+.services-trust-strip span:nth-child(5) { animation-delay: 0.65s; }
+@keyframes tickPop {
+  0% { opacity: 0; transform: scale(0.6) translateY(8px); }
+  70% { opacity: 1; transform: scale(1.08) translateY(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.services-trust-strip i {
+  display: inline-block;
+  animation: tickBounce 2.2s ease-in-out infinite;
+}
+@keyframes tickBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3px) scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .services-trust-strip span, .services-trust-strip i { animation: none; }
+}
 .category-sticky-bar {
   position: fixed;
   left: 0;
