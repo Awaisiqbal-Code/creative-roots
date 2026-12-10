@@ -538,7 +538,7 @@
         <div class="cr-services__head reveal-up">
           <span class="cr-services__eyebrow">What We Do</span>
           <h2 class="cr-services__title" id="crServicesPageTitle">Our Services</h2>
-          <p class="cr-services__subtitle">Every service is fully customised with your logo. Tell us what you need &mdash; we design, print and deliver it anywhere in Pakistan. Tap a service to see real completed work.</p>
+          <p class="cr-services__subtitle"><span id="crTypewriter">Every service is customised with your logo.</span><span class="cr-typewriter-caret" aria-hidden="true"></span></p>
           <div class="category-trust-strip services-trust-strip">
             <span><i class="fa-solid fa-circle-check"></i> Quick Delivery</span>
             <span><i class="fa-solid fa-circle-check"></i> Fully Customizable</span>
@@ -857,6 +857,49 @@
   <script src="js/backend-config.js?v=20261210a"></script>
   <script src="js/orders.js?v=20261210b"></script>
   <script src="js/shop.js?v=20261210z"></script>
+  <script>
+    // Services subtitle typewriter: ek line type hoti hai, phir agli line
+    // aati hai — jan ke hisaab se cute lagta hai. Reduced motion par
+    // static pehli line dikhti hai (koi typing nahi).
+    (function () {
+      var el = document.getElementById('crTypewriter');
+      if (!el) return;
+      var lines = [
+        'Every service is customised with your logo.',
+        'Tell us what you need \u2014 we design, print and deliver.',
+        'Tap a service to see real completed work.'
+      ];
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.textContent = lines[0];
+        return;
+      }
+      var line = 0, ch = lines[0].length, deleting = true;
+      function tick() {
+        var text = lines[line];
+        if (!deleting) {
+          ch++;
+          el.textContent = text.slice(0, ch);
+          if (ch === text.length) {
+            deleting = true;
+            setTimeout(tick, 2400);
+            return;
+          }
+          setTimeout(tick, 45);
+        } else {
+          ch--;
+          el.textContent = text.slice(0, ch);
+          if (ch === 0) {
+            deleting = false;
+            line = (line + 1) % lines.length;
+            setTimeout(tick, 500);
+            return;
+          }
+          setTimeout(tick, 18);
+        }
+      }
+      setTimeout(tick, 1200);
+    })();
+  </script>
 </body>
 </html>
 
