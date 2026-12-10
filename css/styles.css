@@ -7782,6 +7782,15 @@ button, input, select {
   border-color: rgba(244, 119, 33, 0.35);
   box-shadow: var(--shadow-card);
 }
+
+/* Service cards: the reveal (scroll-in) transition must win over the card's own
+   hover transition, otherwise the left-to-right cascade is instant/invisible. */
+.cr-service-card.reveal-left,
+.cr-service-card.reveal-right,
+.cr-service-card.reveal-up,
+.cr-service-card.reveal-zoom {
+  transition: opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1), transform 1.05s cubic-bezier(0.16, 1, 0.3, 1), filter 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+}
 .cr-service-card:hover::before { transform: scaleX(1); }
 .cr-service-card:focus-visible {
   outline: 3px solid rgba(244, 119, 33, 0.45);
