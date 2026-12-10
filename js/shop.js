@@ -72,7 +72,7 @@
       name: 'Customised Keychain',
       description: 'Metal keychain with your logo printed on it.',
       image: 'images/shop_keychain_v1.jpg',
-      hoverImage: 'images/shop_keychain_hover1.jpg',
+      hoverImage: 'images/shop_keychain_hover2.jpg',
       price: 56, mrp: 80,
       badge: 'New'
     },
