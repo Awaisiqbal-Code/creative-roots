@@ -368,7 +368,7 @@
               </div>
               <div class="contact-field-group">
                 <label for="contact-email">Email *</label>
-                <input type="email" id="contact-email" placeholder="official@company.com" required>
+                <input type="email" id="contact-email" placeholder="you@company.com" required>
               </div>
             </div>
 
@@ -608,18 +608,49 @@
 
   <!-- Lenis Smooth Scroll Engine -->
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="js/backend-config.js?v=20261210a"></script>
   <script src="js/script.js?v=20261208"></script>
   <script src="js/ai-chat.js?v=20261210g"></script>
   <script src="js/scroll-fx.js?v=20261210a"></script>
   <script>
     function submitInquiry() {
-      const name = document.getElementById('contact-name').value;
-      const toast = document.getElementById('submission-toast');
-      toast.classList.add('show');
-      document.getElementById('corporate-inquiry-form').reset();
-      setTimeout(() => {
-        toast.classList.remove('show');
-      }, 5000);
+      var name = document.getElementById('contact-name').value.trim();
+      var email = document.getElementById('contact-email').value.trim();
+      var phone = document.getElementById('contact-phone').value.trim();
+      var order = document.getElementById('contact-order').value.trim();
+      var city = document.getElementById('contact-city').value;
+      var message = document.getElementById('contact-message').value.trim();
+      var toast = document.getElementById('submission-toast');
+      if (!name || !email || !phone || !city || !message) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+      /* Email + order number ride inside the message — the Sheet's Inquiries
+         tab has no separate columns for them, so this keeps nothing lost. */
+      var prefix = [];
+      if (email) prefix.push('Email: ' + email);
+      if (order) prefix.push('Order No: ' + order);
+      var fullMessage = prefix.length ? prefix.join(' | ') + '\n\n' + message : message;
+      var payload = {
+        type: 'inquiry',
+        category: 'Contact Page',
+        name: name, phone: phone, city: city, message: fullMessage,
+        createdAt: new Date().toISOString()
+      };
+      var api = window.CR_BACKEND_ORDER_API || '';
+      var done = function (ok) {
+        if (ok) {
+          toast.classList.add('show');
+          document.getElementById('corporate-inquiry-form').reset();
+          setTimeout(function () { toast.classList.remove('show'); }, 5000);
+        } else {
+          alert('Your inquiry could not be saved automatically. Please message us on WhatsApp at +92 334 7009992 and we will reply.');
+        }
+      };
+      if (!api) { done(false); return; }
+      fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) })
+        .then(function () { done(true); })
+        .catch(function () { done(false); });
     }
   </script>
 </body>
