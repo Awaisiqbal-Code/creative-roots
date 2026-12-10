@@ -8585,9 +8585,9 @@ button, input, select {
   font-size: 0.88rem;
   font-weight: 700;
   color: var(--primary-navy, #132238);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
 }
 
 /* Proper listing of all works */
@@ -9215,12 +9215,49 @@ body.has-sticky-bar .back-to-top { bottom: 92px; }
   object-position: center;
   display: block;
 }
-.work-marquee-card span {
-  display: block;
-  padding: 14px 16px;
+.work-marquee-card h3 {
+  padding: 14px 16px 4px;
   font-size: 0.95rem;
   font-weight: 700;
   color: #132238;
   text-align: center;
   line-height: 1.4;
+  min-height: 2.8em;
 }
+.work-marquee-delivered {
+  padding: 0 16px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #15803d;
+  text-align: center;
+}
+.work-marquee-delivered i { margin-right: 4px; }
+
+/* Reviews: two-row marquee again (left + right), with stars + Leave a Review (10 Dec 2026) */
+.reviews-wall { overflow: hidden; padding: 6px 0 10px; }
+.reviews-row { overflow: hidden; margin-bottom: 18px; }
+.reviews-row:last-child { margin-bottom: 0; }
+.reviews-track {
+  display: flex;
+  width: max-content;
+  animation: scrollReviews 90s linear infinite;
+  gap: 20px;
+}
+.reviews-row--reverse .reviews-track { animation: scrollReviewsRev 95s linear infinite; }
+.reviews-wall:hover .reviews-track { animation-play-state: paused; }
+.reviews-leave { text-align: center; margin-top: 26px; }
+.reviews-leave p { font-size: 0.95rem; color: #64748b; margin-bottom: 12px; }
+.btn-leave-review {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #F47721 0%, #e85d04 100%);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 13px 26px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(244, 119, 33, 0.3);
+}
+.btn-leave-review:hover { transform: translateY(-2px); color: #fff; }

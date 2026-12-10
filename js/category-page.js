@@ -116,29 +116,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   })();
 
-  // 4. RENDER INTRO & HIGHLIGHTS
-  function renderIntroHighlights() {
-    const introHeading = document.getElementById('introCategoryHeading');
-    if (introHeading) introHeading.textContent = `Why Choose Our ${category.name} Service`;
-
-    const introParagraph = document.getElementById('introCategoryParagraph');
-    if (introParagraph) introParagraph.textContent = category.tagline || category.description;
-
-    const highlightsGrid = document.getElementById('categoryHighlightsGrid');
-    if (!highlightsGrid || !category.highlights) return;
-
-    highlightsGrid.innerHTML = category.highlights.map(h => `
-      <div class="highlight-card">
-        <div class="highlight-icon-wrap">
-          <i class="${h.icon || 'fa-solid fa-check'}"></i>
-        </div>
-        <h3>${h.title}</h3>
-        <p>${h.desc}</p>
-      </div>
-    `).join('');
-  }
-  renderIntroHighlights();
-
   // 5. RENDER OUR SUCCESSFUL WORKS — fun left-right marquee + proper listing.
   // Showcase only: these are completed client projects, NOT for ordering.
   function renderWorksShowcase() {
@@ -156,7 +133,8 @@ document.addEventListener('DOMContentLoaded', function () {
         return `
         <div class="work-marquee-card">
           <img src="${item.image}" alt="${item.name}" loading="lazy">
-          <span>${item.name}</span>
+          <h3>${item.name}</h3>
+          <p class="work-marquee-delivered"><i class="fa-solid fa-circle-check"></i> Delivered &middot; ${item.tag || 'Custom Made'}</p>
         </div>`;
       };
       var half = Math.ceil(category.items.length / 2);
@@ -208,8 +186,9 @@ document.addEventListener('DOMContentLoaded', function () {
   // 8. REVIEWS WALL — many real client reviews, side by side.
   // REAL testimonials only (2 per service, pooled across all services).
   function renderReviewsWall() {
-    var wall = document.getElementById('reviewsWall');
-    if (!wall) return;
+    var track1 = document.getElementById('reviewsTrack1');
+    var track2 = document.getElementById('reviewsTrack2');
+    if (!track1 || !track2) return;
 
     var all = [];
     CATEGORIES_CONFIG.getAllCategories().forEach(function (c) {
@@ -219,7 +198,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     if (!all.length) return;
 
-    // Current category's reviews first, then the rest — no duplication.
+    // Current category's reviews first, then the rest — no duplication within a row.
     var mine = all.filter(function (t) { return t.slug === category.slug; });
     var others = all.filter(function (t) { return t.slug !== category.slug; });
     var ordered = mine.concat(others);
@@ -232,12 +211,11 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="testi-author"><h4>${t.client}</h4><p>${t.company} &middot; ${t.service}</p></div>
       </div>`;
     };
-    wall.innerHTML = ordered.map(card).join('') + `
-      <a href="#inquirySection" class="review-wall-card review-wall-card--cta">
-        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-        <p class="testi-quote">\u201cWant your brand to be our next success story?\u201d</p>
-        <div class="testi-author"><h4>Start Your Project</h4><p>Get a free quote today</p></div>
-      </a>`;
+    var half = Math.ceil(ordered.length / 2);
+    var row1 = ordered.slice(0, half).map(card).join('');
+    var row2 = ordered.slice(half).map(card).join('');
+    track1.innerHTML = row1 + row1;
+    track2.innerHTML = row2 + row2;
   }
   renderReviewsWall();
 
@@ -245,9 +223,9 @@ document.addEventListener('DOMContentLoaded', function () {
   // The visitor's details go to the business (Google Sheet, Inquiries tab).
   function initInquiryForm() {
     var heading = document.getElementById('inquiryHeading');
-    if (heading) heading.textContent = `Let's Discuss Your ${category.name} Project`;
+    if (heading) heading.textContent = `We Can Work on Your ${category.name} Project Too`;
     var sub = document.getElementById('inquirySubtitle');
-    if (sub) sub.textContent = `Tell us about your ${category.name} project — quantities, sizes, branding and deadline. Our team will get back to you with a plan and a quote.`;
+    if (sub) sub.textContent = `Tell us about your ${category.name} project — quantities, sizes, branding and deadline — and we will do the same quality work for you.`;
     var wa = document.getElementById('inquiryWhatsAppBtn');
     if (wa) {
       var msg = encodeURIComponent(`Hello Creative Roots, I would like to discuss a ${category.name} project. Please share details.`);
