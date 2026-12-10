@@ -318,6 +318,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const orderDrawerFooter = document.getElementById('orderDrawerFooter');
   const successOrderRefNumber = document.getElementById('successOrderRefNumber');
   const btnSendOrderWhatsApp = document.getElementById('btnSendOrderWhatsApp');
+  const btnTrackOrder = document.getElementById('btnTrackOrder');
   const btnStartNewOrder = document.getElementById('btnStartNewOrder');
 
   let isSubmitting = false;
@@ -499,14 +500,11 @@ document.addEventListener('DOMContentLoaded', function () {
           orderSuccessScreen.style.display = 'block';
           if (successOrderRefNumber) successOrderRefNumber.textContent = result.order.orderRef;
           if (btnSendOrderWhatsApp) btnSendOrderWhatsApp.href = result.whatsAppUrl;
+          if (btnTrackOrder) btnTrackOrder.href = 'track-order.html?ref=' + encodeURIComponent(result.order.orderRef);
         }
 
-        // DIRECT WHATSAPP LAUNCH: Automatically redirect / open WhatsApp with pre-filled order
-        if (result.whatsAppUrl) {
-          setTimeout(() => {
-            window.open(result.whatsAppUrl, '_blank', 'noopener,noreferrer');
-          }, 300);
-        }
+        // WhatsApp does NOT auto-open: the customer stays on this success
+        // screen and chooses "Open WhatsApp Now" only if they want to message us.
 
       } catch (err) {
         console.error('Order submission error:', err);
@@ -514,7 +512,7 @@ document.addEventListener('DOMContentLoaded', function () {
       } finally {
         isSubmitting = false;
         btnSubmitOrder.disabled = false;
-        btnSubmitOrder.innerHTML = `<i class="fa-brands fa-whatsapp"></i> <span>Send Order on WhatsApp</span> <i class="fa-solid fa-arrow-right"></i>`;
+        btnSubmitOrder.innerHTML = `<i class="fa-brands fa-whatsapp"></i> <span>Place My Order</span> <i class="fa-solid fa-arrow-right"></i>`;
       }
     });
   }

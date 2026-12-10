@@ -424,7 +424,11 @@
     }
 
     var btn = $('btnSubmitOrder');
-    if (btn) btn.disabled = true;
+    var btnOriginalHtml = btn ? btn.innerHTML : '';
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Placing Order...</span>';
+    }
 
     window.OrderService.submitOrder(customer, null, SHOP_CATEGORY)
       .then(function (result) {
@@ -442,8 +446,8 @@
           var trackBtn = $('btnTrackOrder');
           if (trackBtn) trackBtn.href = 'track-order.html?ref=' + encodeURIComponent(result.order.orderRef);
         }
-        // Open WhatsApp with the full order as one message.
-        window.open(result.whatsAppUrl, '_blank');
+        // WhatsApp does NOT auto-open: the customer stays on this success
+        // screen and chooses "Open WhatsApp Now" only if they want to message us.
         updateCartBadge();
       })
       .catch(function (err) {
@@ -454,7 +458,10 @@
         }
       })
       .finally(function () {
-        if (btn) btn.disabled = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = btnOriginalHtml;
+        }
       });
   }
 
