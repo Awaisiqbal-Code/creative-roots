@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Creative Roots — Corporate Branding & Marketing Solutions</title>
   <meta name="description" content="Creative Roots provides corporate gifting, personalized giveaways, premium printing, exhibition stalls, and brand experiences across Pakistan.">
-  <link rel="stylesheet" href="css/styles.css?v=20261211a">
+  <link rel="stylesheet" href="css/styles.css?v=20261211b">
   <link rel="preload" as="image" href="new assets/1.jpeg?v=20261208">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1414,9 +1414,9 @@
     </div>
     <div class="reviews-leave">
       <p>Worked with us? Share your experience.</p>
-      <a href="https://wa.me/923347009992?text=Hello%20Creative%20Roots%2C%20I%20would%20like%20to%20leave%20a%20review%20for%20your%20work." target="_blank" rel="noopener noreferrer" class="btn-leave-review">
+      <button type="button" class="btn-leave-review" data-open-review>
         <i class="fa-solid fa-star"></i> Leave Your Review
-      </a>
+      </button>
     </div>
   </section>
 
@@ -1685,8 +1685,48 @@
   <script src="js/testi-slider.js?v=20261210a"></script>
   <script src="js/home-reviews.js?v=20261210b"></script>
   <script src="js/backend-config.js?v=20261210a"></script>
+  <script src="js/review-form.js?v=20261211a"></script>
   <script src="js/orders.js?v=20261210b"></script>
   <script src="js/shop.js?v=20261210y"></script>
+
+  <!-- ===== Review Form Modal (on-page, no WhatsApp) ===== -->
+  <div class="review-modal" id="reviewModal" hidden>
+    <div class="review-modal__backdrop" data-close-review></div>
+    <div class="review-modal__card" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+      <button class="review-modal__close" data-close-review aria-label="Close">&times;</button>
+      <h3 id="reviewModalTitle">Leave Your Review</h3>
+      <p class="review-modal__sub">Tell us about your experience with Creative Roots.</p>
+      <form id="reviewForm">
+        <label>Your Name *
+          <input type="text" id="reviewName" required maxlength="80" placeholder="e.g. Ahmed Khan">
+        </label>
+        <label>Company / Business
+          <input type="text" id="reviewCompany" maxlength="80" placeholder="e.g. ABC Traders (optional)">
+        </label>
+        <label>Your Rating *
+          <span class="review-stars" id="reviewStars">
+            <button type="button" data-rating="1" aria-label="1 star"><i class="fa-solid fa-star"></i></button>
+            <button type="button" data-rating="2" aria-label="2 stars"><i class="fa-solid fa-star"></i></button>
+            <button type="button" data-rating="3" aria-label="3 stars"><i class="fa-solid fa-star"></i></button>
+            <button type="button" data-rating="4" aria-label="4 stars"><i class="fa-solid fa-star"></i></button>
+            <button type="button" data-rating="5" aria-label="5 stars"><i class="fa-solid fa-star"></i></button>
+          </span>
+        </label>
+        <label>Your Review *
+          <textarea id="reviewText" required rows="4" maxlength="600" placeholder="How was our work, quality and delivery?"></textarea>
+        </label>
+        <button type="submit" class="btn-submit-review" id="reviewSubmitBtn">Submit My Review</button>
+        <p class="review-modal__note">Your review will be published after verification.</p>
+      </form>
+      <div class="review-modal__success" id="reviewSuccess" hidden>
+        <div class="review-modal__success-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <h3>Thank you!</h3>
+        <p>Your review has been received and will be published after verification.</p>
+        <button class="btn-submit-review" data-close-review>Close</button>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
 

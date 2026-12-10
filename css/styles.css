@@ -6463,6 +6463,7 @@ button, input, select {
    ================================================================ */
 .category-testimonials-section {
   padding: 32px 0 28px;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
   background: #ffffff;
 }
 
@@ -9336,7 +9337,7 @@ body.has-sticky-bar .back-to-top { bottom: 92px; }
 }
 .hero-chip i { color: #fbbf24; font-size: 0.8rem; }
 /* Homepage reviews section */
-.home-reviews-section { padding: 32px 0 28px; background: #f8fafc; overflow: hidden; }
+.home-reviews-section { padding: 32px 0 28px; background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%); overflow: hidden; }
 .home-reviews-header { text-align: center; max-width: 760px; margin: 0 auto 26px; }
 .home-reviews-header h2 { font-size: 2rem; font-weight: 800; color: #132238; margin: 10px 0 8px; }
 .home-reviews-header p { color: #64748b; }
@@ -9392,3 +9393,70 @@ body.has-sticky-bar .back-to-top { bottom: 92px; }
   font-weight: 700;
   color: #fbbf24;
 }
+
+/* Review slider card: white, soft, premium */
+.testi-slider {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  box-shadow: 0 12px 32px rgba(19, 34, 56, 0.07);
+  padding: 28px 56px 22px;
+}
+/* Leave a Review button (now a button, not a WhatsApp link) */
+.btn-leave-review {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #F47721 0%, #e85d04 100%);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 26px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(244, 119, 33, 0.3);
+}
+.btn-leave-review:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(244, 119, 33, 0.38); }
+/* Review modal */
+.review-modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.review-modal[hidden] { display: none; }
+.review-modal__backdrop { position: absolute; inset: 0; background: rgba(19, 34, 56, 0.6); }
+.review-modal__card {
+  position: relative;
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px 26px 24px;
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+.review-modal__close {
+  position: absolute; top: 12px; right: 14px;
+  background: none; border: none; font-size: 1.6rem; color: #64748b; cursor: pointer;
+}
+.review-modal__card h3 { font-size: 1.25rem; color: #132238; margin-bottom: 4px; }
+.review-modal__sub { color: #64748b; font-size: 0.9rem; margin-bottom: 18px; }
+.review-modal__card label { display: block; font-size: 0.88rem; font-weight: 700; color: #132238; margin-bottom: 12px; }
+.review-modal__card input, .review-modal__card textarea {
+  display: block; width: 100%; margin-top: 6px;
+  border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px;
+  font-size: 0.92rem; font-family: inherit;
+}
+.review-modal__card input:focus, .review-modal__card textarea:focus { outline: none; border-color: #F47721; }
+.review-stars { display: flex; gap: 6px; margin-top: 8px; }
+.review-stars button { background: none; border: none; cursor: pointer; font-size: 1.5rem; color: #cbd5e1; padding: 0; }
+.review-stars button.is-on { color: #f59e0b; }
+.btn-submit-review {
+  width: 100%;
+  background: linear-gradient(135deg, #F47721 0%, #e85d04 100%);
+  color: #fff; border: none; border-radius: 999px;
+  padding: 12px; font-size: 0.95rem; font-weight: 800; cursor: pointer;
+}
+.btn-submit-review:disabled { opacity: 0.6; cursor: default; }
+.review-modal__note { text-align: center; color: #94a3b8; font-size: 0.8rem; margin-top: 10px; }
+.review-modal__success { text-align: center; padding: 12px 0 4px; }
+.review-modal__success-icon { font-size: 2.6rem; color: #16a34a; margin-bottom: 10px; }
+.review-modal__success p { color: #64748b; margin: 8px 0 18px; }
