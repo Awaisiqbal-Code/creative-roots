@@ -7741,8 +7741,8 @@ button, input, select {
 
 .cr-services__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .cr-service-card {
@@ -7887,7 +7887,7 @@ button, input, select {
   align-items: center;
   width: 100%;
   flex: 1;
-  padding: 20px 18px 22px;
+  padding: 14px 12px 16px;
   text-align: center;
 }
 .cr-service-card__count {
@@ -7948,7 +7948,7 @@ button, input, select {
 /* ---------- Tablet ---------- */
 @media (max-width: 1024px) {
   .cr-services { padding: 52px 0 60px; }
-  .cr-services__grid { gap: 20px; }
+  .cr-services__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   .cr-service-card { padding: 0; }
 }
 @media (max-width: 860px) {
