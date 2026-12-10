@@ -251,7 +251,7 @@
       var score = 0;
       for (var j = 0; j < entry.keys.length; j++) {
         var key = entry.keys[j];
-        if (q.indexOf(key) !== -1) {
+        if ((' ' + q + ' ').indexOf(' ' + key + ' ') !== -1) {
           // longer, more specific phrases count more
           score += key.split(' ').length * 2 + key.length * 0.1;
         } else {
@@ -432,7 +432,7 @@
             addMsg('bot', res.answer);
             logChat(t, res.answer, 'unanswered');
             var wa = el('div', 'cr-ai-msg cr-ai-msg--bot');
-            wa.innerHTML = '<img class="cr-ai-msg__avatar" src="' + AVATAR + '" alt=""><div class="cr-ai-msg__bubble"><a href="' + WHATSAPP + '?text=' + encodeURIComponent('Hello Creative Roots, I have a question: ' + t) + '" target="_blank" rel="noopener noreferrer" style="color:#fff;font-weight:700;">Chat on WhatsApp →</a></div>';
+            wa.innerHTML = '<img class="cr-ai-msg__avatar" src="' + AVATAR + '" alt=""><div class="cr-ai-msg__bubble"><a href="' + WHATSAPP + '?text=' + encodeURIComponent('Hello Creative Roots, I have a question: ' + t) + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#16a34a;color:#fff;font-weight:700;padding:8px 14px;border-radius:999px;text-decoration:none;">Chat on WhatsApp →</a></div>';
             body.appendChild(wa);
             body.scrollTop = body.scrollHeight;
           }

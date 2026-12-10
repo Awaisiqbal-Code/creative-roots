@@ -617,7 +617,7 @@
         <a href="https://wa.me/923347009992?text=Hello%20Creative%20Roots%2C%20I%20need%20something%20custom.%20Please%20help." target="_blank" rel="noopener noreferrer" class="cr-service-card cr-service-card--cta reveal-left" style="transition-delay:0ms" data-service="custom">
           <span class="cr-service-card__body">
             <h3 class="cr-service-card__name">Need Something Custom?</h3>
-            <p class="cr-service-card__desc">Tell us your idea — we will design, print and deliver it for you.</p>
+            <p class="cr-service-card__desc"><span data-cta-typewriter>Tell us your idea — we will design, print and deliver it for you.</span><span class="cr-typewriter-caret" aria-hidden="true"></span></p>
             <span class="cr-service-card__btn">Chat on WhatsApp <i class="fa-brands fa-whatsapp"></i></span>
           </span>
         </a>
@@ -852,7 +852,7 @@
   <!-- Lenis Smooth Scroll Engine -->
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="js/script.js?v=20261208"></script>
-  <script src="js/ai-chat.js?v=20261210h"></script>
+  <script src="js/ai-chat.js?v=20261210i"></script>
   <script src="js/scroll-fx.js?v=20261210a"></script>
   <script src="js/backend-config.js?v=20261210a"></script>
   <script src="js/orders.js?v=20261210b"></script>
@@ -894,6 +894,40 @@
             setTimeout(tick, 500);
             return;
           }
+          setTimeout(tick, 18);
+        }
+      }
+      setTimeout(tick, 1200);
+    })();
+  </script>
+
+  <script>
+    // "Need Something Custom?" banner typewriter: ek line type hoti hai,
+    // phir agli line aati hai — jan ke hisaab se cute lagta hai.
+    (function () {
+      var el = document.querySelector('[data-cta-typewriter]');
+      if (!el) return;
+      var lines = [
+        'Tell us your idea — we will design, print and deliver it for you.',
+        'Your logo, your colours, your style — on anything.',
+        'One message is all it takes to start.'
+      ];
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.textContent = lines[0];
+        return;
+      }
+      var line = 0, ch = lines[0].length, deleting = true;
+      function tick() {
+        var text = lines[line];
+        if (!deleting) {
+          ch++;
+          el.textContent = text.slice(0, ch);
+          if (ch === text.length) { deleting = true; setTimeout(tick, 2400); return; }
+          setTimeout(tick, 45);
+        } else {
+          ch--;
+          el.textContent = text.slice(0, ch);
+          if (ch === 0) { deleting = false; line = (line + 1) % lines.length; setTimeout(tick, 500); return; }
           setTimeout(tick, 18);
         }
       }

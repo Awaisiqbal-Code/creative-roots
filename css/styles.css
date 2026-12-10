@@ -9295,6 +9295,59 @@ button, input, select {
   background: linear-gradient(135deg, #F47721 0%, #e85d04 100%);
   color: #fff;
 }
+
+/* "Need Something Custom?" banner — fun/mazedaar (jan): the WhatsApp button
+   is a compact centred pill (not a long bar), the gradient slowly shifts,
+   two soft sparkles float, and the line types itself (see typewriter JS).
+   The banner also gets room to breathe instead of a cramped card. */
+.cr-service-card--cta .cr-service-card__body {
+  align-items: center;
+  padding: 30px 22px 32px;
+  background: linear-gradient(135deg, #0f1e33 0%, #132238 55%, #144d37 100%);
+  background-size: 200% 200%;
+  animation: crCtaGlow 9s ease-in-out infinite;
+  overflow: hidden;
+}
+@keyframes crCtaGlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.cr-service-card--cta .cr-service-card__body::before,
+.cr-service-card--cta .cr-service-card__body::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.cr-service-card--cta .cr-service-card__body::before {
+  width: 10px; height: 10px;
+  left: 12%; top: 22%;
+  background: #F47721;
+  box-shadow: 0 0 12px 3px rgba(244, 119, 33, 0.55);
+  animation: crCtaFloat 4s ease-in-out infinite;
+}
+.cr-service-card--cta .cr-service-card__body::after {
+  width: 8px; height: 8px;
+  right: 14%; bottom: 24%;
+  background: #fbbf24;
+  box-shadow: 0 0 12px 3px rgba(251, 191, 36, 0.5);
+  animation: crCtaFloat 5s ease-in-out 1s infinite;
+}
+@keyframes crCtaFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.65; }
+  50% { transform: translateY(-10px); opacity: 1; }
+}
+.cr-service-card--cta .cr-service-card__btn {
+  width: auto;
+  align-self: center;
+  padding: 13px 32px;
+  font-size: 0.95rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cr-service-card--cta .cr-service-card__body,
+  .cr-service-card--cta .cr-service-card__body::before,
+  .cr-service-card--cta .cr-service-card__body::after { animation: none; }
+}
 .cr-service-card__photo--cta {
   display: flex;
   align-items: center;

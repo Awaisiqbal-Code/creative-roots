@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Gemini backend test (temporary)</title></head>
+<body>
+<pre id="out">loading...</pre>
+<script>
+fetch("https://script.google.com/macros/s/AKfycbxLpRrhA645Yix_rEkuzN3xJoVqQur2wLG6JNt48tXNgyEPelHsN08DlLPsxCXlqdGVxw/exec",{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({type:"gemini",question:"Say hello in one short sentence."})}).then(function(r){return r.text();}).then(function(t){document.getElementById("out").textContent="RESPONSE:\n"+t;}).catch(function(e){document.getElementById("out").textContent="FETCH ERROR: "+e;});
+</script>
+</body>
+</html>
