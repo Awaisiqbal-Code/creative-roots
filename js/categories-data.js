@@ -251,326 +251,6 @@
         }
       ]
     },
-
-    'digital-printing': {
-      slug: 'digital-printing',
-      aliases: ['digital', 'print', 'digital-print', 'brochures', 'catalogues'],
-      name: 'Digital Printing',
-      tagline: 'High-Resolution Commercial & Short-Run Precision Printing',
-      heroImage: 'new assets/2.jpeg?v=20261208',
-      badge: '✦ COLOR CALIBRATED',
-      iconSvg: 'images/services/digital-printing.svg',
-      photo: 'images/categories/digital-printing.jpg',
-      description: 'Industrial digital press technology delivering photorealistic color accuracy, crisp typography, and rapid on-demand turnarounds for corporate brochures, presentation folders, product catalogs, and marketing collateral.',
-      seo: {
-        title: 'High-Resolution Digital Printing Services — Creative Roots',
-        description: 'Explore on-demand corporate brochures, multi-page product catalogues, folders, certificates, and marketing collaterals with digital precision.',
-        ogImage: 'new assets/2.jpeg?v=20261208'
-      },
-      highlights: [
-        {
-          icon: 'fa-solid fa-palette',
-          title: '2400 DPI Resolution',
-          desc: 'Ultra-fine micro-toner reproduction with lifelike skin tones and razor-sharp micro-typography.'
-        },
-        {
-          icon: 'fa-solid fa-clock-rotate-left',
-          title: '24 - 48 Hour Turnaround',
-          desc: 'No plate-making lead times: upload your artwork and take delivery of urgent collateral fast.'
-        },
-        {
-          icon: 'fa-solid fa-layer-group',
-          title: 'Premium Stock Options',
-          desc: '128gsm to 350gsm art cards, textured linen boards, metallic parchment, and synthetic waterproof stocks.'
-        },
-        {
-          icon: 'fa-solid fa-wand-magic-sparkles',
-          title: 'Variable Data & Custom Finishes',
-          desc: 'Personalized names, barcodes, QR codes, spot UV varnish, and digital metallic foil enhancements.'
-        }
-      ],
-      items: [
-        {
-          id: 'digital-item-01',
-          name: 'Luxury Corporate Tri-Fold Brochures',
-          description: 'Double-sided full color on 250gsm premium art paper with velvet matte lamination and precision score lines.',
-          image: 'images/projects/digital/digital-1.jpg',
-          badge: 'Corporate Standard',
-          tag: 'Velvet Matte Finish'
-        },
-        {
-          id: 'digital-item-02',
-          name: 'Multi-Page Product Catalogues (A4 & A5)',
-          description: 'Wire-o or perfect bound catalogs featuring rich chromatic fidelity and vibrant photographic reproduction.',
-          image: 'images/projects/digital/digital-2.jpg',
-          badge: 'High Detail',
-          tag: 'Perfect Bound'
-        },
-        {
-          id: 'digital-item-03',
-          name: 'Custom Die-Cut Holographic & Vinyl Labels',
-          description: 'Waterproof synthetic stock with scratch-resistant gloss laminate and custom laser contour die-cutting.',
-          image: 'images/projects/digital/digital-3.jpg',
-          badge: 'Waterproof',
-          tag: 'Laser Contour Cut'
-        },
-        {
-          id: 'digital-item-04',
-          name: 'Corporate Presentation Folders with Pocket',
-          description: 'Heavy 350gsm card with die-cut document pocket and integrated business card holder slit.',
-          image: 'images/projects/digital/digital-4.jpg',
-          badge: 'Executive',
-          tag: '350gsm Heavy Card'
-        },
-        {
-          id: 'digital-item-05',
-          name: 'Glossy Full-Color Flyers & Leaflets',
-          description: '150gsm art paper with high-gloss UV coating for retail distribution and event handouts.',
-          image: 'images/projects/digital/digital-5.jpg',
-          badge: 'High Volume',
-          tag: 'High-Gloss Coating'
-        },
-        {
-          id: 'digital-item-06',
-          name: 'Luxury Hot-Foil Invitation Cards & Envelopes',
-          description: 'Heavy cotton card with metallic gold foil stamping and customized bespoke envelope flaps.',
-          image: 'images/projects/digital/digital-6.jpg',
-          badge: 'Premium Card',
-          tag: 'Gold Foil Stamping'
-        },
-        {
-          id: 'digital-item-07',
-          name: 'Executive Company Profile Document Booklets',
-          description: 'Comprehensive annual reviews with metallic ink accents and durable saddle-stitch binding.',
-          image: 'images/projects/digital/digital-7.jpg',
-          badge: 'Corporate',
-          tag: 'Saddle Stitch'
-        },
-        {
-          id: 'digital-item-08',
-          name: 'Custom Die-Cut Retail Product Sleeves',
-          description: 'Precision folded packaging wraps for cosmetics, food containers, and boxed retail merchandise.',
-          image: 'images/projects/digital/digital-8.jpg',
-          badge: 'Packaging',
-          tag: 'Custom Folding'
-        },
-        {
-          id: 'digital-item-09',
-          name: 'Restaurant Menu Cards & Spill-Proof Laminates',
-          description: 'Heavy 300gsm synthetic substrate laminated with anti-microbial wipeable surface.',
-          image: 'images/projects/digital/digital-9.jpg',
-          badge: 'Hospitality',
-          tag: 'Spill-Proof Surface'
-        },
-        {
-          id: 'digital-item-10',
-          name: 'Spot UV Corporate Desk Tent Calendars',
-          description: 'Rigid triangular standing base with 12 monthly leaves highlighted with raised gloss spot UV.',
-          image: 'images/projects/digital/digital-10.jpg',
-          badge: 'Seasonal',
-          tag: 'Rigid Base Stand'
-        },
-        {
-          id: 'digital-item-11',
-          name: 'Direct Mail Corporate Postcards & Mailers',
-          description: 'Ultra-stiff 350gsm card stock with vibrant double-sided process print for marketing campaigns.',
-          image: 'images/projects/digital/digital-11.jpg',
-          badge: 'Marketing',
-          tag: 'Ultra-Stiff Card'
-        },
-        {
-          id: 'digital-item-12',
-          name: 'Brand Identity Guidelines Booklet Suite',
-          description: 'Wire-bound official corporate branding guidebooks printed on heavy coated paper stock.',
-          image: 'images/projects/digital/digital-12.jpg',
-          badge: 'Brand Kit',
-          tag: 'Wire-O Bound'
-        },
-        {
-          id: 'digital-item-13',
-          name: 'High-Resolution Photographic Portfolios',
-          description: 'Art-grade color reproduction with calibrated CMYK inks for architects, artists, and agencies.',
-          image: 'images/projects/digital/digital-13.jpg',
-          badge: 'Art Grade',
-          tag: 'Calibrated CMYK'
-        },
-        {
-          id: 'digital-item-14',
-          name: 'Custom Corporate Stationery Folios',
-          description: 'Branded pocket envelopes, letterheads, and memo pads printed with cohesive corporate Pantone.',
-          image: 'images/projects/digital/digital-14.jpg',
-          badge: 'Stationery',
-          tag: 'Pantone Accurate'
-        },
-        {
-          id: 'digital-item-15',
-          name: 'Commercial Product Packaging Inserts',
-          description: 'Fine accordion-fold warranty cards, instruction leaflets, and retail carton inserts.',
-          image: 'images/projects/digital/digital-15.jpg',
-          badge: 'Commercial',
-          tag: 'Accordion Fold'
-        }
-      ],
-      projects: [
-        {
-          id: 'proj-dp-1',
-          title: 'Luxury Corporate Tri-Fold Brochures',
-          badge: 'Brochure Print',
-          desc: 'Velvet matte laminated tri-fold brochure for national financial institution.',
-          img: 'images/projects/digital/digital-1.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-dp-2',
-          title: 'Premium Multi-Page Product Catalogues',
-          badge: 'Catalogue Suite',
-          desc: 'A4 perfect bound luxury catalogue showcasing industrial machinery & equipment.',
-          img: 'images/projects/digital/digital-2.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-dp-3',
-          title: 'Custom Die-Cut Holographic Labels',
-          badge: 'Label Printing',
-          desc: 'High-adhesion product packaging labels with metallic foil security elements.',
-          img: 'images/projects/digital/digital-3.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-dp-4',
-          title: 'Corporate Presentation Folders',
-          badge: 'Folder Print',
-          desc: '350gsm luxury document folders with die-cut card slot for enterprise consulting firm.',
-          img: 'images/projects/digital/digital-4.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-dp-5',
-          title: 'Commercial Marketing Leaflets',
-          badge: 'Flyer Printing',
-          desc: 'High-speed digital run of 20,000 promotional leaflets for retail launch event.',
-          img: 'images/projects/digital/digital-5.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-dp-6',
-          title: 'Gold Foil Corporate Event Invitations',
-          badge: 'Foil Cards',
-          desc: 'Laser cut cards with hot gold stamping for executive gala dinner.',
-          img: 'images/projects/digital/digital-6.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-dp-7',
-          title: 'Executive Annual Report Booklets',
-          badge: 'Booklet Suite',
-          desc: 'Saddle-stitched annual financial report with full color infographics.',
-          img: 'images/projects/digital/digital-7.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-dp-8',
-          title: 'Retail Packaging Sleeves & Bands',
-          badge: 'Packaging Print',
-          desc: 'Custom die-cut sleeve bands for luxury organic goods packaging.',
-          img: 'images/projects/digital/digital-8.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-dp-9',
-          title: 'Laminated Restaurant Menu Portfolios',
-          badge: 'Menu Design',
-          desc: 'Anti-tear waterproof menu folios for premier hospitality group.',
-          img: 'images/projects/digital/digital-9.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-dp-10',
-          title: 'Corporate Desk Calendars',
-          badge: 'Desk Calendar',
-          desc: 'Standing desk calendars featuring Spot UV highlights for corporate client desks.',
-          img: 'images/projects/digital/digital-10.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-dp-11',
-          title: 'Commercial Marketing Postcards',
-          badge: 'Direct Mail',
-          desc: 'Stiff post mailers distributed for nationwide brand awareness campaign.',
-          img: 'images/projects/digital/digital-11.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-dp-12',
-          title: 'Brand Guidelines Manuals',
-          badge: 'Wire-O Booklets',
-          desc: 'Spiral bound corporate brand guidelines documentation for marketing teams.',
-          img: 'images/projects/digital/digital-12.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-dp-13',
-          title: 'High-Resolution Agency Portfolio',
-          badge: 'Portfolio Print',
-          desc: 'Fine art photographic color fidelity showcase printed on heavy card.',
-          img: 'images/projects/digital/digital-13.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-dp-14',
-          title: 'Executive Stationery Suites',
-          badge: 'Stationery Print',
-          desc: 'Complete suite of matching corporate stationery items for law firm.',
-          img: 'images/projects/digital/digital-14.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-dp-15',
-          title: 'Technical Product Inserts',
-          badge: 'Accordion Fold',
-          desc: 'Fine print miniature instruction leaflets for electronic equipment manufacturer.',
-          img: 'images/projects/digital/digital-15.jpg',
-          tag: 'Verified Delivery'
-        }
-      ],
-      process: [
-        {
-          step: '01',
-          title: 'File Pre-Flight & Color Check',
-          desc: 'We check your file colours, resolution and bleed.'
-        },
-        {
-          step: '02',
-          title: 'High-Speed Digital Press Production',
-          desc: 'Printed with exact colour matching, every copy.'
-        },
-        {
-          step: '03',
-          title: 'Finishing, Scoring & Laminating',
-          desc: 'Trimmed, laminated and finished to perfection.'
-        },
-        {
-          step: '04',
-          title: 'Packaging & Immediate Dispatch',
-          desc: 'Packed securely and delivered to your door.'
-        }
-      ],
-      testimonials: [
-        {
-          quote: 'We needed 10,000 product catalogues printed and bound within 48 hours for an expo. Creative Roots delivered them on time with stunning color accuracy.',
-          client: 'Haris Mehmood',
-          company: 'Marketing Director, Atlas Commercial',
-          rating: 5
-        },
-        {
-          quote: 'The print quality on our velvet-finish corporate folders is second to none. Our client presentations look substantially more prestigious.',
-          client: 'Zainab Bilal',
-          company: 'Brand Lead, Innovate Digital',
-          rating: 5
-        }
-      ]
-    },
-
     'corporate-events': {
       slug: 'corporate-events',
       aliases: ['events', 'corporate-event', 'event-branding', 'event-setup', 'conferences'],
@@ -711,724 +391,6 @@
         }
       ]
     },
-
-    'offset-printing': {
-      slug: 'offset-printing',
-      aliases: ['offset', 'commercial-printing', 'bulk-printing', 'packaging-boxes', 'offprinting'],
-      name: 'Offset Printing',
-      tagline: 'High-Volume Commercial Lithography & Industrial Packaging',
-      heroImage: 'new assets/3.jpeg?v=20261208',
-      badge: '✦ INDUSTRIAL CAPACITY',
-      iconSvg: 'images/services/offset-printing.svg',
-      photo: 'images/categories/offset-printing.jpg',
-      description: 'Heavyweight Heidelberg multi-color offset presses engineered for cost-effective massive volume runs. Specializing in folding cartons, spot UV stationery, corporate annual reports, luxury paper shopping bags, and corrugated packaging.',
-      seo: {
-        title: 'Industrial Offset Printing & Custom Packaging Boxes — Creative Roots',
-        description: 'High-volume commercial offset printing for folding cartons, hardbound annual profiles, foil-stamped business cards, and luxury paper bags in Pakistan.',
-        ogImage: 'new assets/3.jpeg?v=20261208'
-      },
-      highlights: [
-        {
-          icon: 'fa-solid fa-industry',
-          title: 'Massive Volume Economies',
-          desc: 'Exponential cost reductions on runs from 1,000 to 500,000+ units, lowering your per-piece procurement cost.'
-        },
-        {
-          icon: 'fa-solid fa-stamp',
-          title: 'Specialty Finishes & Spot UV',
-          desc: 'Precision spot UV gloss, gold/silver hot foil stamping, embossing, debossing, and textured drip-off varnish.'
-        },
-        {
-          icon: 'fa-solid fa-box',
-          title: 'Heavy Folding Cartons',
-          desc: 'Duplex, SBS, kraft, and bleached board packaging with precision die-cutting and automated gluing.'
-        },
-        {
-          icon: 'fa-solid fa-sliders',
-          title: 'Pantone Spot Color Matching',
-          desc: 'Strict spectrophotometer brand color verification guaranteeing identical tint consistency across every run.'
-        }
-      ],
-      items: [
-        {
-          id: 'offset-item-01',
-          name: 'Gold-Foil Embossed Luxury Business Cards',
-          description: '600gsm sandwich duplex cotton card with metallic foil edging, deep blind deboss, and velvet matte lamination.',
-          image: 'images/projects/offset/offset-1.jpg',
-          badge: 'Executive',
-          tag: 'Gold Foil Edging'
-        },
-        {
-          id: 'offset-item-02',
-          name: 'Hardbound Annual Corporate Profile Books',
-          description: 'Hardcover case-bound books with cloth or printed spine, foil debossing, and high-opacity coated interior leaves.',
-          image: 'images/projects/offset/offset-2.jpg',
-          badge: 'Annual Report',
-          tag: 'Hardcover Case Bound'
-        },
-        {
-          id: 'offset-item-03',
-          name: 'Spot-UV Corporate Stationery & Letterhead Suite',
-          description: '100gsm executive watermark bond paper with matching spot-UV corporate envelopes and continuation sheets.',
-          image: 'images/projects/offset/offset-3.jpg',
-          badge: 'Stationery',
-          tag: 'Executive Watermark'
-        },
-        {
-          id: 'offset-item-04',
-          name: 'Custom Rigid Corrugated Product Boxes',
-          description: 'E-flute and B-flute micro-corrugated boxes with laminated full-color offset liners for consumer electronics & gifts.',
-          image: 'images/projects/offset/offset-4.jpg',
-          badge: 'Heavy Duty',
-          tag: 'Corrugated E-Flute'
-        },
-        {
-          id: 'offset-item-05',
-          name: 'Executive Corporate Desk Calendars',
-          description: 'Rigid hardboard triangular easel stand with 12 monthly leaves highlighted with raised gloss spot UV coating.',
-          image: 'images/projects/offset/offset-5.jpg',
-          badge: 'Executive Desk',
-          tag: 'Hardboard Easel'
-        },
-        {
-          id: 'offset-item-06',
-          name: 'Premium Shopping Bags with Rope Handles',
-          description: '250gsm kraft or art card shopping bags with reinforced bottom board and braided cotton rope handles.',
-          image: 'images/projects/offset/offset-6.jpg',
-          badge: 'Retail Luxury',
-          tag: 'Braided Rope Handle'
-        },
-        {
-          id: 'offset-item-07',
-          name: 'Custom Die-Cut Pharmaceutical & Cosmetic Cartons',
-          description: 'SBS bleached board with security holographic foil strip, tamper-evident seals, and high-speed auto-lock bottoms.',
-          image: 'images/projects/offset/offset-7.jpg',
-          badge: 'Pharma Grade',
-          tag: 'Tamper Evident'
-        },
-        {
-          id: 'offset-item-08',
-          name: 'Multi-Color Commercial Product Catalogues',
-          description: 'High-speed web and sheet-fed offset printed catalogues for wholesale distributors and manufacturers.',
-          image: 'images/projects/offset/offset-8.jpg',
-          badge: 'High Volume',
-          tag: 'Sheet-Fed Offset'
-        },
-        {
-          id: 'offset-item-09',
-          name: 'Embossed Luxury Presentation Folders',
-          description: 'Heavy 400gsm art card with deep blind embossing and customized gusset pocket for bulky proposals.',
-          image: 'images/projects/offset/offset-9.jpg',
-          badge: 'Executive',
-          tag: '400gsm Heavy Art Card'
-        },
-        {
-          id: 'offset-item-10',
-          name: 'Industrial Master Shipping Cartons',
-          description: 'Heavy double-wall 5-ply corrugated export cartons printed with high-contrast flexographic & offset graphics.',
-          image: 'images/projects/offset/offset-10.jpg',
-          badge: 'Export Grade',
-          tag: '5-Ply Corrugated'
-        }
-      ],
-      projects: [
-        {
-          id: 'proj-op-1',
-          title: 'Gold-Foil Embossed Luxury Cards',
-          badge: 'Luxury Cards',
-          desc: '600gsm duplexed cotton business cards with metallic foil edge gilding.',
-          img: 'images/projects/offset/offset-1.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-op-2',
-          title: 'Hardbound Annual Profile Books',
-          badge: 'Corporate Books',
-          desc: 'Hardcover case-bound annual review for major multinational telecom brand.',
-          img: 'images/projects/offset/offset-2.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-op-3',
-          title: 'Spot-UV Corporate Stationery Set',
-          badge: 'Stationery Suite',
-          desc: 'Cohesive letterhead, continuation sheets, and spot-UV envelopes for legal firm.',
-          img: 'images/projects/offset/offset-3.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-op-4',
-          title: 'Custom Rigid Product Packaging Boxes',
-          badge: 'Packaging Box',
-          desc: 'Full-color offset printed rigid boxes for export consumer hardware brand.',
-          img: 'images/projects/offset/offset-4.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-op-5',
-          title: 'Corporate Standing Desk Calendars',
-          badge: 'Desk Calendars',
-          desc: 'Gold wire-bound desktop calendars produced for leading national bank.',
-          img: 'images/projects/offset/offset-5.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-op-6',
-          title: 'Luxury Retail Rope-Handle Bags',
-          badge: 'Paper Bags',
-          desc: '250gsm matte laminated retail bags with reinforced base for fashion retail chain.',
-          img: 'images/projects/offset/offset-6.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-op-7',
-          title: 'Pharma Grade Folding Cartons',
-          badge: 'Folding Cartons',
-          desc: 'Precision die-cut pharmaceutical packaging cartons with holographic strip.',
-          img: 'images/projects/offset/offset-7.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-op-8',
-          title: 'Commercial Bulk Product Catalogues',
-          badge: 'Bulk Catalogues',
-          desc: 'High-volume 50,000 unit catalog run for international building material supplier.',
-          img: 'images/projects/offset/offset-8.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-op-9',
-          title: 'Embossed Presentation Pocket Folders',
-          badge: 'Document Folders',
-          desc: 'Deep multi-level embossed corporate presentation folders for luxury real estate group.',
-          img: 'images/projects/offset/offset-9.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-op-10',
-          title: 'Heavy Export Master Packaging',
-          badge: 'Export Packaging',
-          desc: '5-ply heavy duty master cartons printed with high-contrast handling iconography.',
-          img: 'images/projects/offset/offset-10.jpg',
-          tag: 'Verified Delivery'
-        }
-      ],
-      process: [
-        {
-          step: '01',
-          title: 'Pre-Press CTP Plate Production',
-          desc: 'Plates made with precise, flawless imaging.'
-        },
-        {
-          step: '02',
-          title: 'High-Speed Heidelberg Press Run',
-          desc: 'High-speed printing with perfect ink control.'
-        },
-        {
-          step: '03',
-          title: 'Specialty Finishing & Die-Cutting',
-          desc: 'Die-cut, folded and foiled with precision.'
-        },
-        {
-          step: '04',
-          title: 'Palletizing & Logistics',
-          desc: 'Packed on pallets and shipped nationwide.'
-        }
-      ],
-      testimonials: [
-        {
-          quote: 'Creative Roots handles all our pharmaceutical folding cartons and export shipping boxes. Their color repeatability across batches is exemplary.',
-          client: 'Dr. Usman Malik',
-          company: 'Supply Chain Director, Horizon Healthcare',
-          rating: 5
-        },
-        {
-          quote: 'The luxury paper shopping bags they produced for our retail stores gave our brand an instant high-end upgrade.',
-          client: 'Ayesha Khan',
-          company: 'Managing Director, Maison Pret',
-          rating: 5
-        }
-      ]
-    },
-
-    'outdoor-branding': {
-      slug: 'outdoor-branding',
-      aliases: ['outdoor', 'branding', 'signs', 'fascia', 'signage', 'billboards'],
-      name: 'Outdoor Branding',
-      tagline: 'High-Impact Architectural Signage & Structural Brand Environments',
-      heroImage: 'new assets/4.jpeg?v=20261208',
-      badge: '✦ WEATHER TESTED',
-      iconSvg: 'images/services/outdoor-branding.svg',
-      photo: 'images/categories/outdoor-branding.jpg',
-      description: 'Architectural outdoor signage engineering: 3D illuminated acrylic LED channel letters, pylon monolith signs, shopfront fascia cladding, commercial vehicle fleet wraps, and high-rise building branding built to withstand Pakistan extreme weather.',
-      seo: {
-        title: 'Outdoor Signage & Architectural Branding — Creative Roots',
-        description: 'Design and fabrication of 3D acrylic LED channel letters, pylon signboards, ACP facade cladding, and commercial vehicle fleet wraps in Pakistan.',
-        ogImage: 'new assets/4.jpeg?v=20261208'
-      },
-      highlights: [
-        {
-          icon: 'fa-solid fa-lightbulb',
-          title: 'Samsung IP68 LED Modules',
-          desc: 'High-lumen energy-efficient illumination with waterproof IP68 ratings and 50,000+ hour lifespans.'
-        },
-        {
-          icon: 'fa-solid fa-cloud-sun-rain',
-          title: 'Extreme Weather Engineering',
-          desc: 'UV-stabilized Cast acrylic, anti-rust galvanized steel frameworks, and powder-coated architectural alloys.'
-        },
-        {
-          icon: 'fa-solid fa-van-shuttle',
-          title: 'Fleet Wrap Specialists',
-          desc: 'Cast 3M & Avery vinyl vehicle wraps with scratch-resistant laminates that preserve factory paintwork.'
-        },
-        {
-          icon: 'fa-solid fa-screwdriver-wrench',
-          title: 'Nationwide Installation Teams',
-          desc: 'Certified rigging technicians, cherry-picker cranes, and electrical safety compliance across Pakistan.'
-        }
-      ],
-      items: [
-        {
-          id: 'outdoor-item-01',
-          name: '3D Acrylic LED Shopfront Fascia Signboard',
-          description: 'Cast acrylic face letters with stainless steel or aluminum returns, backlit with IP68 Samsung LED modules.',
-          image: 'images/projects/outdoor/outdoor-1.jpg',
-          badge: 'Most Popular',
-          tag: 'Samsung IP68 LEDs'
-        },
-        {
-          id: 'outdoor-item-02',
-          name: 'Architectural Heavy-Duty Steel Pylon Signage',
-          description: 'Freestanding monolith pylon sign with reinforced concrete foundation cage and illuminated directory panels.',
-          image: 'images/projects/outdoor/outdoor-2.jpg',
-          badge: 'Architectural',
-          tag: 'Reinforced Steel Pylon'
-        },
-        {
-          id: 'outdoor-item-03',
-          name: 'Commercial Fleet Vehicle Branding & Full Wraps',
-          description: 'High-conformability cast vinyl with UV-shield overlaminate for vans, delivery trucks, and corporate sedans.',
-          image: 'images/projects/outdoor/outdoor-3.jpg',
-          badge: 'Fleet Branding',
-          tag: '3M Cast Vinyl'
-        },
-        {
-          id: 'outdoor-item-04',
-          name: 'Brushed Stainless Steel 3D Reception Logo Sign',
-          description: 'Grade 304 titanium gold or brushed silver stainless steel cutout letters mounted with floating brass standoffs.',
-          image: 'images/projects/outdoor/outdoor-4.jpg',
-          badge: 'Interior / Facade',
-          tag: '304 Stainless Steel'
-        },
-        {
-          id: 'outdoor-item-05',
-          name: 'High-Rise Rooftop Illuminated Billboard Sign',
-          description: 'Heavy structural steel truss system designed to withstand Category-2 wind loads with ultra-bright LED illumination.',
-          image: 'images/projects/outdoor/outdoor-5.jpg',
-          badge: 'High Rise',
-          tag: 'Wind-Load Certified'
-        },
-        {
-          id: 'outdoor-item-06',
-          name: 'Outdoor Highway Directional & Wayfinding Signage',
-          description: 'Retroreflective engineering grade sheeting mounted on powder-coated galvanized structural steel posts.',
-          image: 'images/projects/outdoor/outdoor-6.jpg',
-          badge: 'Wayfinding',
-          tag: 'Reflective Sheeting'
-        },
-        {
-          id: 'outdoor-item-07',
-          name: 'Premium Halo-Lit Channel Letter Signage',
-          description: 'Warm ambient glow reflected against facade cladding with precision CNC-routed solid acrylic spacers.',
-          image: 'images/projects/outdoor/outdoor-7.jpg',
-          badge: 'Halo Lit',
-          tag: 'Ambient Backlit Glow'
-        },
-        {
-          id: 'outdoor-item-08',
-          name: 'Retail Storefront ACP Aluminum Facade Cladding',
-          description: '4mm architectural aluminum composite panel cladding with integrated structural subframe and signage.',
-          image: 'images/projects/outdoor/outdoor-8.jpg',
-          badge: 'Facade Cladding',
-          tag: '4mm ACP Panels'
-        },
-        {
-          id: 'outdoor-item-09',
-          name: 'Commercial Logistics Container & Trailer Wraps',
-          description: 'Heavy-duty curtain-side and hardbody truck graphics designed for continuous inter-city transit resilience.',
-          image: 'images/projects/outdoor/outdoor-9.jpg',
-          badge: 'Logistics',
-          tag: 'Industrial Transit Vinyl'
-        },
-        {
-          id: 'outdoor-item-10',
-          name: 'Landmark Corporate Campus Monolith Monument',
-          description: 'Illuminated entrance monument with architectural stonework, stainless steel lettering, and LED landscape lighting.',
-          image: 'images/projects/outdoor/outdoor-10.jpg',
-          badge: 'Landmark',
-          tag: 'Architectural Monument'
-        }
-      ],
-      projects: [
-        {
-          id: 'proj-ob-1',
-          title: '3D Acrylic LED Shopfront Fascia',
-          badge: 'Fascia Sign',
-          desc: 'High-output LED illuminated channel letter signage on matte black ACP facade.',
-          img: 'images/projects/outdoor/outdoor-1.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-op-2',
-          title: 'Architectural Stainless Steel Pylon Sign',
-          badge: 'Pylon Monolith',
-          desc: '25-foot roadside architectural pylon sign for premier commercial plaza in Lahore.',
-          img: 'images/projects/outdoor/outdoor-2.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-op-3',
-          title: 'Corporate Fleet Vehicle Branding Wraps',
-          badge: 'Fleet Wrap',
-          desc: 'Full vehicle wraps executed across a fleet of 35 logistics delivery vans nationwide.',
-          img: 'images/projects/outdoor/outdoor-3.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-op-4',
-          title: 'Indoor Acrylic Reception Logo Sign',
-          badge: 'Reception Sign',
-          desc: 'Titanium gold brushed metal letters installed with halo backlighting in corporate lobby.',
-          img: 'images/projects/outdoor/outdoor-4.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-op-5',
-          title: 'Rooftop High-Rise Corporate Logo',
-          badge: 'Rooftop Sign',
-          desc: 'Large-scale illuminated rooftop brand installation visible from major highway.',
-          img: 'images/projects/outdoor/outdoor-5.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-op-6',
-          title: 'Highway Directional Wayfinding Post',
-          badge: 'Directional',
-          desc: 'Reflective structural post signage for industrial manufacturing zone.',
-          img: 'images/projects/outdoor/outdoor-6.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-op-7',
-          title: 'Halo-Lit Architectural Retail Letters',
-          badge: 'Halo Letters',
-          desc: 'Reverse halo illumination creating sophisticated ambient glow on stone storefront.',
-          img: 'images/projects/outdoor/outdoor-7.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-op-8',
-          title: 'Storefront Aluminum Cladding & Sign',
-          badge: 'Storefront Facade',
-          desc: 'Complete turnkey architectural facade transformation including ACP panels and sign.',
-          img: 'images/projects/outdoor/outdoor-8.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-op-9',
-          title: 'Commercial Heavy Truck Trailer Wraps',
-          badge: 'Vehicle Branding',
-          desc: 'Weather-sealed trailer graphics installed on inter-city logistics freight fleet.',
-          img: 'images/projects/outdoor/outdoor-9.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-op-10',
-          title: 'Corporate Campus Entrance Monument',
-          badge: 'Entrance Monument',
-          desc: 'Heavy architectural entrance monument sign for regional university campus.',
-          img: 'images/projects/outdoor/outdoor-10.jpg',
-          tag: 'Verified Delivery'
-        }
-      ],
-      process: [
-        {
-          step: '01',
-          title: 'Site Survey & Structural Assessment',
-          desc: 'We measure your site and check the structure.'
-        },
-        {
-          step: '02',
-          title: 'CNC Routing & Metal Fabrication',
-          desc: 'Steel and acrylic fabricated to last.'
-        },
-        {
-          step: '03',
-          title: 'Waterproof Wiring & LED Testing',
-          desc: 'Wired safely and tested for 48 hours.'
-        },
-        {
-          step: '04',
-          title: 'Crane Rigging & Turnkey Installation',
-          desc: 'Installed securely and inspected day and night.'
-        }
-      ],
-      testimonials: [
-        {
-          quote: 'Creative Roots engineered our 30-foot rooftop signage in Islamabad. Through extreme weather and wind, the sign continues to shine brilliantly with zero LED degradation.',
-          client: 'Tariq Javed',
-          company: 'General Manager, Sapphire Heights',
-          rating: 5
-        },
-        {
-          quote: 'Their vehicle wrap team completed our entire 20-truck delivery fleet in just 5 days. Crisp print, flawless application, and zero bubbling.',
-          client: 'Bilal Chaudhry',
-          company: 'Fleet Manager, QuickHaul Logistics',
-          rating: 5
-        }
-      ]
-    },
-
-    'panaflex-printing': {
-      slug: 'panaflex-printing',
-      aliases: ['panaflex', 'flex', 'flex-printing', 'banners', 'standees', 'billboards'],
-      name: 'Panaflex Printing',
-      tagline: 'Wide-Format Outdoor Flex, Backlit Skins & Event Displays',
-      heroImage: 'new assets/5.jpeg?v=20261208',
-      badge: '✦ UV STABILIZED',
-      iconSvg: 'images/services/panaflex-printing.svg',
-      photo: 'images/categories/panaflex-printing.jpg',
-      description: 'Super-wide 3.2-meter and 5-meter seamless flex printing using original Japanese solvent and UV curable inks. Built for massive highway billboards, backlit shop signs, roll-up display standees, stage backdrops, and event streamers.',
-      seo: {
-        title: 'Large-Format Panaflex & Billboard Printing — Creative Roots',
-        description: 'Wide-format high-density panaflex printing, Star flex billboard skins, retractable roll-up standees, and stage backdrops in Pakistan.',
-        ogImage: 'new assets/5.jpeg?v=20261208'
-      },
-      highlights: [
-        {
-          icon: 'fa-solid fa-maximize',
-          title: 'Up to 5.2 Meter Seamless Width',
-          desc: 'Massive single-sheet printing without unsightly seams or structural joints across giant billboards.'
-        },
-        {
-          icon: 'fa-solid fa-sun',
-          title: '2-Year Outdoor UV Warranty',
-          desc: 'Industrial heavy flex fabric rated for continuous direct sun exposure without premature fading.'
-        },
-        {
-          icon: 'fa-solid fa-border-all',
-          title: 'Star Heavy & Korea Flex Substrates',
-          desc: 'High-denier polyester scrim reinforcement prevents edge fraying, tears, and wind-shear strain.'
-        },
-        {
-          icon: 'fa-solid fa-bolt',
-          title: 'Same-Day Fast Production',
-          desc: 'Industrial multi-head printing capacity churning out over 15,000 square feet per 24-hour cycle.'
-        }
-      ],
-      items: [
-        {
-          id: 'panaflex-item-01',
-          name: 'Star Heavy-Duty Backlit Flex Billboard Skin',
-          description: 'High-translucency backlit flex with vibrant saturation when illuminated from behind for lightboxes & billboards.',
-          image: 'images/projects/panaflex/panaflex-1.jpg',
-          badge: 'Top Seller',
-          tag: 'High-Translucency Backlit'
-        },
-        {
-          id: 'panaflex-item-02',
-          name: 'Heavy-Base Retractable Roll-Up Display Standee',
-          description: 'Anodized aluminum standee cassette with non-curl anti-tear synthetic film in padded canvas travel bag.',
-          image: 'images/projects/panaflex/panaflex-2.jpg',
-          badge: 'Event Essential',
-          tag: 'Anodized Aluminum Base'
-        },
-        {
-          id: 'panaflex-item-03',
-          name: 'Grand Event Stage Truss Flex Backdrop',
-          description: 'Matte non-reflective surface flex engineered for flash photography and live TV broadcasts with reinforced eyelets.',
-          image: 'images/projects/panaflex/panaflex-3.jpg',
-          badge: 'Non-Reflective',
-          tag: 'Reinforced Brass Eyelets'
-        },
-        {
-          id: 'panaflex-item-04',
-          name: 'Outdoor Street & Event Banner Streamers',
-          description: 'Double-stitched hem with rope pockets and heavy wind-relief slits for municipal pole hanging.',
-          image: 'images/projects/panaflex/panaflex-4.jpg',
-          badge: 'Municipal Run',
-          tag: 'Wind-Relief Slits'
-        },
-        {
-          id: 'panaflex-item-05',
-          name: 'Wide-Format Frontlit High-Resolution Flex Banner',
-          description: 'Super-smooth 510gsm frontlit flex suitable for retail hoarding walls, building draping, and perimeter fencing.',
-          image: 'images/projects/panaflex/panaflex-5.jpg',
-          badge: 'High Res',
-          tag: '510gsm Frontlit'
-        },
-        {
-          id: 'panaflex-item-06',
-          name: 'Tension Fabric Exhibition Booth Flex Skin',
-          description: 'Silicon edge graphic (SEG) flex skin tailored for modular exhibition frame insertion and easy tensioning.',
-          image: 'images/projects/panaflex/panaflex-6.jpg',
-          badge: 'Exhibition',
-          tag: 'Silicon Edge Graphic'
-        },
-        {
-          id: 'panaflex-item-07',
-          name: 'Roadside Steel Frame Mounting Flex Banner',
-          description: 'Reinforced 4-side perimeter webbing with double-punched rust-proof brass grommets for heavy tensioning.',
-          image: 'images/projects/panaflex/panaflex-7.jpg',
-          badge: 'Roadside',
-          tag: 'Heavy Webbing Hem'
-        },
-        {
-          id: 'panaflex-item-08',
-          name: 'Commercial Store Launch Promotion Banner',
-          description: 'High-impact promotional banner designed for rapid installation on temporary store opening facades.',
-          image: 'images/projects/panaflex/panaflex-8.jpg',
-          badge: 'Promotional',
-          tag: 'Rapid Mounting'
-        },
-        {
-          id: 'panaflex-item-09',
-          name: 'Custom Corporate Event Photo Booth Flex Wall',
-          description: 'Non-glare photographic backdrop printed with repeating sponsor logos for VIP red-carpet arrival zones.',
-          image: 'images/projects/panaflex/panaflex-9.jpg',
-          badge: 'Red Carpet',
-          tag: 'Step & Repeat Matrix'
-        },
-        {
-          id: 'panaflex-item-10',
-          name: 'Large-Format Seamless Highway Billboard Skin',
-          description: 'Gigantic seamless panaflex skin engineered for highway unipole structures with extreme tensile strength.',
-          image: 'images/projects/panaflex/panaflex-10.jpg',
-          badge: 'Super Wide',
-          tag: 'Seamless Unipole Skin'
-        }
-      ],
-      projects: [
-        {
-          id: 'proj-pf-1',
-          title: 'Highway Commercial Billboard Panaflex',
-          badge: 'Super-Wide Billboard',
-          desc: 'Seamless 60x20 foot highway billboard skin printed with UV outdoor inks.',
-          img: 'images/projects/panaflex/panaflex-1.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-pf-2',
-          title: 'Roll-Up Retractable Display Standees',
-          badge: 'Event Standees',
-          desc: 'Over 100 aluminum cassette roll-up standees manufactured for medical summit.',
-          img: 'images/projects/panaflex/panaflex-2.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-pf-3',
-          title: 'Grand Event Stage Flex Backdrop',
-          badge: 'Stage Backdrop',
-          desc: 'Matte non-glare stage backdrop for televised national corporate awards banquet.',
-          img: 'images/projects/panaflex/panaflex-3.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-pf-4',
-          title: 'Promotional Banner Streamers',
-          badge: 'Street Streamers',
-          desc: 'Municipal pole banners printed with reinforced rope hem for festival activation.',
-          img: 'images/projects/panaflex/panaflex-4.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-pf-5',
-          title: 'Retail Store Launch Wall Banner',
-          badge: 'Retail Facade',
-          desc: 'Large storefront hoarding flex for flagship retail outlet launch in Lahore.',
-          img: 'images/projects/panaflex/panaflex-5.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-pf-6',
-          title: 'Exhibition Frame Tension Flex',
-          badge: 'SEG Flex',
-          desc: 'Modular frame tensioned flex skin installed in trade exhibition pavilion.',
-          img: 'images/projects/panaflex/panaflex-6.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-pf-7',
-          title: 'Steel Frame Roadside Banner',
-          badge: 'Roadside Flex',
-          desc: 'Heavy reinforced grommet banner installed on highway perimeter fence.',
-          img: 'images/projects/panaflex/panaflex-7.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-pf-8',
-          title: 'Commercial Promotion Display',
-          badge: 'Promo Flex',
-          desc: 'High-contrast promotional skin mounted for seasonal brand campaign.',
-          img: 'images/projects/panaflex/panaflex-8.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-pf-9',
-          title: 'Red Carpet Step & Repeat Photo Wall',
-          badge: 'Photo Wall',
-          desc: 'Matte non-reflective media wall for film festival & celebrity press room.',
-          img: 'images/projects/panaflex/panaflex-9.jpg',
-          tag: 'Verified Delivery'
-        },
-        {
-          id: 'proj-pf-10',
-          title: 'Unipole Billboard Replacement Skin',
-          badge: 'Unipole Giant',
-          desc: 'Extreme tensile strength billboard print installed with crane rigging team.',
-          img: 'images/projects/panaflex/panaflex-10.jpg',
-          tag: 'Verified Delivery'
-        }
-      ],
-      process: [
-        {
-          step: '01',
-          title: 'High-Resolution File Rasterization (RIP)',
-          desc: 'Your artwork processed for perfect colour.'
-        },
-        {
-          step: '02',
-          title: 'Industrial Wide-Format Flex Pressing',
-          desc: 'Printed on durable flex with UV inks.'
-        },
-        {
-          step: '03',
-          title: 'Perimeter Heat Welding & Eyeleting',
-          desc: 'Welded, hemmed and eyeleted for strength.'
-        },
-        {
-          step: '04',
-          title: 'Roll Packing & Nationwide Delivery',
-          desc: 'Rolled, wrapped and shipped safely.'
-        }
-      ],
-      testimonials: [
-        {
-          quote: 'We ordered 50 roll-up standees and a 40-foot stage backdrop for our pharma conference. The print sharpness and color vibrancy were phenomenal.',
-          client: 'Dr. Shahzad Mir',
-          company: 'Events Lead, Medix Pharmaceuticals',
-          rating: 5
-        },
-        {
-          quote: 'Their outdoor backlit panaflex has been illuminated for 14 months now outside our showroom with zero discoloration or burn through.',
-          client: 'Kamran Akram',
-          company: 'Owner, Akram Motors',
-          rating: 5
-        }
-      ]
-    },
-
     'exhibition-stalls': {
       slug: 'exhibition-stalls',
       aliases: ['exhibition', 'stalls', 'expo', 'booths', 'exabitions-halls', 'exhibition-hall'],
@@ -1795,7 +757,1038 @@
         }
       ]
     },
-
+    'digital-printing': {
+      slug: 'digital-printing',
+      aliases: ['digital', 'print', 'digital-print', 'brochures', 'catalogues'],
+      name: 'Digital Printing',
+      tagline: 'High-Resolution Commercial & Short-Run Precision Printing',
+      heroImage: 'new assets/2.jpeg?v=20261208',
+      badge: '✦ COLOR CALIBRATED',
+      iconSvg: 'images/services/digital-printing.svg',
+      photo: 'images/categories/digital-printing.jpg',
+      description: 'Industrial digital press technology delivering photorealistic color accuracy, crisp typography, and rapid on-demand turnarounds for corporate brochures, presentation folders, product catalogs, and marketing collateral.',
+      seo: {
+        title: 'High-Resolution Digital Printing Services — Creative Roots',
+        description: 'Explore on-demand corporate brochures, multi-page product catalogues, folders, certificates, and marketing collaterals with digital precision.',
+        ogImage: 'new assets/2.jpeg?v=20261208'
+      },
+      highlights: [
+        {
+          icon: 'fa-solid fa-palette',
+          title: '2400 DPI Resolution',
+          desc: 'Ultra-fine micro-toner reproduction with lifelike skin tones and razor-sharp micro-typography.'
+        },
+        {
+          icon: 'fa-solid fa-clock-rotate-left',
+          title: '24 - 48 Hour Turnaround',
+          desc: 'No plate-making lead times: upload your artwork and take delivery of urgent collateral fast.'
+        },
+        {
+          icon: 'fa-solid fa-layer-group',
+          title: 'Premium Stock Options',
+          desc: '128gsm to 350gsm art cards, textured linen boards, metallic parchment, and synthetic waterproof stocks.'
+        },
+        {
+          icon: 'fa-solid fa-wand-magic-sparkles',
+          title: 'Variable Data & Custom Finishes',
+          desc: 'Personalized names, barcodes, QR codes, spot UV varnish, and digital metallic foil enhancements.'
+        }
+      ],
+      items: [
+        {
+          id: 'digital-item-01',
+          name: 'Luxury Corporate Tri-Fold Brochures',
+          description: 'Double-sided full color on 250gsm premium art paper with velvet matte lamination and precision score lines.',
+          image: 'images/projects/digital/digital-1.jpg',
+          badge: 'Corporate Standard',
+          tag: 'Velvet Matte Finish'
+        },
+        {
+          id: 'digital-item-02',
+          name: 'Multi-Page Product Catalogues (A4 & A5)',
+          description: 'Wire-o or perfect bound catalogs featuring rich chromatic fidelity and vibrant photographic reproduction.',
+          image: 'images/projects/digital/digital-2.jpg',
+          badge: 'High Detail',
+          tag: 'Perfect Bound'
+        },
+        {
+          id: 'digital-item-03',
+          name: 'Custom Die-Cut Holographic & Vinyl Labels',
+          description: 'Waterproof synthetic stock with scratch-resistant gloss laminate and custom laser contour die-cutting.',
+          image: 'images/projects/digital/digital-3.jpg',
+          badge: 'Waterproof',
+          tag: 'Laser Contour Cut'
+        },
+        {
+          id: 'digital-item-04',
+          name: 'Corporate Presentation Folders with Pocket',
+          description: 'Heavy 350gsm card with die-cut document pocket and integrated business card holder slit.',
+          image: 'images/projects/digital/digital-4.jpg',
+          badge: 'Executive',
+          tag: '350gsm Heavy Card'
+        },
+        {
+          id: 'digital-item-05',
+          name: 'Glossy Full-Color Flyers & Leaflets',
+          description: '150gsm art paper with high-gloss UV coating for retail distribution and event handouts.',
+          image: 'images/projects/digital/digital-5.jpg',
+          badge: 'High Volume',
+          tag: 'High-Gloss Coating'
+        },
+        {
+          id: 'digital-item-06',
+          name: 'Luxury Hot-Foil Invitation Cards & Envelopes',
+          description: 'Heavy cotton card with metallic gold foil stamping and customized bespoke envelope flaps.',
+          image: 'images/projects/digital/digital-6.jpg',
+          badge: 'Premium Card',
+          tag: 'Gold Foil Stamping'
+        },
+        {
+          id: 'digital-item-07',
+          name: 'Executive Company Profile Document Booklets',
+          description: 'Comprehensive annual reviews with metallic ink accents and durable saddle-stitch binding.',
+          image: 'images/projects/digital/digital-7.jpg',
+          badge: 'Corporate',
+          tag: 'Saddle Stitch'
+        },
+        {
+          id: 'digital-item-08',
+          name: 'Custom Die-Cut Retail Product Sleeves',
+          description: 'Precision folded packaging wraps for cosmetics, food containers, and boxed retail merchandise.',
+          image: 'images/projects/digital/digital-8.jpg',
+          badge: 'Packaging',
+          tag: 'Custom Folding'
+        },
+        {
+          id: 'digital-item-09',
+          name: 'Restaurant Menu Cards & Spill-Proof Laminates',
+          description: 'Heavy 300gsm synthetic substrate laminated with anti-microbial wipeable surface.',
+          image: 'images/projects/digital/digital-9.jpg',
+          badge: 'Hospitality',
+          tag: 'Spill-Proof Surface'
+        },
+        {
+          id: 'digital-item-10',
+          name: 'Spot UV Corporate Desk Tent Calendars',
+          description: 'Rigid triangular standing base with 12 monthly leaves highlighted with raised gloss spot UV.',
+          image: 'images/projects/digital/digital-10.jpg',
+          badge: 'Seasonal',
+          tag: 'Rigid Base Stand'
+        },
+        {
+          id: 'digital-item-11',
+          name: 'Direct Mail Corporate Postcards & Mailers',
+          description: 'Ultra-stiff 350gsm card stock with vibrant double-sided process print for marketing campaigns.',
+          image: 'images/projects/digital/digital-11.jpg',
+          badge: 'Marketing',
+          tag: 'Ultra-Stiff Card'
+        },
+        {
+          id: 'digital-item-12',
+          name: 'Brand Identity Guidelines Booklet Suite',
+          description: 'Wire-bound official corporate branding guidebooks printed on heavy coated paper stock.',
+          image: 'images/projects/digital/digital-12.jpg',
+          badge: 'Brand Kit',
+          tag: 'Wire-O Bound'
+        },
+        {
+          id: 'digital-item-13',
+          name: 'High-Resolution Photographic Portfolios',
+          description: 'Art-grade color reproduction with calibrated CMYK inks for architects, artists, and agencies.',
+          image: 'images/projects/digital/digital-13.jpg',
+          badge: 'Art Grade',
+          tag: 'Calibrated CMYK'
+        },
+        {
+          id: 'digital-item-14',
+          name: 'Custom Corporate Stationery Folios',
+          description: 'Branded pocket envelopes, letterheads, and memo pads printed with cohesive corporate Pantone.',
+          image: 'images/projects/digital/digital-14.jpg',
+          badge: 'Stationery',
+          tag: 'Pantone Accurate'
+        },
+        {
+          id: 'digital-item-15',
+          name: 'Commercial Product Packaging Inserts',
+          description: 'Fine accordion-fold warranty cards, instruction leaflets, and retail carton inserts.',
+          image: 'images/projects/digital/digital-15.jpg',
+          badge: 'Commercial',
+          tag: 'Accordion Fold'
+        }
+      ],
+      projects: [
+        {
+          id: 'proj-dp-1',
+          title: 'Luxury Corporate Tri-Fold Brochures',
+          badge: 'Brochure Print',
+          desc: 'Velvet matte laminated tri-fold brochure for national financial institution.',
+          img: 'images/projects/digital/digital-1.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-dp-2',
+          title: 'Premium Multi-Page Product Catalogues',
+          badge: 'Catalogue Suite',
+          desc: 'A4 perfect bound luxury catalogue showcasing industrial machinery & equipment.',
+          img: 'images/projects/digital/digital-2.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-dp-3',
+          title: 'Custom Die-Cut Holographic Labels',
+          badge: 'Label Printing',
+          desc: 'High-adhesion product packaging labels with metallic foil security elements.',
+          img: 'images/projects/digital/digital-3.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-dp-4',
+          title: 'Corporate Presentation Folders',
+          badge: 'Folder Print',
+          desc: '350gsm luxury document folders with die-cut card slot for enterprise consulting firm.',
+          img: 'images/projects/digital/digital-4.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-dp-5',
+          title: 'Commercial Marketing Leaflets',
+          badge: 'Flyer Printing',
+          desc: 'High-speed digital run of 20,000 promotional leaflets for retail launch event.',
+          img: 'images/projects/digital/digital-5.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-dp-6',
+          title: 'Gold Foil Corporate Event Invitations',
+          badge: 'Foil Cards',
+          desc: 'Laser cut cards with hot gold stamping for executive gala dinner.',
+          img: 'images/projects/digital/digital-6.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-dp-7',
+          title: 'Executive Annual Report Booklets',
+          badge: 'Booklet Suite',
+          desc: 'Saddle-stitched annual financial report with full color infographics.',
+          img: 'images/projects/digital/digital-7.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-dp-8',
+          title: 'Retail Packaging Sleeves & Bands',
+          badge: 'Packaging Print',
+          desc: 'Custom die-cut sleeve bands for luxury organic goods packaging.',
+          img: 'images/projects/digital/digital-8.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-dp-9',
+          title: 'Laminated Restaurant Menu Portfolios',
+          badge: 'Menu Design',
+          desc: 'Anti-tear waterproof menu folios for premier hospitality group.',
+          img: 'images/projects/digital/digital-9.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-dp-10',
+          title: 'Corporate Desk Calendars',
+          badge: 'Desk Calendar',
+          desc: 'Standing desk calendars featuring Spot UV highlights for corporate client desks.',
+          img: 'images/projects/digital/digital-10.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-dp-11',
+          title: 'Commercial Marketing Postcards',
+          badge: 'Direct Mail',
+          desc: 'Stiff post mailers distributed for nationwide brand awareness campaign.',
+          img: 'images/projects/digital/digital-11.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-dp-12',
+          title: 'Brand Guidelines Manuals',
+          badge: 'Wire-O Booklets',
+          desc: 'Spiral bound corporate brand guidelines documentation for marketing teams.',
+          img: 'images/projects/digital/digital-12.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-dp-13',
+          title: 'High-Resolution Agency Portfolio',
+          badge: 'Portfolio Print',
+          desc: 'Fine art photographic color fidelity showcase printed on heavy card.',
+          img: 'images/projects/digital/digital-13.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-dp-14',
+          title: 'Executive Stationery Suites',
+          badge: 'Stationery Print',
+          desc: 'Complete suite of matching corporate stationery items for law firm.',
+          img: 'images/projects/digital/digital-14.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-dp-15',
+          title: 'Technical Product Inserts',
+          badge: 'Accordion Fold',
+          desc: 'Fine print miniature instruction leaflets for electronic equipment manufacturer.',
+          img: 'images/projects/digital/digital-15.jpg',
+          tag: 'Verified Delivery'
+        }
+      ],
+      process: [
+        {
+          step: '01',
+          title: 'File Pre-Flight & Color Check',
+          desc: 'We check your file colours, resolution and bleed.'
+        },
+        {
+          step: '02',
+          title: 'High-Speed Digital Press Production',
+          desc: 'Printed with exact colour matching, every copy.'
+        },
+        {
+          step: '03',
+          title: 'Finishing, Scoring & Laminating',
+          desc: 'Trimmed, laminated and finished to perfection.'
+        },
+        {
+          step: '04',
+          title: 'Packaging & Immediate Dispatch',
+          desc: 'Packed securely and delivered to your door.'
+        }
+      ],
+      testimonials: [
+        {
+          quote: 'We needed 10,000 product catalogues printed and bound within 48 hours for an expo. Creative Roots delivered them on time with stunning color accuracy.',
+          client: 'Haris Mehmood',
+          company: 'Marketing Director, Atlas Commercial',
+          rating: 5
+        },
+        {
+          quote: 'The print quality on our velvet-finish corporate folders is second to none. Our client presentations look substantially more prestigious.',
+          client: 'Zainab Bilal',
+          company: 'Brand Lead, Innovate Digital',
+          rating: 5
+        }
+      ]
+    },
+    'offset-printing': {
+      slug: 'offset-printing',
+      aliases: ['offset', 'commercial-printing', 'bulk-printing', 'packaging-boxes', 'offprinting'],
+      name: 'Offset Printing',
+      tagline: 'High-Volume Commercial Lithography & Industrial Packaging',
+      heroImage: 'new assets/3.jpeg?v=20261208',
+      badge: '✦ INDUSTRIAL CAPACITY',
+      iconSvg: 'images/services/offset-printing.svg',
+      photo: 'images/categories/offset-printing.jpg',
+      description: 'Heavyweight Heidelberg multi-color offset presses engineered for cost-effective massive volume runs. Specializing in folding cartons, spot UV stationery, corporate annual reports, luxury paper shopping bags, and corrugated packaging.',
+      seo: {
+        title: 'Industrial Offset Printing & Custom Packaging Boxes — Creative Roots',
+        description: 'High-volume commercial offset printing for folding cartons, hardbound annual profiles, foil-stamped business cards, and luxury paper bags in Pakistan.',
+        ogImage: 'new assets/3.jpeg?v=20261208'
+      },
+      highlights: [
+        {
+          icon: 'fa-solid fa-industry',
+          title: 'Massive Volume Economies',
+          desc: 'Exponential cost reductions on runs from 1,000 to 500,000+ units, lowering your per-piece procurement cost.'
+        },
+        {
+          icon: 'fa-solid fa-stamp',
+          title: 'Specialty Finishes & Spot UV',
+          desc: 'Precision spot UV gloss, gold/silver hot foil stamping, embossing, debossing, and textured drip-off varnish.'
+        },
+        {
+          icon: 'fa-solid fa-box',
+          title: 'Heavy Folding Cartons',
+          desc: 'Duplex, SBS, kraft, and bleached board packaging with precision die-cutting and automated gluing.'
+        },
+        {
+          icon: 'fa-solid fa-sliders',
+          title: 'Pantone Spot Color Matching',
+          desc: 'Strict spectrophotometer brand color verification guaranteeing identical tint consistency across every run.'
+        }
+      ],
+      items: [
+        {
+          id: 'offset-item-01',
+          name: 'Gold-Foil Embossed Luxury Business Cards',
+          description: '600gsm sandwich duplex cotton card with metallic foil edging, deep blind deboss, and velvet matte lamination.',
+          image: 'images/projects/offset/offset-1.jpg',
+          badge: 'Executive',
+          tag: 'Gold Foil Edging'
+        },
+        {
+          id: 'offset-item-02',
+          name: 'Hardbound Annual Corporate Profile Books',
+          description: 'Hardcover case-bound books with cloth or printed spine, foil debossing, and high-opacity coated interior leaves.',
+          image: 'images/projects/offset/offset-2.jpg',
+          badge: 'Annual Report',
+          tag: 'Hardcover Case Bound'
+        },
+        {
+          id: 'offset-item-03',
+          name: 'Spot-UV Corporate Stationery & Letterhead Suite',
+          description: '100gsm executive watermark bond paper with matching spot-UV corporate envelopes and continuation sheets.',
+          image: 'images/projects/offset/offset-3.jpg',
+          badge: 'Stationery',
+          tag: 'Executive Watermark'
+        },
+        {
+          id: 'offset-item-04',
+          name: 'Custom Rigid Corrugated Product Boxes',
+          description: 'E-flute and B-flute micro-corrugated boxes with laminated full-color offset liners for consumer electronics & gifts.',
+          image: 'images/projects/offset/offset-4.jpg',
+          badge: 'Heavy Duty',
+          tag: 'Corrugated E-Flute'
+        },
+        {
+          id: 'offset-item-05',
+          name: 'Executive Corporate Desk Calendars',
+          description: 'Rigid hardboard triangular easel stand with 12 monthly leaves highlighted with raised gloss spot UV coating.',
+          image: 'images/projects/offset/offset-5.jpg',
+          badge: 'Executive Desk',
+          tag: 'Hardboard Easel'
+        },
+        {
+          id: 'offset-item-06',
+          name: 'Premium Shopping Bags with Rope Handles',
+          description: '250gsm kraft or art card shopping bags with reinforced bottom board and braided cotton rope handles.',
+          image: 'images/projects/offset/offset-6.jpg',
+          badge: 'Retail Luxury',
+          tag: 'Braided Rope Handle'
+        },
+        {
+          id: 'offset-item-07',
+          name: 'Custom Die-Cut Pharmaceutical & Cosmetic Cartons',
+          description: 'SBS bleached board with security holographic foil strip, tamper-evident seals, and high-speed auto-lock bottoms.',
+          image: 'images/projects/offset/offset-7.jpg',
+          badge: 'Pharma Grade',
+          tag: 'Tamper Evident'
+        },
+        {
+          id: 'offset-item-08',
+          name: 'Multi-Color Commercial Product Catalogues',
+          description: 'High-speed web and sheet-fed offset printed catalogues for wholesale distributors and manufacturers.',
+          image: 'images/projects/offset/offset-8.jpg',
+          badge: 'High Volume',
+          tag: 'Sheet-Fed Offset'
+        },
+        {
+          id: 'offset-item-09',
+          name: 'Embossed Luxury Presentation Folders',
+          description: 'Heavy 400gsm art card with deep blind embossing and customized gusset pocket for bulky proposals.',
+          image: 'images/projects/offset/offset-9.jpg',
+          badge: 'Executive',
+          tag: '400gsm Heavy Art Card'
+        },
+        {
+          id: 'offset-item-10',
+          name: 'Industrial Master Shipping Cartons',
+          description: 'Heavy double-wall 5-ply corrugated export cartons printed with high-contrast flexographic & offset graphics.',
+          image: 'images/projects/offset/offset-10.jpg',
+          badge: 'Export Grade',
+          tag: '5-Ply Corrugated'
+        }
+      ],
+      projects: [
+        {
+          id: 'proj-op-1',
+          title: 'Gold-Foil Embossed Luxury Cards',
+          badge: 'Luxury Cards',
+          desc: '600gsm duplexed cotton business cards with metallic foil edge gilding.',
+          img: 'images/projects/offset/offset-1.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-op-2',
+          title: 'Hardbound Annual Profile Books',
+          badge: 'Corporate Books',
+          desc: 'Hardcover case-bound annual review for major multinational telecom brand.',
+          img: 'images/projects/offset/offset-2.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-op-3',
+          title: 'Spot-UV Corporate Stationery Set',
+          badge: 'Stationery Suite',
+          desc: 'Cohesive letterhead, continuation sheets, and spot-UV envelopes for legal firm.',
+          img: 'images/projects/offset/offset-3.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-op-4',
+          title: 'Custom Rigid Product Packaging Boxes',
+          badge: 'Packaging Box',
+          desc: 'Full-color offset printed rigid boxes for export consumer hardware brand.',
+          img: 'images/projects/offset/offset-4.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-op-5',
+          title: 'Corporate Standing Desk Calendars',
+          badge: 'Desk Calendars',
+          desc: 'Gold wire-bound desktop calendars produced for leading national bank.',
+          img: 'images/projects/offset/offset-5.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-op-6',
+          title: 'Luxury Retail Rope-Handle Bags',
+          badge: 'Paper Bags',
+          desc: '250gsm matte laminated retail bags with reinforced base for fashion retail chain.',
+          img: 'images/projects/offset/offset-6.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-op-7',
+          title: 'Pharma Grade Folding Cartons',
+          badge: 'Folding Cartons',
+          desc: 'Precision die-cut pharmaceutical packaging cartons with holographic strip.',
+          img: 'images/projects/offset/offset-7.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-op-8',
+          title: 'Commercial Bulk Product Catalogues',
+          badge: 'Bulk Catalogues',
+          desc: 'High-volume 50,000 unit catalog run for international building material supplier.',
+          img: 'images/projects/offset/offset-8.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-op-9',
+          title: 'Embossed Presentation Pocket Folders',
+          badge: 'Document Folders',
+          desc: 'Deep multi-level embossed corporate presentation folders for luxury real estate group.',
+          img: 'images/projects/offset/offset-9.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-op-10',
+          title: 'Heavy Export Master Packaging',
+          badge: 'Export Packaging',
+          desc: '5-ply heavy duty master cartons printed with high-contrast handling iconography.',
+          img: 'images/projects/offset/offset-10.jpg',
+          tag: 'Verified Delivery'
+        }
+      ],
+      process: [
+        {
+          step: '01',
+          title: 'Pre-Press CTP Plate Production',
+          desc: 'Plates made with precise, flawless imaging.'
+        },
+        {
+          step: '02',
+          title: 'High-Speed Heidelberg Press Run',
+          desc: 'High-speed printing with perfect ink control.'
+        },
+        {
+          step: '03',
+          title: 'Specialty Finishing & Die-Cutting',
+          desc: 'Die-cut, folded and foiled with precision.'
+        },
+        {
+          step: '04',
+          title: 'Palletizing & Logistics',
+          desc: 'Packed on pallets and shipped nationwide.'
+        }
+      ],
+      testimonials: [
+        {
+          quote: 'Creative Roots handles all our pharmaceutical folding cartons and export shipping boxes. Their color repeatability across batches is exemplary.',
+          client: 'Dr. Usman Malik',
+          company: 'Supply Chain Director, Horizon Healthcare',
+          rating: 5
+        },
+        {
+          quote: 'The luxury paper shopping bags they produced for our retail stores gave our brand an instant high-end upgrade.',
+          client: 'Ayesha Khan',
+          company: 'Managing Director, Maison Pret',
+          rating: 5
+        }
+      ]
+    },
+    'outdoor-branding': {
+      slug: 'outdoor-branding',
+      aliases: ['outdoor', 'branding', 'signs', 'fascia', 'signage', 'billboards'],
+      name: 'Outdoor Branding',
+      tagline: 'High-Impact Architectural Signage & Structural Brand Environments',
+      heroImage: 'new assets/4.jpeg?v=20261208',
+      badge: '✦ WEATHER TESTED',
+      iconSvg: 'images/services/outdoor-branding.svg',
+      photo: 'images/categories/outdoor-branding.jpg',
+      description: 'Architectural outdoor signage engineering: 3D illuminated acrylic LED channel letters, pylon monolith signs, shopfront fascia cladding, commercial vehicle fleet wraps, and high-rise building branding built to withstand Pakistan extreme weather.',
+      seo: {
+        title: 'Outdoor Signage & Architectural Branding — Creative Roots',
+        description: 'Design and fabrication of 3D acrylic LED channel letters, pylon signboards, ACP facade cladding, and commercial vehicle fleet wraps in Pakistan.',
+        ogImage: 'new assets/4.jpeg?v=20261208'
+      },
+      highlights: [
+        {
+          icon: 'fa-solid fa-lightbulb',
+          title: 'Samsung IP68 LED Modules',
+          desc: 'High-lumen energy-efficient illumination with waterproof IP68 ratings and 50,000+ hour lifespans.'
+        },
+        {
+          icon: 'fa-solid fa-cloud-sun-rain',
+          title: 'Extreme Weather Engineering',
+          desc: 'UV-stabilized Cast acrylic, anti-rust galvanized steel frameworks, and powder-coated architectural alloys.'
+        },
+        {
+          icon: 'fa-solid fa-van-shuttle',
+          title: 'Fleet Wrap Specialists',
+          desc: 'Cast 3M & Avery vinyl vehicle wraps with scratch-resistant laminates that preserve factory paintwork.'
+        },
+        {
+          icon: 'fa-solid fa-screwdriver-wrench',
+          title: 'Nationwide Installation Teams',
+          desc: 'Certified rigging technicians, cherry-picker cranes, and electrical safety compliance across Pakistan.'
+        }
+      ],
+      items: [
+        {
+          id: 'outdoor-item-01',
+          name: '3D Acrylic LED Shopfront Fascia Signboard',
+          description: 'Cast acrylic face letters with stainless steel or aluminum returns, backlit with IP68 Samsung LED modules.',
+          image: 'images/projects/outdoor/outdoor-1.jpg',
+          badge: 'Most Popular',
+          tag: 'Samsung IP68 LEDs'
+        },
+        {
+          id: 'outdoor-item-02',
+          name: 'Architectural Heavy-Duty Steel Pylon Signage',
+          description: 'Freestanding monolith pylon sign with reinforced concrete foundation cage and illuminated directory panels.',
+          image: 'images/projects/outdoor/outdoor-2.jpg',
+          badge: 'Architectural',
+          tag: 'Reinforced Steel Pylon'
+        },
+        {
+          id: 'outdoor-item-03',
+          name: 'Commercial Fleet Vehicle Branding & Full Wraps',
+          description: 'High-conformability cast vinyl with UV-shield overlaminate for vans, delivery trucks, and corporate sedans.',
+          image: 'images/projects/outdoor/outdoor-3.jpg',
+          badge: 'Fleet Branding',
+          tag: '3M Cast Vinyl'
+        },
+        {
+          id: 'outdoor-item-04',
+          name: 'Brushed Stainless Steel 3D Reception Logo Sign',
+          description: 'Grade 304 titanium gold or brushed silver stainless steel cutout letters mounted with floating brass standoffs.',
+          image: 'images/projects/outdoor/outdoor-4.jpg',
+          badge: 'Interior / Facade',
+          tag: '304 Stainless Steel'
+        },
+        {
+          id: 'outdoor-item-05',
+          name: 'High-Rise Rooftop Illuminated Billboard Sign',
+          description: 'Heavy structural steel truss system designed to withstand Category-2 wind loads with ultra-bright LED illumination.',
+          image: 'images/projects/outdoor/outdoor-5.jpg',
+          badge: 'High Rise',
+          tag: 'Wind-Load Certified'
+        },
+        {
+          id: 'outdoor-item-06',
+          name: 'Outdoor Highway Directional & Wayfinding Signage',
+          description: 'Retroreflective engineering grade sheeting mounted on powder-coated galvanized structural steel posts.',
+          image: 'images/projects/outdoor/outdoor-6.jpg',
+          badge: 'Wayfinding',
+          tag: 'Reflective Sheeting'
+        },
+        {
+          id: 'outdoor-item-07',
+          name: 'Premium Halo-Lit Channel Letter Signage',
+          description: 'Warm ambient glow reflected against facade cladding with precision CNC-routed solid acrylic spacers.',
+          image: 'images/projects/outdoor/outdoor-7.jpg',
+          badge: 'Halo Lit',
+          tag: 'Ambient Backlit Glow'
+        },
+        {
+          id: 'outdoor-item-08',
+          name: 'Retail Storefront ACP Aluminum Facade Cladding',
+          description: '4mm architectural aluminum composite panel cladding with integrated structural subframe and signage.',
+          image: 'images/projects/outdoor/outdoor-8.jpg',
+          badge: 'Facade Cladding',
+          tag: '4mm ACP Panels'
+        },
+        {
+          id: 'outdoor-item-09',
+          name: 'Commercial Logistics Container & Trailer Wraps',
+          description: 'Heavy-duty curtain-side and hardbody truck graphics designed for continuous inter-city transit resilience.',
+          image: 'images/projects/outdoor/outdoor-9.jpg',
+          badge: 'Logistics',
+          tag: 'Industrial Transit Vinyl'
+        },
+        {
+          id: 'outdoor-item-10',
+          name: 'Landmark Corporate Campus Monolith Monument',
+          description: 'Illuminated entrance monument with architectural stonework, stainless steel lettering, and LED landscape lighting.',
+          image: 'images/projects/outdoor/outdoor-10.jpg',
+          badge: 'Landmark',
+          tag: 'Architectural Monument'
+        }
+      ],
+      projects: [
+        {
+          id: 'proj-ob-1',
+          title: '3D Acrylic LED Shopfront Fascia',
+          badge: 'Fascia Sign',
+          desc: 'High-output LED illuminated channel letter signage on matte black ACP facade.',
+          img: 'images/projects/outdoor/outdoor-1.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-op-2',
+          title: 'Architectural Stainless Steel Pylon Sign',
+          badge: 'Pylon Monolith',
+          desc: '25-foot roadside architectural pylon sign for premier commercial plaza in Lahore.',
+          img: 'images/projects/outdoor/outdoor-2.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-op-3',
+          title: 'Corporate Fleet Vehicle Branding Wraps',
+          badge: 'Fleet Wrap',
+          desc: 'Full vehicle wraps executed across a fleet of 35 logistics delivery vans nationwide.',
+          img: 'images/projects/outdoor/outdoor-3.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-op-4',
+          title: 'Indoor Acrylic Reception Logo Sign',
+          badge: 'Reception Sign',
+          desc: 'Titanium gold brushed metal letters installed with halo backlighting in corporate lobby.',
+          img: 'images/projects/outdoor/outdoor-4.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-op-5',
+          title: 'Rooftop High-Rise Corporate Logo',
+          badge: 'Rooftop Sign',
+          desc: 'Large-scale illuminated rooftop brand installation visible from major highway.',
+          img: 'images/projects/outdoor/outdoor-5.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-op-6',
+          title: 'Highway Directional Wayfinding Post',
+          badge: 'Directional',
+          desc: 'Reflective structural post signage for industrial manufacturing zone.',
+          img: 'images/projects/outdoor/outdoor-6.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-op-7',
+          title: 'Halo-Lit Architectural Retail Letters',
+          badge: 'Halo Letters',
+          desc: 'Reverse halo illumination creating sophisticated ambient glow on stone storefront.',
+          img: 'images/projects/outdoor/outdoor-7.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-op-8',
+          title: 'Storefront Aluminum Cladding & Sign',
+          badge: 'Storefront Facade',
+          desc: 'Complete turnkey architectural facade transformation including ACP panels and sign.',
+          img: 'images/projects/outdoor/outdoor-8.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-op-9',
+          title: 'Commercial Heavy Truck Trailer Wraps',
+          badge: 'Vehicle Branding',
+          desc: 'Weather-sealed trailer graphics installed on inter-city logistics freight fleet.',
+          img: 'images/projects/outdoor/outdoor-9.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-op-10',
+          title: 'Corporate Campus Entrance Monument',
+          badge: 'Entrance Monument',
+          desc: 'Heavy architectural entrance monument sign for regional university campus.',
+          img: 'images/projects/outdoor/outdoor-10.jpg',
+          tag: 'Verified Delivery'
+        }
+      ],
+      process: [
+        {
+          step: '01',
+          title: 'Site Survey & Structural Assessment',
+          desc: 'We measure your site and check the structure.'
+        },
+        {
+          step: '02',
+          title: 'CNC Routing & Metal Fabrication',
+          desc: 'Steel and acrylic fabricated to last.'
+        },
+        {
+          step: '03',
+          title: 'Waterproof Wiring & LED Testing',
+          desc: 'Wired safely and tested for 48 hours.'
+        },
+        {
+          step: '04',
+          title: 'Crane Rigging & Turnkey Installation',
+          desc: 'Installed securely and inspected day and night.'
+        }
+      ],
+      testimonials: [
+        {
+          quote: 'Creative Roots engineered our 30-foot rooftop signage in Islamabad. Through extreme weather and wind, the sign continues to shine brilliantly with zero LED degradation.',
+          client: 'Tariq Javed',
+          company: 'General Manager, Sapphire Heights',
+          rating: 5
+        },
+        {
+          quote: 'Their vehicle wrap team completed our entire 20-truck delivery fleet in just 5 days. Crisp print, flawless application, and zero bubbling.',
+          client: 'Bilal Chaudhry',
+          company: 'Fleet Manager, QuickHaul Logistics',
+          rating: 5
+        }
+      ]
+    },
+    'panaflex-printing': {
+      slug: 'panaflex-printing',
+      aliases: ['panaflex', 'flex', 'flex-printing', 'banners', 'standees', 'billboards'],
+      name: 'Panaflex Printing',
+      tagline: 'Wide-Format Outdoor Flex, Backlit Skins & Event Displays',
+      heroImage: 'new assets/5.jpeg?v=20261208',
+      badge: '✦ UV STABILIZED',
+      iconSvg: 'images/services/panaflex-printing.svg',
+      photo: 'images/categories/panaflex-printing.jpg',
+      description: 'Super-wide 3.2-meter and 5-meter seamless flex printing using original Japanese solvent and UV curable inks. Built for massive highway billboards, backlit shop signs, roll-up display standees, stage backdrops, and event streamers.',
+      seo: {
+        title: 'Large-Format Panaflex & Billboard Printing — Creative Roots',
+        description: 'Wide-format high-density panaflex printing, Star flex billboard skins, retractable roll-up standees, and stage backdrops in Pakistan.',
+        ogImage: 'new assets/5.jpeg?v=20261208'
+      },
+      highlights: [
+        {
+          icon: 'fa-solid fa-maximize',
+          title: 'Up to 5.2 Meter Seamless Width',
+          desc: 'Massive single-sheet printing without unsightly seams or structural joints across giant billboards.'
+        },
+        {
+          icon: 'fa-solid fa-sun',
+          title: '2-Year Outdoor UV Warranty',
+          desc: 'Industrial heavy flex fabric rated for continuous direct sun exposure without premature fading.'
+        },
+        {
+          icon: 'fa-solid fa-border-all',
+          title: 'Star Heavy & Korea Flex Substrates',
+          desc: 'High-denier polyester scrim reinforcement prevents edge fraying, tears, and wind-shear strain.'
+        },
+        {
+          icon: 'fa-solid fa-bolt',
+          title: 'Same-Day Fast Production',
+          desc: 'Industrial multi-head printing capacity churning out over 15,000 square feet per 24-hour cycle.'
+        }
+      ],
+      items: [
+        {
+          id: 'panaflex-item-01',
+          name: 'Star Heavy-Duty Backlit Flex Billboard Skin',
+          description: 'High-translucency backlit flex with vibrant saturation when illuminated from behind for lightboxes & billboards.',
+          image: 'images/projects/panaflex/panaflex-1.jpg',
+          badge: 'Top Seller',
+          tag: 'High-Translucency Backlit'
+        },
+        {
+          id: 'panaflex-item-02',
+          name: 'Heavy-Base Retractable Roll-Up Display Standee',
+          description: 'Anodized aluminum standee cassette with non-curl anti-tear synthetic film in padded canvas travel bag.',
+          image: 'images/projects/panaflex/panaflex-2.jpg',
+          badge: 'Event Essential',
+          tag: 'Anodized Aluminum Base'
+        },
+        {
+          id: 'panaflex-item-03',
+          name: 'Grand Event Stage Truss Flex Backdrop',
+          description: 'Matte non-reflective surface flex engineered for flash photography and live TV broadcasts with reinforced eyelets.',
+          image: 'images/projects/panaflex/panaflex-3.jpg',
+          badge: 'Non-Reflective',
+          tag: 'Reinforced Brass Eyelets'
+        },
+        {
+          id: 'panaflex-item-04',
+          name: 'Outdoor Street & Event Banner Streamers',
+          description: 'Double-stitched hem with rope pockets and heavy wind-relief slits for municipal pole hanging.',
+          image: 'images/projects/panaflex/panaflex-4.jpg',
+          badge: 'Municipal Run',
+          tag: 'Wind-Relief Slits'
+        },
+        {
+          id: 'panaflex-item-05',
+          name: 'Wide-Format Frontlit High-Resolution Flex Banner',
+          description: 'Super-smooth 510gsm frontlit flex suitable for retail hoarding walls, building draping, and perimeter fencing.',
+          image: 'images/projects/panaflex/panaflex-5.jpg',
+          badge: 'High Res',
+          tag: '510gsm Frontlit'
+        },
+        {
+          id: 'panaflex-item-06',
+          name: 'Tension Fabric Exhibition Booth Flex Skin',
+          description: 'Silicon edge graphic (SEG) flex skin tailored for modular exhibition frame insertion and easy tensioning.',
+          image: 'images/projects/panaflex/panaflex-6.jpg',
+          badge: 'Exhibition',
+          tag: 'Silicon Edge Graphic'
+        },
+        {
+          id: 'panaflex-item-07',
+          name: 'Roadside Steel Frame Mounting Flex Banner',
+          description: 'Reinforced 4-side perimeter webbing with double-punched rust-proof brass grommets for heavy tensioning.',
+          image: 'images/projects/panaflex/panaflex-7.jpg',
+          badge: 'Roadside',
+          tag: 'Heavy Webbing Hem'
+        },
+        {
+          id: 'panaflex-item-08',
+          name: 'Commercial Store Launch Promotion Banner',
+          description: 'High-impact promotional banner designed for rapid installation on temporary store opening facades.',
+          image: 'images/projects/panaflex/panaflex-8.jpg',
+          badge: 'Promotional',
+          tag: 'Rapid Mounting'
+        },
+        {
+          id: 'panaflex-item-09',
+          name: 'Custom Corporate Event Photo Booth Flex Wall',
+          description: 'Non-glare photographic backdrop printed with repeating sponsor logos for VIP red-carpet arrival zones.',
+          image: 'images/projects/panaflex/panaflex-9.jpg',
+          badge: 'Red Carpet',
+          tag: 'Step & Repeat Matrix'
+        },
+        {
+          id: 'panaflex-item-10',
+          name: 'Large-Format Seamless Highway Billboard Skin',
+          description: 'Gigantic seamless panaflex skin engineered for highway unipole structures with extreme tensile strength.',
+          image: 'images/projects/panaflex/panaflex-10.jpg',
+          badge: 'Super Wide',
+          tag: 'Seamless Unipole Skin'
+        }
+      ],
+      projects: [
+        {
+          id: 'proj-pf-1',
+          title: 'Highway Commercial Billboard Panaflex',
+          badge: 'Super-Wide Billboard',
+          desc: 'Seamless 60x20 foot highway billboard skin printed with UV outdoor inks.',
+          img: 'images/projects/panaflex/panaflex-1.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-pf-2',
+          title: 'Roll-Up Retractable Display Standees',
+          badge: 'Event Standees',
+          desc: 'Over 100 aluminum cassette roll-up standees manufactured for medical summit.',
+          img: 'images/projects/panaflex/panaflex-2.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-pf-3',
+          title: 'Grand Event Stage Flex Backdrop',
+          badge: 'Stage Backdrop',
+          desc: 'Matte non-glare stage backdrop for televised national corporate awards banquet.',
+          img: 'images/projects/panaflex/panaflex-3.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-pf-4',
+          title: 'Promotional Banner Streamers',
+          badge: 'Street Streamers',
+          desc: 'Municipal pole banners printed with reinforced rope hem for festival activation.',
+          img: 'images/projects/panaflex/panaflex-4.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-pf-5',
+          title: 'Retail Store Launch Wall Banner',
+          badge: 'Retail Facade',
+          desc: 'Large storefront hoarding flex for flagship retail outlet launch in Lahore.',
+          img: 'images/projects/panaflex/panaflex-5.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-pf-6',
+          title: 'Exhibition Frame Tension Flex',
+          badge: 'SEG Flex',
+          desc: 'Modular frame tensioned flex skin installed in trade exhibition pavilion.',
+          img: 'images/projects/panaflex/panaflex-6.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-pf-7',
+          title: 'Steel Frame Roadside Banner',
+          badge: 'Roadside Flex',
+          desc: 'Heavy reinforced grommet banner installed on highway perimeter fence.',
+          img: 'images/projects/panaflex/panaflex-7.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-pf-8',
+          title: 'Commercial Promotion Display',
+          badge: 'Promo Flex',
+          desc: 'High-contrast promotional skin mounted for seasonal brand campaign.',
+          img: 'images/projects/panaflex/panaflex-8.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-pf-9',
+          title: 'Red Carpet Step & Repeat Photo Wall',
+          badge: 'Photo Wall',
+          desc: 'Matte non-reflective media wall for film festival & celebrity press room.',
+          img: 'images/projects/panaflex/panaflex-9.jpg',
+          tag: 'Verified Delivery'
+        },
+        {
+          id: 'proj-pf-10',
+          title: 'Unipole Billboard Replacement Skin',
+          badge: 'Unipole Giant',
+          desc: 'Extreme tensile strength billboard print installed with crane rigging team.',
+          img: 'images/projects/panaflex/panaflex-10.jpg',
+          tag: 'Verified Delivery'
+        }
+      ],
+      process: [
+        {
+          step: '01',
+          title: 'High-Resolution File Rasterization (RIP)',
+          desc: 'Your artwork processed for perfect colour.'
+        },
+        {
+          step: '02',
+          title: 'Industrial Wide-Format Flex Pressing',
+          desc: 'Printed on durable flex with UV inks.'
+        },
+        {
+          step: '03',
+          title: 'Perimeter Heat Welding & Eyeleting',
+          desc: 'Welded, hemmed and eyeleted for strength.'
+        },
+        {
+          step: '04',
+          title: 'Roll Packing & Nationwide Delivery',
+          desc: 'Rolled, wrapped and shipped safely.'
+        }
+      ],
+      testimonials: [
+        {
+          quote: 'We ordered 50 roll-up standees and a 40-foot stage backdrop for our pharma conference. The print sharpness and color vibrancy were phenomenal.',
+          client: 'Dr. Shahzad Mir',
+          company: 'Events Lead, Medix Pharmaceuticals',
+          rating: 5
+        },
+        {
+          quote: 'Their outdoor backlit panaflex has been illuminated for 14 months now outside our showroom with zero discoloration or burn through.',
+          client: 'Kamran Akram',
+          company: 'Owner, Akram Motors',
+          rating: 5
+        }
+      ]
+    },
     'solar-solutions': {
       slug: 'solar-solutions',
       aliases: ['solar', 'solar-energy', 'roots-energy', 'roots-energy-solutions', 'energy', 'energy-solutions', 'solar-packages', 'solar-panels'],
