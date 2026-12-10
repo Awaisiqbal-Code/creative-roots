@@ -91,20 +91,6 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   renderHero();
 
-  // Service switcher: jump between the 7 services (current one highlighted).
-  (function renderServiceSwitcher() {
-    var sw = document.getElementById('serviceSwitcher');
-    if (!sw) return;
-    var all = CATEGORIES_CONFIG.getAllCategories();
-    sw.innerHTML = all.map(function (c) {
-      var active = c.slug === category.slug ? ' is-active' : '';
-      return `<a href="category.html?slug=${c.slug}" class="service-switcher__item${active}" title="${c.name}">
-        <span class="service-switcher__thumb"><img src="${c.photo}" alt="${c.name}" loading="lazy"></span>
-        <span class="service-switcher__name">${c.name}</span>
-      </a>`;
-    }).join('');
-  })();
-
   // Sticky bar: service name + per-service WhatsApp link.
   (function initStickyBar() {
     var name = document.getElementById('stickyBarName');
@@ -204,11 +190,19 @@ document.addEventListener('DOMContentLoaded', function () {
     var ordered = mine.concat(others);
 
     var card = function (t) {
+      var initials = t.client.split(' ').map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
       return `
       <div class="review-wall-card">
+        <div class="testi-top">
+          <span class="testi-avatar">${initials}</span>
+          <div class="testi-who">
+            <h4>${t.client}</h4>
+            <p>${t.company} &middot; ${t.service}</p>
+          </div>
+          <span class="testi-verified"><i class="fa-solid fa-circle-check"></i> Verified</span>
+        </div>
         <div class="testi-stars">${'<i class="fa-solid fa-star"></i>'.repeat(t.rating)}</div>
         <p class="testi-quote">\u201c${t.quote}\u201d</p>
-        <div class="testi-author"><h4>${t.client}</h4><p>${t.company} &middot; ${t.service}</p></div>
       </div>`;
     };
     var half = Math.ceil(ordered.length / 2);

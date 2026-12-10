@@ -6393,7 +6393,7 @@ button, input, select {
    PROCESS TIMELINE SECTION
    ================================================================ */
 .process-timeline-section {
-  padding: 80px 0;
+  padding: 40px 0 44px;
   background-color: #f8fafc;
 }
 
@@ -6462,7 +6462,7 @@ button, input, select {
    CATEGORY TESTIMONIALS SECTION
    ================================================================ */
 .category-testimonials-section {
-  padding: 70px 0;
+  padding: 40px 0 44px;
   background: #ffffff;
 }
 
@@ -8547,10 +8547,10 @@ button, input, select {
 
 /* --- Works showcase section --- */
 .category-works-section {
-  padding: 80px 0;
+  padding: 40px 0 44px;
   background-color: #f1f5f9;
 }
-.category-works-header { text-align: center; max-width: 760px; margin: 0 auto 36px; }
+.category-works-header { text-align: center; max-width: 760px; margin: 0 auto 24px; }
 .category-works-header h2 {
   font-size: 2.2rem;
   font-weight: 800;
@@ -8774,7 +8774,7 @@ button, input, select {
 @media (max-width: 576px) { .review-wall-card { flex-basis: 300px; width: 300px; } }
 
 /* --- Inquiry form: "Let's Discuss Your Project" --- */
-.inquiry-section { padding: 80px 0; background: #fff; }
+.inquiry-section { padding: 40px 0 48px; background: #fff; }
 .inquiry-wrap { max-width: 760px; margin: 0 auto; }
 .inquiry-head { text-align: center; margin-bottom: 32px; }
 .inquiry-head h2 {
@@ -8865,7 +8865,7 @@ button, input, select {
     radial-gradient(ellipse 60% 80% at 85% 20%, rgba(244, 119, 33, 0.22) 0%, transparent 55%),
     linear-gradient(135deg, #0f1e33 0%, #132238 55%, #144d37 100%);
   color: #fff;
-  padding: 56px 0 60px;
+  padding: 52px 0 44px;
   overflow: hidden;
 }
 .category-hero__inner {
@@ -9077,7 +9077,7 @@ button, input, select {
 }
 
 /* Service switcher + trust strip + sticky enquiry bar (Instaprint ideas, 10 Dec 2026) */
-.category-switcher-section { padding: 18px 0 6px; background: #fff; }
+.category-switcher-section { padding: 12px 0 2px; background: #fff; }
 .service-switcher {
   display: flex;
   gap: 14px;
@@ -9261,3 +9261,59 @@ body.has-sticky-bar .back-to-top { bottom: 92px; }
   box-shadow: 0 8px 22px rgba(244, 119, 33, 0.3);
 }
 .btn-leave-review:hover { transform: translateY(-2px); color: #fff; }
+
+/* Category front: hero proof row + Trusted badge (attracts the visitor) */
+.category-hero__proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+.category-hero__proof strong { color: #fbbf24; font-size: 1.05rem; margin-right: 2px; }
+.category-hero__visual { position: relative; }
+.category-hero__badge {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  background: rgba(19, 34, 56, 0.92);
+  color: #fbbf24;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 9px 14px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.category-hero__badge i { margin-right: 5px; }
+/* Reviews: real-review look — avatar initials + Verified badge */
+.review-wall-card { flex: 0 0 380px; width: 380px; }
+.testi-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.testi-avatar {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #132238, #144d37);
+  color: #fbbf24;
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.testi-who { flex: 1; min-width: 0; }
+.testi-who h4 { font-size: 0.95rem; margin: 0 0 2px; color: #132238; }
+.testi-who p { font-size: 0.8rem; color: #64748b; margin: 0; }
+.testi-verified {
+  flex: 0 0 auto;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #15803d;
+  background: #dcfce7;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+.testi-verified i { margin-right: 3px; }
