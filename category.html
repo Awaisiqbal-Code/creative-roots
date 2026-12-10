@@ -10,7 +10,7 @@
   <meta property="og:image" id="ogMetaImage" content="images/banners/banner-1.jpg">
   <meta property="og:type" content="website">
 
-  <link rel="stylesheet" href="css/styles.css?v=20261210k">
+  <link rel="stylesheet" href="css/styles.css?v=20261210l">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -269,47 +269,49 @@
 
       <!-- Customer Details Form -->
       <form class="drawer-order-form" id="drawerOrderForm" novalidate>
-        <h4 class="drawer-form-title">Enter Your Details to Place Your Order</h4>
+        <h4 class="drawer-form-title">Your Details</h4>
+        <p class="drawer-form-subtitle">We&rsquo;ll confirm your order on WhatsApp within 2&ndash;3 minutes.</p>
 
         <div class="form-group">
-          <label for="orderCustomerName">Full Name <span class="req">*</span></label>
+          <label for="orderCustomerName"><i class="fa-solid fa-user"></i> Full Name <span class="req">*</span></label>
           <input type="text" id="orderCustomerName" class="form-control" placeholder="e.g. Adnan Khan" required autocomplete="name">
           <div class="form-error-msg" id="errorCustomerName">Please provide your full name.</div>
         </div>
 
         <div class="form-group">
-          <label for="orderCustomerPhone">WhatsApp / Mobile Phone <span class="req">*</span></label>
+          <label for="orderCustomerPhone"><i class="fa-brands fa-whatsapp"></i> WhatsApp / Mobile Phone <span class="req">*</span></label>
           <input type="tel" id="orderCustomerPhone" class="form-control" placeholder="e.g. 0300-1234567" required autocomplete="tel">
           <div class="form-error-msg" id="errorCustomerPhone">Please enter a valid phone number (e.g. 0300-1234567).</div>
         </div>
 
         <div class="form-group">
-          <label for="orderCustomerCity">City <span class="req">*</span></label>
+          <label for="orderCustomerCity"><i class="fa-solid fa-location-dot"></i> City <span class="req">*</span></label>
           <input type="text" id="orderCustomerCity" class="form-control" placeholder="e.g. Lahore, Karachi, Islamabad..." required autocomplete="address-level2">
           <div class="form-error-msg" id="errorCustomerCity">Please enter your city.</div>
         </div>
 
         <div class="form-group">
-          <label for="orderCustomerAddress">Company Name / Delivery Address</label>
+          <label for="orderCustomerAddress"><i class="fa-solid fa-building"></i> Company Name / Delivery Address</label>
           <input type="text" id="orderCustomerAddress" class="form-control" placeholder="Office address or company name" autocomplete="street-address">
         </div>
 
         <div class="form-group">
-          <label for="orderCustomerDate">Date Required / Event Deadline</label>
+          <label for="orderCustomerDate"><i class="fa-solid fa-calendar-days"></i> Date Required / Event Deadline</label>
           <input type="date" id="orderCustomerDate" class="form-control">
         </div>
 
         <div class="form-group">
-          <label for="orderCustomerNotes">Branding &amp; Customization Notes</label>
+          <label for="orderCustomerNotes"><i class="fa-solid fa-pen"></i> Branding &amp; Customization Notes</label>
           <textarea id="orderCustomerNotes" class="form-control" rows="3" placeholder="Provide logo stamping preferences, custom colors, or specific quantity notes..."></textarea>
         </div>
       </form>
     </div>
 
     <div class="order-drawer-footer" id="orderDrawerFooter">
-      <button type="button" class="btn-place-order" id="btnSubmitOrder" style="background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);">
-        <i class="fa-brands fa-whatsapp"></i> <span>Place My Order</span> <i class="fa-solid fa-arrow-right"></i>
+      <button type="button" class="btn-place-order" id="btnSubmitOrder">
+        <i class="fa-solid fa-circle-check"></i> <span>Place My Order</span> <i class="fa-solid fa-arrow-right"></i>
       </button>
+      <p class="shop-cod-note"><i class="fa-solid fa-shield-halved"></i> Cash on Delivery (COD) available — final price, advance &amp; delivery are confirmed with you on WhatsApp before production begins.</p>
     </div>
 
     <!-- Success View (Hidden initially) -->
@@ -468,7 +470,7 @@
   <script src="js/categories-data.js?v=20261210b"></script>
   <script src="js/backend-config.js?v=20261210a"></script>
   <script src="js/orders.js?v=20261210b"></script>
-  <script src="js/category-page.js?v=20261210c"></script>
+  <script src="js/category-page.js?v=20261210d"></script>
   <script src="js/script.js?v=20261208"></script>
 </body>
 </html>

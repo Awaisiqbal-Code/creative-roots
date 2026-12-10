@@ -6057,16 +6057,16 @@ button, input, select {
 
 .order-drawer-header {
   padding: 20px 24px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 3px solid var(--accent-orange, #F47721);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #f8fafc;
+  background: var(--primary-navy, #132238);
 }
 .order-drawer-header h3 {
   font-size: 1.25rem;
   font-weight: 800;
-  color: var(--primary-navy, #132238);
+  color: #ffffff;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -6075,7 +6075,7 @@ button, input, select {
   background: transparent;
   border: none;
   font-size: 1.3rem;
-  color: #64748b;
+  color: rgba(255, 255, 255, 0.85);
   cursor: pointer;
   width: 36px;
   height: 36px;
@@ -6086,14 +6086,15 @@ button, input, select {
   transition: all 0.2s ease;
 }
 .order-drawer-close:hover {
-  background: #e2e8f0;
-  color: var(--primary-navy, #132238);
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
 }
 
 .order-drawer-body {
   padding: 24px;
   overflow-y: auto;
   flex: 1;
+  background: #f1f5f9;
 }
 
 .drawer-items-list {
@@ -6107,15 +6108,16 @@ button, input, select {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px;
-  background: #f8fafc;
-  border-radius: 12px;
+  padding: 12px 14px;
+  background: #ffffff;
+  border-radius: 14px;
   border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(19, 34, 56, 0.06);
 }
 .drawer-item-thumb {
-  width: 54px;
-  height: 54px;
-  border-radius: 8px;
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
   object-fit: cover;
   flex-shrink: 0;
 }
@@ -6186,14 +6188,23 @@ button, input, select {
 
 /* Drawer Form */
 .drawer-order-form {
-  border-top: 1px solid #e2e8f0;
-  padding-top: 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(19, 34, 56, 0.06);
 }
 .drawer-form-title {
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: 1.15rem;
+  font-weight: 800;
   color: var(--primary-navy, #132238);
-  margin-bottom: 14px;
+  margin-bottom: 2px;
+}
+.drawer-form-subtitle {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin: 0 0 16px;
+  line-height: 1.5;
 }
 
 .form-group {
@@ -6209,17 +6220,25 @@ button, input, select {
 .form-group label span.req {
   color: #ef4444;
 }
+.form-group label i {
+  color: var(--accent-orange, #F47721);
+  width: 16px;
+  text-align: center;
+  margin-right: 2px;
+}
 .form-control {
   width: 100%;
-  padding: 10px 14px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 0.88rem;
+  padding: 12px 14px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 0.9rem;
   color: #1e293b;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background: #f8fafc;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 .form-control:focus {
   outline: none;
+  background: #ffffff;
   border-color: var(--accent-orange, #F47721);
   box-shadow: 0 0 0 3px rgba(244, 119, 33, 0.15);
 }
@@ -6238,31 +6257,32 @@ button, input, select {
 }
 
 .order-drawer-footer {
-  padding: 20px 24px;
+  padding: 20px 24px 24px;
   border-top: 1px solid #e2e8f0;
-  background: #f8fafc;
+  background: #ffffff;
 }
 
 .btn-place-order {
   width: 100%;
-  padding: 14px;
-  background: linear-gradient(135deg, #132238 0%, #1e3a5f 100%);
+  padding: 15px;
+  background: linear-gradient(135deg, #F47721 0%, #e06612 100%);
   color: #ffffff;
   border: none;
   border-radius: 50px;
-  font-size: 0.98rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   transition: all 0.3s ease;
-  box-shadow: 0 6px 18px rgba(19, 34, 56, 0.2);
+  box-shadow: 0 6px 18px rgba(244, 119, 33, 0.35);
 }
 .btn-place-order:hover:not(:disabled) {
-  background: linear-gradient(135deg, #F47721 0%, #d86012 100%);
-  box-shadow: 0 8px 24px rgba(244, 119, 33, 0.35);
+  background: linear-gradient(135deg, #e06612 0%, #d86012 100%);
+  box-shadow: 0 8px 24px rgba(244, 119, 33, 0.45);
   transform: translateY(-2px);
 }
 .btn-place-order:disabled {
@@ -6274,6 +6294,13 @@ button, input, select {
 .order-success-screen {
   text-align: center;
   padding: 30px 10px;
+}
+.order-success-screen .btn-track-order {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  border: 1.5px solid #cbd5e1;
+  margin-bottom: 12px;
 }
 .success-icon-badge {
   width: 72px;
@@ -8222,13 +8249,15 @@ button, input, select {
 .shop-price__mrp { font-size: .85rem; font-weight: 400; color: var(--text-muted); margin-left: 6px; }
 .shop-price__off { display: inline-block; background: var(--accent-orange); color: #fff; font-size: .68rem; font-weight: 800; letter-spacing: .03em; padding: 3px 8px; border-radius: var(--radius-pill); margin-left: 8px; vertical-align: middle; }
 .drawer-total { display: flex; justify-content: space-between; font-weight: 800; color: var(--text-dark); padding: 12px 2px 4px; border-top: 1px solid var(--border-subtle); margin-top: 12px; }
+.drawer-total span:last-child { color: var(--accent-orange, #F47721); }
 .shop-card__actions { display: flex; align-items: center; gap: 10px; }
 .shop-card__add { flex: 1; background: var(--accent-orange); color: #fff; border: none; border-radius: var(--radius-pill); padding: 10px 14px; font-size: .85rem; font-weight: 700; cursor: pointer; transition: var(--transition-fast); }
 .shop-card__add:hover { background: var(--orange-hover); }
 .shop-qty__value { min-width: 28px; }
 .cr-shop__footer { text-align: center; margin-top: 36px; }
 .cr-shop__note { text-align: center; color: var(--text-muted); font-size: .88rem; margin-top: 28px; }
-.shop-cod-note { font-size: .8rem; color: #64748b; text-align: center; margin: 12px 0 0; line-height: 1.6; }
+.shop-cod-note { font-size: .8rem; color: #475569; text-align: center; margin: 12px 0 0; line-height: 1.6; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.shop-cod-note i { color: #16a34a; }
 .drawer-empty { text-align: center; color: #64748b; font-size: .9rem; line-height: 1.7; padding: 26px 0; }
 .cr-shop--page { padding-top: 48px; }
 /* ===== Hot Products marquee below hero (9 Dec 2026) ===== */

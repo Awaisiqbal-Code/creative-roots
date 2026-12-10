@@ -512,7 +512,7 @@ document.addEventListener('DOMContentLoaded', function () {
       } finally {
         isSubmitting = false;
         btnSubmitOrder.disabled = false;
-        btnSubmitOrder.innerHTML = `<i class="fa-brands fa-whatsapp"></i> <span>Place My Order</span> <i class="fa-solid fa-arrow-right"></i>`;
+        btnSubmitOrder.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>Place My Order</span> <i class="fa-solid fa-arrow-right"></i>`;
       }
     });
   }
