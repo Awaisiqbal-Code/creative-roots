@@ -204,7 +204,7 @@
     });
     if (orderTotal > 0) {
       lines.push(``);
-      lines.push(`*Total: Rs ${orderTotal}* (30% OFF applied)`);
+      lines.push(`*Total: Rs ${orderTotal}*`);
     }
 
     if (order.customer.notes) {
