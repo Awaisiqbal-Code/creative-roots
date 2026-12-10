@@ -9250,6 +9250,7 @@ button, input, select {
   display: flex;
   align-items: center;
   justify-content: center;
+  aspect-ratio: auto;
   min-height: 200px;
   font-size: 3rem;
   color: #fbbf24;
