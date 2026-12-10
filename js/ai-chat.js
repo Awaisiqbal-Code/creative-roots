@@ -457,8 +457,17 @@
     document.body.appendChild(greet);
     function positionGreet() {
       var r = fab.getBoundingClientRect();
-      greet.style.right = Math.max(12, window.innerWidth - r.left + 12) + 'px';
-      greet.style.bottom = Math.max(12, window.innerHeight - r.top + 12) + 'px';
+      greet.style.display = 'flex';
+      var gw = greet.offsetWidth, gh = greet.offsetHeight;
+      /* Align the bubble's right edge with the button's right edge, directly
+         above it — so on a narrow phone it sits above the button, never
+         pushed over to the left side above the WhatsApp icon. */
+      var left = Math.min(Math.max(12, r.right - gw), window.innerWidth - gw - 12);
+      var top = Math.max(12, r.top - gh - 12);
+      greet.style.left = left + 'px';
+      greet.style.top = top + 'px';
+      greet.style.right = 'auto';
+      greet.style.bottom = 'auto';
     }
     setTimeout(function () {
       if (!open && !greet.dataset.dismissed) {

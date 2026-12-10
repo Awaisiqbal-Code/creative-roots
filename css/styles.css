@@ -7980,7 +7980,7 @@ button, input, select {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   width: 100%;
   flex: 1;
   padding: 10px 12px 12px;
@@ -9786,7 +9786,14 @@ body.has-sticky-bar .back-to-top { bottom: 92px; }
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-5px); }
 }
-.cr-wa-show-bubble .whatsapp-chat-bubble { opacity: 1; transform: translateX(0); }
+.cr-wa-show-bubble .whatsapp-chat-bubble {
+  /* Beats the mobile `display: none !important` so the bubble can actually
+     pop in on a phone (auto-pop-in and hover both). */
+  display: flex !important;
+  opacity: 1 !important;
+  transform: translateX(0) !important;
+  pointer-events: auto;
+}
 @media (prefers-reduced-motion: reduce) {
   .cr-ai-fab, .cr-ai-fab img, .cr-ai-greet, .cr-wa-bounce .whatsapp-icon-circle { animation: none !important; }
 }
