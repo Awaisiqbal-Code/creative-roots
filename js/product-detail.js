@@ -162,12 +162,11 @@
   /* ------------------------------------------------------------------ */
   var AUTOPLAY_MS = 2500;
   var autoplayTimer = null;
-  var galleryHovered = false;
 
   function startAutoplay() {
     stopAutoplay();
     autoplayTimer = setInterval(function () {
-      if (document.hidden || galleryHovered) return;
+      if (document.hidden) return;
       showImage((window.__CR_PD_IMG_IDX || 0) + 1);
     }, AUTOPLAY_MS);
   }
@@ -205,12 +204,8 @@
 
     // Auto-play (jan, 10 Dec): gallery cycles the two photos by itself,
     // one photo then the other after ~2.5 seconds, looping. Manual clicks
-    // reset the timer; hovering the gallery pauses it; a hidden tab pauses it.
-    var gallery = document.querySelector('.pd-gallery');
-    if (gallery) {
-      gallery.addEventListener('mouseenter', function () { galleryHovered = true; });
-      gallery.addEventListener('mouseleave', function () { galleryHovered = false; });
-    }
+    // reset the timer. (No hover-pause: the photos must keep flipping every
+    // 2-3s even while the mouse rests on the gallery; a hidden tab pauses it.)
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) stopAutoplay(); else startAutoplay();
     });

@@ -8193,6 +8193,17 @@ button, input, select {
 .shop-card__media img { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; }
 .shop-card__media .shop-card__img--hover { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; }
 .shop-card:hover .shop-card__img--hover { opacity: 1; }
+/* Hot Products cards: both photos auto-cycle while the row scrolls (jan, 10 Dec).
+   5s loop — main photo ~2.5s, hover photo ~2.5s, crossfading between them.
+   Odd/even cards are half a cycle apart so the row flips in a lively wave.
+   Hovering a card pauses its flip and shows the hover photo (rule above). */
+@keyframes shopCardFlip {
+  0%, 42% { opacity: 0; }
+  50%, 92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.shop-card:not(:hover) .shop-card__img--hover { animation: shopCardFlip 5s ease-in-out infinite; }
+.shop-card:nth-child(even):not(:hover) .shop-card__img--hover { animation-delay: 2.5s; }
 .shop-card__quickadd { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; width: 100%; box-sizing: border-box; padding: 13px 10px; background: #fff; color: #111; border: 1px solid #111; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; opacity: 0; transform: translateY(102%); transition: opacity .25s ease, transform .25s ease; }
 .shop-card:hover .shop-card__quickadd, .shop-card:focus-within .shop-card__quickadd { opacity: 1; transform: translateY(0); }
 .shop-card__quickadd:hover { background: #111; color: #fff; }
