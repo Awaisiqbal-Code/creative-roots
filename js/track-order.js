@@ -122,10 +122,20 @@
         }
       }
       var st = String(data.status || 'pending').toLowerCase();
-      if (st === 'delivered' || st === 'shipped') markAllDone(); // shipped/delivered: all 3 steps ticked
-      else if (st === 'contacted') setStepState(3);
-      else if (st === 'confirmed' || st === 'in production' || st === 'production') setStepState(3);
-      else setStepState(2); // pending: placed, support contact is next
+      var cancelledEl = $('trackCancelled');
+      var stepsEl = document.querySelector('.track-steps');
+      if (st === 'cancelled' || st === 'canceled') {
+        if (stepsEl) stepsEl.style.display = 'none';
+        if (cancelledEl) cancelledEl.hidden = false;
+      } else {
+        if (stepsEl) stepsEl.style.display = '';
+        if (cancelledEl) cancelledEl.hidden = true;
+        if (st === 'delivered') markAllDone(); // delivered: all 5 steps ticked
+        else if (st === 'shipped') setStepState(5); // shipped: steps 1-4 done, delivery next
+        else if (st === 'confirmed' || st === 'in production' || st === 'production') setStepState(4); // confirmed/in production: steps 1-3 done, shipping next
+        else if (st === 'contacted') setStepState(3); // contacted: steps 1-2 done, confirmation next
+        else setStepState(2); // pending: placed, support contact is next
+      }
       var note = $('trackNote');
       if (note) note.textContent = 'Order found. If anything looks wrong, message us on WhatsApp with your order reference.';
       show($('trackResult'), true);

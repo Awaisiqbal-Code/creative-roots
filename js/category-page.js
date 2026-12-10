@@ -77,6 +77,13 @@ document.addEventListener('DOMContentLoaded', function () {
     if (heroName) heroName.textContent = category.name;
     const heroTag = document.getElementById('heroCategoryTagline');
     if (heroTag) heroTag.textContent = category.tagline || '';
+    // Hero chips: what this service includes (so the visitor sees at a glance what it is).
+    var chips = document.getElementById('heroHighlightsChips');
+    if (chips && category.highlights) {
+      chips.innerHTML = category.highlights.slice(0, 4).map(function (hl) {
+        return `<span class="hero-chip"><i class="${hl.icon || 'fa-solid fa-check'}"></i> ${hl.title}</span>`;
+      }).join('');
+    }
     const heroDesc = document.getElementById('heroCategoryDesc');
     if (heroDesc) heroDesc.textContent = category.description || '';
     const heroImg = document.getElementById('heroCategoryImg');
@@ -176,18 +183,11 @@ document.addEventListener('DOMContentLoaded', function () {
     var track2 = document.getElementById('reviewsTrack2');
     if (!track1 || !track2) return;
 
-    var all = [];
-    CATEGORIES_CONFIG.getAllCategories().forEach(function (c) {
-      (c.testimonials || []).forEach(function (t) {
-        all.push({ client: t.client, company: t.company, quote: t.quote, rating: t.rating || 5, service: c.name, slug: c.slug });
-      });
+    // ONLY this category's own clients' reviews (jan: no same reviews everywhere).
+    var mine = (category.testimonials || []).map(function (t) {
+      return { client: t.client, company: t.company, quote: t.quote, rating: t.rating || 5, service: category.name };
     });
-    if (!all.length) return;
-
-    // Current category's reviews first, then the rest — no duplication within a row.
-    var mine = all.filter(function (t) { return t.slug === category.slug; });
-    var others = all.filter(function (t) { return t.slug !== category.slug; });
-    var ordered = mine.concat(others);
+    if (!mine.length) return;
 
     var card = function (t) {
       var initials = t.client.split(' ').map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
@@ -205,11 +205,13 @@ document.addEventListener('DOMContentLoaded', function () {
         <p class="testi-quote">\u201c${t.quote}\u201d</p>
       </div>`;
     };
-    var half = Math.ceil(ordered.length / 2);
-    var row1 = ordered.slice(0, half).map(card).join('');
-    var row2 = ordered.slice(half).map(card).join('');
-    track1.innerHTML = row1 + row1;
-    track2.innerHTML = row2 + row2;
+    // Two reviews per category: one row, repeated for a smooth continuous marquee.
+    var row = mine.map(card).join('');
+    track1.innerHTML = row + row + row;
+    track2.innerHTML = row + row + row;
+    // Second row is hidden when there are only this category's own reviews (single moving row).
+    var row2wrap = document.querySelector('.reviews-row--reverse');
+    if (row2wrap) row2wrap.style.display = 'none';
   }
   renderReviewsWall();
 

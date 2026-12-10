@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Track My Order — Creative Roots | Order Tracking</title>
   <meta name="description" content="Creative Roots provides corporate gifting, personalized giveaways, premium printing, exhibition stalls, and brand experiences across Pakistan.">
-  <link rel="stylesheet" href="css/styles.css?v=20261210s">
+  <link rel="stylesheet" href="css/styles.css?v=20261210z">
   <link rel="preload" as="image" href="new assets/1.jpeg?v=20261208">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -540,6 +540,7 @@
         <span class="track-hero__eyebrow">✦ TRACK YOUR ORDER</span>
         <h1 id="trackTitle">Track My Order</h1>
         <p>Enter your order reference (e.g. CR-2026-0001) to see where your order is. You can also message us directly on WhatsApp.</p>
+        <div class="track-road" aria-hidden="true"><span class="track-bike"><i class="fa-solid fa-motorcycle"></i></span></div>
       </div>
     </section>
 
@@ -592,13 +593,35 @@
               </div>
             </div>
             <div class="track-step" data-step="3">
-              <div class="track-step__icon"><i class="fa-solid fa-truck"></i></div>
+              <div class="track-step__icon"><i class="fa-solid fa-circle-check"></i></div>
               <div class="track-step__body">
-                <h3>3. Production &amp; Delivery</h3>
-                <p>Once confirmed, your order goes into production. Delivery time will be confirmed with you on WhatsApp.</p>
-                <span class="track-step__time">After confirmation</span>
+                <h3>3. Order Confirmed</h3>
+                <p>Your order is confirmed and goes into production.</p>
+                <span class="track-step__time">After support contact</span>
               </div>
             </div>
+            <div class="track-step" data-step="4">
+              <div class="track-step__icon"><i class="fa-solid fa-motorcycle"></i></div>
+              <div class="track-step__body">
+                <h3>4. Shipping</h3>
+                <p>Your order is packed and shipped — on its way to you via courier.</p>
+                <span class="track-step__time">After production</span>
+              </div>
+            </div>
+            <div class="track-step" data-step="5">
+              <div class="track-step__icon"><i class="fa-solid fa-box-open"></i></div>
+              <div class="track-step__body">
+                <h3>5. Delivered</h3>
+                <p>Delivered to your door. Thank you for ordering from Creative Roots.</p>
+                <span class="track-step__time">On delivery</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="track-cancelled" id="trackCancelled" hidden>
+            <div class="track-cancelled__icon"><i class="fa-solid fa-circle-xmark"></i></div>
+            <h3>This order was cancelled</h3>
+            <p>If you did not cancel this order, or you would like to place it again, please message us on WhatsApp.</p>
           </div>
 
           <p class="track-note" id="trackNote"></p>
@@ -836,7 +859,7 @@
   <script src="js/backend-config.js?v=20261210a"></script>
   <script src="js/orders.js?v=20261210b"></script>
   <script src="js/shop.js?v=20261210y"></script>
-  <script src="js/track-order.js?v=20261210d"></script>
+  <script src="js/track-order.js?v=20261210e"></script>
 </body>
 </html>
 
