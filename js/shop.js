@@ -163,6 +163,20 @@
         ['Type', 'Personalised cushion'],
         ['Customisation', 'Your photo, name or logo printed on it']
       ]
+    },
+    {
+      id: 'shop-11',
+      name: 'Personalised Shawl',
+      description: 'Personalised shawl with your photo and name printed on it.',
+      image: 'images/shop_shawl_v1.jpg',
+      hoverImage: 'images/shop_shawl_hover1.jpg',
+      price: 1400, mrp: 2000,
+      badge: 'New',
+      details: [
+        ['Type', 'Personalised shawl'],
+        ['Colour', 'Black with gold print'],
+        ['Customisation', 'Your photo and name printed on the shawl']
+      ]
     }
   ];
 
