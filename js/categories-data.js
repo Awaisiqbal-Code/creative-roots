@@ -218,22 +218,22 @@
         {
           step: '01',
           title: 'Consultation & Product Selection',
-          desc: 'Discuss your gifting objectives, quantity requirements, and target recipient profile with our specialists.'
+          desc: 'Share your gifting goals and quantity with our team.'
         },
         {
           step: '02',
           title: 'Digital 3D Mockup & Approval',
-          desc: 'Receive razor-sharp 3D visual proofs showing exact logo placement, foil effects, and box dimensions.'
+          desc: 'Approve a 3D mockup with your logo before production.'
         },
         {
           step: '03',
           title: 'Artisanal Crafting & Quality Control',
-          desc: 'Rigid board cutting, precise foil stamping, foam laser cutting, and multi-point quality inspections.'
+          desc: 'Handcrafted and quality-checked, piece by piece.'
         },
         {
           step: '04',
           title: 'Secure Packing & Doorstep Delivery',
-          desc: 'Kitted, bubble-wrapped, and shipped in heavy export master cartons directly to your nationwide offices.'
+          desc: 'Packed safely and delivered to your door.'
         }
       ],
       testimonials: [
@@ -537,22 +537,22 @@
         {
           step: '01',
           title: 'File Pre-Flight & Color Check',
-          desc: 'Our pre-press technicians inspect CMYK color curves, resolution, bleed lines, and font embedding.'
+          desc: 'We check your file colours, resolution and bleed.'
         },
         {
           step: '02',
           title: 'High-Speed Digital Press Production',
-          desc: 'Direct computer-to-press calibration ensuring zero color drift across the entire production run.'
+          desc: 'Printed with exact colour matching, every copy.'
         },
         {
           step: '03',
           title: 'Finishing, Scoring & Laminating',
-          desc: 'Precision guillotine trimming, matte/gloss thermal lamination, automated folding, and binding.'
+          desc: 'Trimmed, laminated and finished to perfection.'
         },
         {
           step: '04',
           title: 'Packaging & Immediate Dispatch',
-          desc: 'Shrink-wrapped in protective weather-proof bundles and delivered directly to your doorstep.'
+          desc: 'Packed securely and delivered to your door.'
         }
       ],
       testimonials: [
@@ -776,22 +776,22 @@
         {
           step: '01',
           title: 'Pre-Press CTP Plate Production',
-          desc: 'Computer-to-Plate (CTP) thermal imaging at 200 LPI ensures flawless halftone dot reproduction.'
+          desc: 'Plates made with precise, flawless imaging.'
         },
         {
           step: '02',
           title: 'High-Speed Heidelberg Press Run',
-          desc: 'Sheet-fed lithographic printing running up to 15,000 impressions per hour with automated ink control.'
+          desc: 'High-speed printing with perfect ink control.'
         },
         {
           step: '03',
           title: 'Specialty Finishing & Die-Cutting',
-          desc: 'Bobst precision platen die-cutting, automated stripping, folding-gluing, and foil embellishment.'
+          desc: 'Die-cut, folded and foiled with precision.'
         },
         {
           step: '04',
           title: 'Palletizing & Logistics',
-          desc: 'Count-verified bundle packing, shrink-wrapped wooden palletizing, and direct freight dispatch.'
+          desc: 'Packed on pallets and shipped nationwide.'
         }
       ],
       testimonials: [
@@ -818,7 +818,7 @@
       heroImage: 'new assets/4.jpeg?v=20261208',
       badge: '✦ WEATHER TESTED',
       iconSvg: 'images/services/outdoor-branding.svg',
-      photo: 'images/projects/outdoor/outdoor-1.jpg',
+      photo: 'images/categories/outdoor-branding.jpg',
       description: 'Architectural outdoor signage engineering: 3D illuminated acrylic LED channel letters, pylon monolith signs, shopfront fascia cladding, commercial vehicle fleet wraps, and high-rise building branding built to withstand Pakistan extreme weather.',
       seo: {
         title: 'Outdoor Signage & Architectural Branding — Creative Roots',
@@ -1015,22 +1015,22 @@
         {
           step: '01',
           title: 'Site Survey & Structural Assessment',
-          desc: 'Precise laser distance measurements, structural wall load analysis, and electrical access routing.'
+          desc: 'We measure your site and check the structure.'
         },
         {
           step: '02',
           title: 'CNC Routing & Metal Fabrication',
-          desc: 'Laser cutting 304 steel, acrylic face thermo-forming, internal steel chassis welding, and powder coating.'
+          desc: 'Steel and acrylic fabricated to last.'
         },
         {
           step: '03',
           title: 'Waterproof Wiring & LED Testing',
-          desc: 'IP68 module soldering, MeanWell power supply balancing, and 48-hour continuous burn-in electrical testing.'
+          desc: 'Wired safely and tested for 48 hours.'
         },
         {
           step: '04',
           title: 'Crane Rigging & Turnkey Installation',
-          desc: 'Anchoring with high-tensile Hilti bolts, electrical mains tie-in, and final daytime/nighttime inspection.'
+          desc: 'Installed securely and inspected day and night.'
         }
       ],
       testimonials: [
@@ -1057,7 +1057,7 @@
       heroImage: 'new assets/5.jpeg?v=20261208',
       badge: '✦ UV STABILIZED',
       iconSvg: 'images/services/panaflex-printing.svg',
-      photo: 'images/projects/panaflex/panaflex-1.jpg',
+      photo: 'images/categories/panaflex-printing.jpg',
       description: 'Super-wide 3.2-meter and 5-meter seamless flex printing using original Japanese solvent and UV curable inks. Built for massive highway billboards, backlit shop signs, roll-up display standees, stage backdrops, and event streamers.',
       seo: {
         title: 'Large-Format Panaflex & Billboard Printing — Creative Roots',
@@ -1254,22 +1254,22 @@
         {
           step: '01',
           title: 'High-Resolution File Rasterization (RIP)',
-          desc: 'Color profile assignment and RIP processing ensuring zero banding or gradient pixelation.'
+          desc: 'Your artwork processed for perfect colour.'
         },
         {
           step: '02',
           title: 'Industrial Wide-Format Flex Pressing',
-          desc: 'Multi-pass Japanese solvent or UV ink curing directly onto high-denier polyester scrim flex.'
+          desc: 'Printed on durable flex with UV inks.'
         },
         {
           step: '03',
           title: 'Perimeter Heat Welding & Eyeleting',
-          desc: 'Thermal seam welding, nylon rope pocket hem insertion, and hydraulic brass eyelet punching.'
+          desc: 'Welded, hemmed and eyeleted for strength.'
         },
         {
           step: '04',
           title: 'Roll Packing & Nationwide Delivery',
-          desc: 'Carefully rolled onto heavy cardboard cores, wrapped in moisture-proof plastic, and shipped.'
+          desc: 'Rolled, wrapped and shipped safely.'
         }
       ],
       testimonials: [
@@ -1296,7 +1296,7 @@
       heroImage: 'new assets/6.jpeg',
       badge: '✦ AWARD WINNING 3D',
       iconSvg: 'images/services/exhibition-stalls.svg',
-      photo: 'images/projects/stalls/stalls-1.jpg',
+      photo: 'images/categories/exhibition-stalls.jpg',
       description: 'Complete end-to-end exhibition stall design, engineering, and turnkey carpentry fabrication for major expos at Expo Centre Lahore, Karachi Expo, and Pak-China Friendship Centre Islamabad.',
       seo: {
         title: 'Custom 3D Exhibition Stall Design & Fabrication — Creative Roots',
@@ -1621,22 +1621,22 @@
         {
           step: '01',
           title: '3D Spatial Concept & Engineering',
-          desc: 'We develop photorealistic 3D renders, visitor traffic flow plans, and detailed structural blueprints.'
+          desc: 'We design your stall in photorealistic 3D.'
         },
         {
           step: '02',
           title: 'Warehouse Prefabrication & Trial Assembly',
-          desc: 'Every wooden module, counter, and arch is fabricated and test-assembled in our facility before expo transit.'
+          desc: 'Built and test-assembled before the expo.'
         },
         {
           step: '03',
           title: 'On-Site Rigging, Carpentry & Electrics',
-          desc: 'Our round-the-clock assembly teams install flooring, paint finishes, graphics, and electrical lighting on site.'
+          desc: 'Installed on site, around the clock.'
         },
         {
           step: '04',
           title: 'Pre-Expo Handover & 24/7 Standby Support',
-          desc: 'Handover completed 12 hours before doors open, with on-site technician standby throughout the exhibition days.'
+          desc: 'Handed over early, with standby support.'
         }
       ],
       testimonials: [
@@ -1804,22 +1804,22 @@
         {
           step: '01',
           title: 'Site Survey & Energy Audit',
-          desc: 'Our electrical engineers conduct an on-site solar irradiance analysis, rooftop load calculation, and monthly bill evaluation.'
+          desc: 'We survey your roof and check your bills.'
         },
         {
           step: '02',
           title: 'Custom System Sizing & 3D Engineering',
-          desc: 'We engineer a tailor-made solar system configuration (5kW, 10kW, 15kW+) with optimal panel layout and shadow simulation.'
+          desc: 'A system sized for your home or business.'
         },
         {
           step: '03',
           title: 'Precision Fabrication & Certified Rigging',
-          desc: 'Our technical teams install elevated galvanized structures, tier-1 panels, inverters, and fire-safe AC/DC distribution boards.'
+          desc: 'Installed safely with tier-1 panels.'
         },
         {
           step: '04',
           title: 'Net-Metering & Mobile Monitoring Handover',
-          desc: 'Full DISCO net-metering documentation processing, green meter installation, and mobile app live monitoring setup.'
+          desc: 'Net-metering done, with app monitoring.'
         }
       ],
       testimonials: [

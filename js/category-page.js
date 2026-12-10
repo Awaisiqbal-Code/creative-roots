@@ -127,26 +127,13 @@ document.addEventListener('DOMContentLoaded', function () {
     const heading = document.getElementById('worksSectionHeading');
     if (heading) heading.textContent = `Our Successful ${category.name} Works`;
 
-    // Fun left-right scrolling showcase (duplicated for a seamless loop)
-    const marqueeTrack = document.getElementById('worksMarqueeTrack');
-    if (marqueeTrack) {
-      const cards = category.items.map(item => `
-        <div class="work-marquee-card">
-          <img src="${item.image}" alt="${item.name}" loading="lazy">
-          <span>${item.name}</span>
-        </div>
-      `).join('');
-      marqueeTrack.innerHTML = cards + cards;
-    }
-
-    // Proper listing of all works
+    // Proper listing of all works (single clean masonry grid — no duplicate strip)
     const grid = document.getElementById('categoryItemsGrid');
     if (grid) {
       grid.innerHTML = category.items.map((item, i) => `
         <article class="work-card reveal-${i % 2 === 0 ? 'left' : 'right'}" data-item-id="${item.id}">
           <div class="work-card-image-wrap">
             <img src="${item.image}" alt="${item.name}" loading="lazy">
-            <span class="work-card-badge"><i class="fa-solid fa-circle-check"></i> Completed Work</span>
           </div>
           <div class="work-card-content">
             <h3>${item.name}</h3>
