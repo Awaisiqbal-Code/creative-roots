@@ -8168,6 +8168,18 @@ button, input, select {
   .cr-services .container { padding: 0 16px; }
   .cr-services__head { margin-bottom: 26px; }
   .cr-services__subtitle { font-size: 0.95rem; }
+  /* Services-page trust badges: one single line on mobile (jan's request).
+     Short labels + small font + tight gaps so all five fit in a row. */
+  .services-trust-strip {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 14px 0 4px;
+    font-size: 0.68rem;
+    white-space: nowrap;
+  }
+  .services-trust-strip span { white-space: nowrap; }
+  .services-trust-strip i { margin-right: 3px; }
   .cr-services__grid { gap: 14px; }
   .cr-service-card {
     padding: 0;
