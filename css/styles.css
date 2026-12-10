@@ -8262,3 +8262,32 @@ button, input, select {
   .cr-shop__grid { grid-template-columns: 1fr; }
   .cr-shop__title { font-size: 1.35rem; }
 }
+
+/* ===== Nav Shop button + standalone Services page (jan, 10 Dec 2026) ===== */
+/* Services now opens its own page (services.html) instead of scrolling;
+   Shop sits 2nd in the nav as a proper orange button and opens shop.html. */
+.nav-links a.nav-shop-btn,
+.subnav-links a.nav-shop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--accent-orange);
+  color: #fff !important;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(244, 119, 33, 0.35);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+.nav-links a.nav-shop-btn:hover,
+.subnav-links a.nav-shop-btn:hover {
+  background: var(--primary-emerald);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(17, 54, 39, 0.3);
+  color: #fff !important;
+}
+.nav-links a.nav-shop-btn i,
+.subnav-links a.nav-shop-btn i { color: #fff; margin-right: 0; }
+/* Services standalone page: two footer buttons side by side. */
+.cr-services--page .cr-services__footer { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
