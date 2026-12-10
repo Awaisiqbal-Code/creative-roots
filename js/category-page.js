@@ -77,6 +77,9 @@ document.addEventListener('DOMContentLoaded', function () {
     if (heroName) heroName.textContent = category.name;
     const heroTag = document.getElementById('heroCategoryTagline');
     if (heroTag) heroTag.textContent = category.tagline || '';
+    // Value line: plain words so the visitor instantly knows what this service is.
+    var heroValue = document.getElementById('heroValueLine');
+    if (heroValue) heroValue.textContent = 'We design, print & deliver ' + category.name.toLowerCase() + ' for your brand — made to order, delivered nationwide.';
     // Hero chips: what this service includes (so the visitor sees at a glance what it is).
     var chips = document.getElementById('heroHighlightsChips');
     if (chips && category.highlights) {
@@ -179,39 +182,15 @@ document.addEventListener('DOMContentLoaded', function () {
   // 8. REVIEWS WALL — many real client reviews, side by side.
   // REAL testimonials only (2 per service, pooled across all services).
   function renderReviewsWall() {
-    var track1 = document.getElementById('reviewsTrack1');
-    var track2 = document.getElementById('reviewsTrack2');
-    if (!track1 || !track2) return;
-
     // ONLY this category's own clients' reviews (jan: no same reviews everywhere).
     var mine = (category.testimonials || []).map(function (t) {
       return { client: t.client, company: t.company, quote: t.quote, rating: t.rating || 5, service: category.name };
     });
-    if (!mine.length) return;
-
-    var card = function (t) {
-      var initials = t.client.split(' ').map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
-      return `
-      <div class="review-wall-card">
-        <div class="testi-top">
-          <span class="testi-avatar">${initials}</span>
-          <div class="testi-who">
-            <h4>${t.client}</h4>
-            <p>${t.company} &middot; ${t.service}</p>
-          </div>
-          <span class="testi-verified"><i class="fa-solid fa-circle-check"></i> Verified</span>
-        </div>
-        <div class="testi-stars">${'<i class="fa-solid fa-star"></i>'.repeat(t.rating)}</div>
-        <p class="testi-quote">\u201c${t.quote}\u201d</p>
-      </div>`;
-    };
-    // Two reviews per category: one row, repeated for a smooth continuous marquee.
-    var row = mine.map(card).join('');
-    track1.innerHTML = row + row + row;
-    track2.innerHTML = row + row + row;
-    // Second row is hidden when there are only this category's own reviews (single moving row).
-    var row2wrap = document.querySelector('.reviews-row--reverse');
-    if (row2wrap) row2wrap.style.display = 'none';
+    if (!mine.length || typeof initTestiSlider !== 'function' || typeof testiSlideHtml !== 'function') return;
+    initTestiSlider({
+      trackId: 'reviewsTrack', dotsId: 'reviewsDots', prevId: 'reviewsPrev', nextId: 'reviewsNext',
+      sliderId: 'reviewsSlider', slides: mine.map(testiSlideHtml)
+    });
   }
   renderReviewsWall();
 

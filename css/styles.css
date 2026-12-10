@@ -6393,7 +6393,7 @@ button, input, select {
    PROCESS TIMELINE SECTION
    ================================================================ */
 .process-timeline-section {
-  padding: 40px 0 44px;
+  padding: 32px 0 36px;
   background-color: #f8fafc;
 }
 
@@ -6462,7 +6462,7 @@ button, input, select {
    CATEGORY TESTIMONIALS SECTION
    ================================================================ */
 .category-testimonials-section {
-  padding: 40px 0 30px;
+  padding: 32px 0 28px;
   background: #ffffff;
 }
 
@@ -8547,7 +8547,7 @@ button, input, select {
 
 /* --- Works showcase section --- */
 .category-works-section {
-  padding: 40px 0 44px;
+  padding: 32px 0 36px;
   background-color: #f1f5f9;
 }
 .category-works-header { text-align: center; max-width: 760px; margin: 0 auto 24px; }
@@ -8774,7 +8774,7 @@ button, input, select {
 @media (max-width: 576px) { .review-wall-card { flex-basis: 300px; width: 300px; } }
 
 /* --- Inquiry form: "Let's Discuss Your Project" --- */
-.inquiry-section { padding: 28px 0 48px; background: #fff; }
+.inquiry-section { padding: 28px 0 36px; background: #fff; }
 .inquiry-wrap { max-width: 760px; margin: 0 auto; }
 .inquiry-head { text-align: center; margin-bottom: 32px; }
 .inquiry-head h2 {
@@ -9336,28 +9336,12 @@ body.has-sticky-bar .back-to-top { bottom: 92px; }
 }
 .hero-chip i { color: #fbbf24; font-size: 0.8rem; }
 /* Homepage reviews section */
-.home-reviews-section { padding: 44px 0 30px; background: #f8fafc; overflow: hidden; }
+.home-reviews-section { padding: 32px 0 28px; background: #f8fafc; overflow: hidden; }
 .home-reviews-header { text-align: center; max-width: 760px; margin: 0 auto 26px; }
 .home-reviews-header h2 { font-size: 2rem; font-weight: 800; color: #132238; margin: 10px 0 8px; }
 .home-reviews-header p { color: #64748b; }
 
 /* Track My Order: delivery bike road + cancelled panel (jan, 10 Dec 2026) */
-.track-road {
-  position: relative;
-  max-width: 420px;
-  margin: 22px auto 0;
-  height: 34px;
-  border-bottom: 3px dashed rgba(255, 255, 255, 0.35);
-}
-.track-bike {
-  position: absolute;
-  left: 0;
-  bottom: 2px;
-  font-size: 1.7rem;
-  color: #fbbf24;
-  animation: rideBike 6s ease-in-out infinite alternate;
-}
-@keyframes rideBike { 0% { left: 0; } 100% { left: calc(100% - 40px); } }
 .track-cancelled {
   text-align: center;
   background: #fef2f2;
@@ -9369,3 +9353,42 @@ body.has-sticky-bar .back-to-top { bottom: 92px; }
 .track-cancelled__icon { font-size: 2.2rem; color: #dc2626; margin-bottom: 10px; }
 .track-cancelled h3 { color: #991b1b; font-size: 1.2rem; margin-bottom: 6px; }
 .track-cancelled p { color: #7f1d1d; font-size: 0.92rem; }
+
+/* Professional testimonial slider: one large elegant review, sliding left/right (jan, 10 Dec 2026) */
+.testi-slider { position: relative; max-width: 860px; margin: 0 auto; padding: 0 56px; }
+.testi-viewport { overflow: hidden; }
+.testi-track { display: flex; transition: transform 0.6s ease; }
+.testi-slide { flex: 0 0 100%; text-align: center; padding: 10px 12px 4px; }
+.testi-quote-mark { font-size: 4.2rem; line-height: 0.6; color: #fbbf24; font-family: Georgia, serif; margin-bottom: 6px; }
+.testi-slide .testi-stars { color: #f59e0b; font-size: 1.05rem; margin-bottom: 14px; letter-spacing: 3px; }
+.testi-slide .testi-quote { font-size: 1.22rem; line-height: 1.65; color: #132238; font-weight: 500; margin: 0 auto 18px; max-width: 640px; }
+.testi-person strong { display: block; font-size: 1.02rem; color: #132238; }
+.testi-person span { display: block; font-size: 0.88rem; color: #64748b; margin-top: 2px; }
+.testi-person .testi-service { color: #b45309; font-weight: 700; }
+.testi-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #132238;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(19, 34, 56, 0.08);
+}
+.testi-arrow:hover { background: #132238; color: #fff; }
+.testi-arrow--prev { left: 0; }
+.testi-arrow--next { right: 0; }
+.testi-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+.testi-dot { width: 9px; height: 9px; border-radius: 50%; border: none; background: #cbd5e1; cursor: pointer; padding: 0; }
+.testi-dot.is-active { background: #F47721; width: 26px; border-radius: 999px; }
+
+/* Hero value line: plain words so the visitor instantly knows what the service is */
+.category-hero__value {
+  margin-top: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fbbf24;
+}

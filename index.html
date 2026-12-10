@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Creative Roots — Corporate Branding & Marketing Solutions</title>
   <meta name="description" content="Creative Roots provides corporate gifting, personalized giveaways, premium printing, exhibition stalls, and brand experiences across Pakistan.">
-  <link rel="stylesheet" href="css/styles.css?v=20261210z">
+  <link rel="stylesheet" href="css/styles.css?v=20261211a">
   <link rel="preload" as="image" href="new assets/1.jpeg?v=20261208">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -612,7 +612,7 @@
   </section>
 
   <!-- ===== 14b. Shop Our Products (Hot Products) ===== -->
-  <section class="cr-shop cr-shop--marquee" id="shop" aria-labelledby="crShopTitle">
+  <section class="cr-shop cr-shop--marquee reveal-up" id="shop" aria-labelledby="crShopTitle">
     <div class="container">
       <div class="cr-shop__head">
         <span class="cr-shop__eyebrow">Shop Our Products</span>
@@ -628,7 +628,7 @@
 
 
   <!-- ===== 4b. Explore Our Services (below Hot Products) ===== -->
-  <section class="cr-services" id="services" aria-labelledby="crServicesTitle">
+  <section class="cr-services reveal-up" id="services" aria-labelledby="crServicesTitle">
     <div class="container" id="mobileServices">
       <div class="cr-services__head">
         <span class="cr-services__eyebrow">What We Do</span>
@@ -725,7 +725,7 @@
   </section>
 
   <!-- ===== 15. Our Corporate Clients ===== -->
-  <section class="corporate-clients" id="clients">
+  <section class="corporate-clients reveal-up" id="clients">
     <div class="container">
       <h2 class="reveal-up">Our Corporate Clients</h2>
     </div>
@@ -860,7 +860,7 @@
   </section>
 
   <!-- ===== 16. Our Successful Projects Showcase ===== -->
-  <section class="services-projects-showcase" id="projects">
+  <section class="services-projects-showcase reveal-up" id="projects">
     <div class="container">
       <div class="projects-section-header reveal-up">
         <span class="projects-section-badge">✦ REAL DELIVERED WORK</span>
@@ -1355,7 +1355,7 @@
   </div>
 
   <!-- ===== Trust & Enterprise Milestones (Animated Counters) ===== -->
-  <section class="trust-stats-section" id="milestones">
+  <section class="trust-stats-section reveal-up" id="milestones">
     <div class="container">
       <div class="stats-grid">
         <div class="stat-card reveal-up" style="--stagger-i: 1;">
@@ -1398,7 +1398,7 @@
   </section>
 
   <!-- ===== 16b. What Our Clients Say (homepage reviews) ===== -->
-  <section class="home-reviews-section" id="homeReviews">
+  <section class="home-reviews-section reveal-up" id="homeReviews">
     <div class="container">
       <div class="home-reviews-header">
         <span class="projects-section-badge">✦ CLIENT FEEDBACK</span>
@@ -1406,9 +1406,11 @@
         <p>Real reviews from the businesses who trust Creative Roots.</p>
       </div>
     </div>
-    <div class="reviews-wall" id="homeReviewsWall">
-      <div class="reviews-row"><div class="reviews-track" id="homeReviewsTrack1"><!-- Rendered dynamically --></div></div>
-      <div class="reviews-row reviews-row--reverse"><div class="reviews-track" id="homeReviewsTrack2"><!-- Rendered dynamically --></div></div>
+    <div class="testi-slider" id="homeReviewsSlider">
+      <div class="testi-viewport"><div class="testi-track" id="homeReviewsTrack"><!-- Rendered dynamically --></div></div>
+      <button class="testi-arrow testi-arrow--prev" id="homeReviewsPrev" aria-label="Previous review"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="testi-arrow testi-arrow--next" id="homeReviewsNext" aria-label="Next review"><i class="fa-solid fa-chevron-right"></i></button>
+      <div class="testi-dots" id="homeReviewsDots"></div>
     </div>
     <div class="reviews-leave">
       <p>Worked with us? Share your experience.</p>
@@ -1419,7 +1421,7 @@
   </section>
 
   <!-- ===== 17. Contact Bar (4 Columns) ===== -->
-  <section class="contact-bar" id="contact">
+  <section class="contact-bar reveal-up" id="contact">
     <div class="container">
       
       <div class="contact-item">
@@ -1680,7 +1682,8 @@
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="js/script.js?v=20261208"></script>
   <script src="js/categories-data.js?v=20261210e"></script>
-  <script src="js/home-reviews.js?v=20261210a"></script>
+  <script src="js/testi-slider.js?v=20261210a"></script>
+  <script src="js/home-reviews.js?v=20261210b"></script>
   <script src="js/backend-config.js?v=20261210a"></script>
   <script src="js/orders.js?v=20261210b"></script>
   <script src="js/shop.js?v=20261210y"></script>

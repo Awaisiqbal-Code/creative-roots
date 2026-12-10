@@ -10,7 +10,7 @@
   <meta property="og:image" id="ogMetaImage" content="images/banners/banner-1.jpg">
   <meta property="og:type" content="website">
 
-  <link rel="stylesheet" href="css/styles.css?v=20261210z">
+  <link rel="stylesheet" href="css/styles.css?v=20261211a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -139,11 +139,12 @@
     <section class="category-hero" id="categoryHeroSection">
       <div class="container">
         <div class="category-hero__inner">
-          <div class="category-hero__text">
+          <div class="category-hero__text reveal-left">
             <span class="category-hero__eyebrow">✦ OUR SERVICE</span>
             <h1 id="heroCategoryName">Corporate Giveaways</h1>
             <p class="category-hero__tagline" id="heroCategoryTagline"></p>
             <p class="category-hero__desc" id="heroCategoryDesc"></p>
+            <p class="category-hero__value" id="heroValueLine"></p>
             <div class="category-hero__actions">
               <a href="#inquirySection" class="btn-hero-primary" id="heroDiscussBtn">Discuss Your Project <i class="fa-solid fa-arrow-right"></i></a>
               <a href="#works-section" class="btn-hero-secondary">View Our Works</a>
@@ -155,7 +156,7 @@
             </div>
             <div class="category-hero__chips" id="heroHighlightsChips"><!-- Rendered dynamically --></div>
           </div>
-          <div class="category-hero__visual">
+          <div class="category-hero__visual reveal-right">
             <img id="heroCategoryImg" src="" alt="">
             <span class="category-hero__badge"><i class="fa-solid fa-star"></i> Trusted by Leading Brands</span>
           </div>
@@ -166,7 +167,7 @@
     <!-- Service switcher (jump between the 7 services) + trust strip -->
     <section class="category-switcher-section">
       <div class="container">
-        <div class="category-trust-strip">
+        <div class="category-trust-strip reveal-up">
           <span><i class="fa-solid fa-circle-check"></i> Premium Quality</span>
           <span><i class="fa-solid fa-circle-check"></i> Fully Customizable</span>
           <span><i class="fa-solid fa-circle-check"></i> Nationwide Delivery</span>
@@ -178,19 +179,19 @@
     <!-- b) Our Successful Works (showcase — these are completed projects, not for ordering) -->
     <section class="category-works-section" id="works-section">
       <div class="container">
-        <div class="category-works-header">
+        <div class="category-works-header reveal-up">
           <span class="projects-section-badge">✦ OUR SUCCESSFUL WORKS</span>
           <h2 id="worksSectionHeading">Our Successful Works</h2>
           <p id="worksSectionSubtitle">Real projects we completed for real clients across Pakistan. These are showcase pieces &mdash; for your own branded version, talk to us.</p>
         </div>
 
         <!-- Our Successful Works: framed showcase, half the works glide in from the left, half from the right (like the reviews wall) -->
-        <div class="works-frame">
+        <div class="works-frame reveal-up">
           <div class="works-marquee-row"><div class="works-marquee-track" id="worksTrack1"><!-- Rendered dynamically --></div></div>
           <div class="works-marquee-row works-marquee-row--reverse"><div class="works-marquee-track" id="worksTrack2"><!-- Rendered dynamically --></div></div>
         </div>
 
-        <div class="works-cta">
+        <div class="works-cta reveal-up">
           <a href="https://wa.me/923347009992" target="_blank" rel="noopener noreferrer" class="btn-works-cta" id="worksCtaBtn">
             <i class="fa-brands fa-whatsapp"></i> Discuss Your Project on WhatsApp
           </a>
@@ -199,7 +200,7 @@
     </section>
 
     <!-- e) Process / How It Works Timeline -->
-    <section class="process-timeline-section" id="processTimelineSection">
+    <section class="process-timeline-section reveal-up" id="processTimelineSection">
       <div class="container">
         <div class="process-timeline-header">
           <span class="hero-badge-pill" style="margin-bottom: 12px; display: inline-block;">✦ HOW WE WORK</span>
@@ -216,17 +217,19 @@
     <!-- f) Client Reviews — many real reviews, side by side -->
     <section class="category-testimonials-section" id="categoryTestimonialsSection">
       <div class="container">
-        <div class="projects-section-header" style="margin-bottom: 40px;">
+        <div class="projects-section-header reveal-up" style="margin-bottom: 40px;">
           <span class="projects-section-badge">✦ CLIENT FEEDBACK</span>
           <h2>What Our Clients Say</h2>
           <p>Real reviews from the businesses who trust Creative Roots — across all our services.</p>
         </div>
       </div>
-      <div class="reviews-wall" id="reviewsWall">
-        <div class="reviews-row"><div class="reviews-track" id="reviewsTrack1"><!-- Rendered dynamically --></div></div>
-        <div class="reviews-row reviews-row--reverse"><div class="reviews-track" id="reviewsTrack2"><!-- Rendered dynamically --></div></div>
+      <div class="testi-slider reveal-up" id="reviewsSlider">
+        <div class="testi-viewport"><div class="testi-track" id="reviewsTrack"><!-- Rendered dynamically --></div></div>
+        <button class="testi-arrow testi-arrow--prev" id="reviewsPrev" aria-label="Previous review"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="testi-arrow testi-arrow--next" id="reviewsNext" aria-label="Next review"><i class="fa-solid fa-chevron-right"></i></button>
+        <div class="testi-dots" id="reviewsDots"></div>
       </div>
-      <div class="reviews-leave">
+      <div class="reviews-leave reveal-up">
         <p>Worked with us? Share your experience.</p>
         <a href="https://wa.me/923347009992?text=Hello%20Creative%20Roots%2C%20I%20would%20like%20to%20leave%20a%20review%20for%20your%20work." target="_blank" rel="noopener noreferrer" class="btn-leave-review">
           <i class="fa-solid fa-star"></i> Leave Your Review
@@ -235,7 +238,7 @@
     </section>
 
     <!-- g) Let's Discuss Your Project (inquiry form — details reach the business) -->
-    <section class="inquiry-section" id="inquirySection">
+    <section class="inquiry-section reveal-up" id="inquirySection">
       <div class="container">
         <div class="inquiry-wrap">
           <div class="inquiry-head">
@@ -406,7 +409,8 @@
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="js/categories-data.js?v=20261210e"></script>
   <script src="js/backend-config.js?v=20261210a"></script>
-  <script src="js/category-page.js?v=20261210o"></script>
+  <script src="js/testi-slider.js?v=20261210a"></script>
+  <script src="js/category-page.js?v=20261210q"></script>
   <script src="js/script.js?v=20261208"></script>
 </body>
 </html>
