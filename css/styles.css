@@ -8084,16 +8084,16 @@ button, input, select {
   font-size: 0.95rem;
   font-weight: 800;
 }
-.cr-how-it-works__step strong {
+.cr-how-it-works__text strong {
   display: block;
   font-size: 0.92rem;
   font-weight: 800;
   color: #132238;
   line-height: 1.3;
 }
-.cr-how-it-works__step span span {
+.cr-how-it-works__text p {
   display: block;
-  margin-top: 2px;
+  margin: 2px 0 0;
   font-size: 0.8rem;
   line-height: 1.45;
   color: #64748b;
