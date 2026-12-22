@@ -11,3 +11,21 @@
 
 /* Client logos: transparent SVG, no white box (22 Dec 2026) */
 .client-logo-item{background:transparent!important;border:none!important;box-shadow:none!important}
+
+/* Shop All Products filter bar (22 Dec 2026) */
+.shop-filter-bar{margin:0 0 26px}
+.shop-filter-pills{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.shop-filter-pills::-webkit-scrollbar{display:none}
+.shop-filter-pill{flex:0 0 auto;border:1px solid #e2e8f0;background:#fff;color:#132238;border-radius:999px;padding:9px 16px;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;transition:all .25s ease}
+.shop-filter-pill span{opacity:.55;font-weight:600}
+.shop-filter-pill:hover{border-color:#f47721;color:#c2410c}
+.shop-filter-pill.is-active{background:#132238;color:#fff;border-color:#132238}
+.shop-filter-search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:0 18px;height:48px;max-width:520px}
+.shop-filter-search i{color:#94a3b8}
+.shop-filter-search input{border:none;outline:none;flex:1;font:inherit;font-size:.95rem;background:transparent;color:#132238}
+.shop-filter-count{margin-top:12px;color:#64748b;font-size:.88rem;font-weight:600}
+.shop-load-more-wrap{text-align:center;margin:30px 0 6px}
+.shop-load-more{background:#f47721;color:#fff;border:none;border-radius:999px;padding:14px 34px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(244,119,33,.3);transition:all .25s ease}
+.shop-load-more:hover{background:#ea580c;transform:translateY(-2px)}
+.shop-empty{grid-column:1/-1;text-align:center;color:#64748b;padding:40px 0;font-weight:600}
+.shop-card__media img{object-fit:contain;background:#fff}
