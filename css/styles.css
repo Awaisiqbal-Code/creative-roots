@@ -33,3 +33,13 @@
 /* Project pictures: full picture, correct ratio, no crop (26 Dec 2026) */
 .project-img-frame img{object-fit:contain!important;background:#fff}
 .project-card:hover .project-img-frame img{transform:scale(1.03)}
+
+/* Shop cards: short description, mobile friendly (26 Dec 2026) */
+.shop-card__desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:640px){
+  .cr-shop__grid{grid-template-columns:repeat(2,1fr)!important;gap:12px}
+  .cr-shop--marquee .shop-card{flex-basis:230px;width:230px}
+  .shop-card__body{padding:12px}
+  .shop-card__name{font-size:.92rem}
+  .shop-card__desc{font-size:.78rem}
+}

@@ -1,6 +1,30 @@
 !function () {
   "use strict";
   var PRODUCTS = (window.CR_SB_PRODUCTS || []).slice();
+  var CATEGORY_ORDER = ["Gift Boxes", "Notebooks", "Bottles & Tumblers", "Metal Pens", "Keychains", "Mugs", "Gadgets", "Card Holders", "Cables and Chargers", "USB", "Plastic Pens"];
+  function categoryMix(list) {
+    var buckets = {};
+    list.forEach(function (p) { (buckets[p.category] = buckets[p.category] || []).push(p); });
+    var order = CATEGORY_ORDER.filter(function (c) { return buckets[c]; })
+      .concat(Object.keys(buckets).filter(function (c) { return CATEGORY_ORDER.indexOf(c) < 0; }));
+    var out = [], round = 0, added = true;
+    while (added) {
+      added = false;
+      order.forEach(function (c) {
+        // Gift boxes zyada dikhane hain: pehle 3 rounds mein 2,2
+        var take = (c === "Gift Boxes" && round < 3) ? 2 : 1;
+        for (var i = 0; i < take; i++) {
+          var p = buckets[c][round * (c === "Gift Boxes" ? 2 : 1) + i] || (c === "Gift Boxes" ? buckets[c][round + 3 + i] : null);
+          if (p && out.indexOf(p) < 0) { out.push(p); added = true; }
+        }
+      });
+      round++;
+      if (round > 200) break;
+    }
+    return out;
+  }
+  PRODUCTS = categoryMix(PRODUCTS);
+
   var PRICE_ON_REQUEST = "Price on Request";
   var PAGE_SIZE = 48;
 
@@ -266,7 +290,7 @@
   function init() {
     var marquee = el("shopGrid");
     if (marquee) {
-      var hot = PRODUCTS.slice(0, 24).map(cardHTML).join("");
+      var hot = PRODUCTS.slice(0, 26).map(cardHTML).join("");
       marquee.innerHTML = hot + hot;
     }
     var all = el("shopAllGrid");
