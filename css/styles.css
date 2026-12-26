@@ -43,3 +43,22 @@
   .shop-card__name{font-size:.92rem}
   .shop-card__desc{font-size:.78rem}
 }
+
+/* Category hero mobile + delivered pictures full frame (26 Dec 2026) */
+.category-hero__visual img{object-fit:contain;background:#fff}
+.work-marquee-card img{object-fit:contain!important;background:#fff}
+@media (max-width:768px){
+  .category-hero{padding:28px 0 32px}
+  .category-hero__inner{gap:20px}
+  .category-hero h1{font-size:1.9rem}
+  .category-hero__tagline{font-size:.98rem}
+  .category-hero__desc{font-size:.94rem;line-height:1.6;margin-bottom:18px}
+  .category-hero__actions{flex-direction:column;align-items:stretch}
+  .category-hero__actions a{text-align:center;justify-content:center}
+  .category-hero__proof{justify-content:center;font-size:.82rem;gap:6px 14px}
+  .category-hero__chips{justify-content:center}
+  .category-hero__visual{width:100%}
+  .category-hero__visual img{aspect-ratio:4/3}
+  .work-marquee-card{width:260px}
+  .work-marquee-card img{height:210px}
+}
