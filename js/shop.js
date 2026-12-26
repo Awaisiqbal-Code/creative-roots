@@ -1,21 +1,6 @@
 !function () {
   "use strict";
-  var HOT = [
-    { id: "shop-01", name: "Customised Mug", description: "Premium ceramic mug with your logo printed on it.", image: "images/shop_mug_v4.jpg", hoverImage: "images/shop_mug_hover3.jpg", price: 449, mrp: 449, badge: "Bestseller", details: [["Material", "Ceramic"], ["Colour", "White"], ["Customisation", "Your logo printed on the mug"]] },
-    { id: "shop-02", name: "Customised Diary", description: "Hardbound diary with your logo printed on the cover.", image: "images/shop_diary_v5.jpg", hoverImage: "images/shop_diary_hover4.jpg", price: 649, mrp: 649, badge: "Popular", details: [["Binding", "Hardbound"], ["Colours shown", "White & Black"], ["Customisation", "Your logo printed on the cover"]] },
-    { id: "shop-03", name: "Insulated Bottle", description: "Steel insulated bottle with your logo. Keeps drinks hot or cold.", image: "images/shop_bottle_v7.jpg", hoverImage: "images/shop_bottle_hover3.jpg", price: 1049, mrp: 1049, badge: "Trending", details: [["Material", "Stainless steel (insulated)"], ["Colour", "White"], ["Feature", "Keeps drinks hot or cold"], ["Customisation", "Your logo printed on the bottle"]] },
-    { id: "shop-04", name: "Executive Pen", description: "Metal executive pen with your logo printed on the barrel.", image: "images/shop_pen_v5.jpg", hoverImage: "images/shop_pen_hover9.jpg", price: 149, mrp: 149, badge: "Executive", details: [["Material", "Metal"], ["Colour", "Black with gold trim"], ["Customisation", "Your logo printed on the barrel"]] },
-    { id: "shop-05", name: "Customised Gift Box", description: "Rigid gift box with your logo printed on the lid.", image: "images/shop_giftbox_v3.jpg", hoverImage: "images/shop_giftbox_life.jpg", price: 3800, mrp: 4000, badge: "Premium", details: [["Type", "Rigid gift box"], ["Colour", "Dark green"], ["Customisation", "Your logo printed on the lid"]] },
-    { id: "shop-06", name: "Customised Keychain", description: "Metal keychain with your logo printed on it.", image: "images/shop_keychain_v1.jpg", hoverImage: "images/shop_keychain_hover2.jpg", price: 249, mrp: 249, badge: "New", details: [["Material", "Metal"], ["Colour", "Black"], ["Customisation", "Your logo printed on the keychain"]] },
-    { id: "shop-07", name: "Customised T-Shirt", description: "Black polo T-shirt with your logo printed on it.", image: "images/shop_tshirt_v1.jpg", hoverImage: "images/shop_tshirt_hover1.jpg", price: 1349, mrp: 1349, badge: "New", details: [["Style", "Polo T-shirt"], ["Colour", "Black"], ["Customisation", "Your logo printed on the T-shirt"]] },
-    { id: "shop-08", name: "Customised Cap", description: "Black baseball cap with your logo printed on it.", image: "images/shop_cap_v1.jpg", hoverImage: "images/shop_cap_hover2.jpg", price: 349, mrp: 349, badge: "New", details: [["Style", "Baseball cap"], ["Colour", "Black"], ["Customisation", "Your logo printed on the cap"]] },
-    { id: "shop-09", name: "Customised Tote Bag", description: "Canvas tote bag with your logo printed on it.", image: "images/shop_totebag_v1.jpg", hoverImage: "images/shop_totebag_hover1.jpg", price: 999, mrp: 999, badge: "New", details: [["Material", "Canvas"], ["Colour", "Cream with black handles"], ["Customisation", "Your logo printed on the tote bag"]] },
-    { id: "shop-10", name: "Customised Cushion", description: "Personalised cushion with your photo, name or logo printed on it.", image: "images/shop_cushion_v1.jpg", hoverImage: "images/shop_cushion_hover1.jpg", price: 1999, mrp: 1999, badge: "New", details: [["Type", "Personalised cushion"], ["Customisation", "Your photo, name or logo printed on it"]] },
-    { id: "shop-11", name: "Personalised Shawl", description: "Personalised shawl with your photo and name printed on it.", image: "images/shop_shawl_v1.jpg", hoverImage: "images/shop_shawl_hover1.jpg", price: 2499, mrp: 2499, badge: "New", details: [["Type", "Personalised shawl"], ["Colour", "Black with gold print"], ["Customisation", "Your photo and name printed on the shawl"]] },
-    { id: "shop-12", name: "Customised 2027 Calendar", description: "Customised 2027 calendar with your logo printed on it.", image: "images/shop_calendar_v1.jpg", hoverImage: "images/shop_calendar_hover1.jpg", price: 499, mrp: 499, badge: "New", details: [["Year", "2027"], ["Formats", "Wall, desk & pocket calendars"], ["Customisation", "Your logo printed on the calendar"]] }
-  ];
-  HOT.forEach(function (p) { p.category = "Hot Products"; });
-  var PRODUCTS = HOT.concat(window.CR_SB_PRODUCTS || []);
+  var PRODUCTS = (window.CR_SB_PRODUCTS || []).slice();
   var PRICE_ON_REQUEST = "Price on Request";
   var PAGE_SIZE = 48;
 
@@ -281,7 +266,7 @@
   function init() {
     var marquee = el("shopGrid");
     if (marquee) {
-      var hot = HOT.map(cardHTML).join("");
+      var hot = PRODUCTS.slice(0, 24).map(cardHTML).join("");
       marquee.innerHTML = hot + hot;
     }
     var all = el("shopAllGrid");

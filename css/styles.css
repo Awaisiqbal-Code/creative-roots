@@ -29,3 +29,7 @@
 .shop-load-more:hover{background:#ea580c;transform:translateY(-2px)}
 .shop-empty{grid-column:1/-1;text-align:center;color:#64748b;padding:40px 0;font-weight:600}
 .shop-card__media img{object-fit:contain;background:#fff}
+
+/* Project pictures: full picture, correct ratio, no crop (26 Dec 2026) */
+.project-img-frame img{object-fit:contain!important;background:#fff}
+.project-card:hover .project-img-frame img{transform:scale(1.03)}
